@@ -33,7 +33,7 @@ jobs:
           zip -r KamusBiak.ipa Payload
 
       - name: Upload Artifact
-        uses: actions/actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4
         with:
           name: KamusBiak-iOS-IPA
           path: build/ios/iphoneos/KamusBiak.ipa
