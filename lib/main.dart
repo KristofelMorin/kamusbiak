@@ -679,12 +679,11 @@ class _GamePageState extends State<GamePage> {
 
   Future<void> _playSound(String fileName) async {
     try {
-      final player = AudioPlayer(); // Gunakan instance baru tiap SFX untuk stabilitas Android
-      await player.setVolume(0.8);
-      await player.play(AssetSource('sounds/$fileName'));
-      // Kita tidak perlu dispose manual di sini karena instance lokal akan dibersihkan GC
-      // Tapi lebih baik pakai instance yang sudah ada jika sering dipanggil.
-      // Namun untuk mengetes "suara latar terhenti", instance baru lebih aman.
+      // Gunakan instance _audioPlayer yang sudah ada agar bisa dikontrol (stop/play)
+      // Stop suara sebelumnya agar tidak terjadi penumpukan/suara ganda
+      await _audioPlayer.stop();
+      await _audioPlayer.setVolume(0.8);
+      await _audioPlayer.play(AssetSource('sounds/$fileName'));
     } catch (e) {
       debugPrint('SFX error: $e');
     }
@@ -722,6 +721,8 @@ class _GamePageState extends State<GamePage> {
 
   void _checkAnswer(String selected) {
     _timer?.cancel();
+    _audioPlayer.stop(); // HENTIKAN suara detik/SFX segera setelah soal dijawab
+
     final currentWord = _allEntries[_currentQuestionIndex];
     final bool isCorrect = selected == _correctAnswer;
     
