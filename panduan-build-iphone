@@ -1,0 +1,30 @@
+Bisa. Anda bisa menggunakan akun pengembang Apple tanpa biaya (Free Apple Developer Account) hanya dengan menggunakan Apple ID yang sudah Anda miliki saat ini.
+Namun, karena Anda menggunakannya secara gratis untuk keperluan pribadi, Apple menerapkan batasan yang cukup ketat:
+Batasan Akun Pengembang Gratis:
+1.
+Masa Berlaku 7 Hari: Aplikasi yang Anda instal hanya akan aktif selama 7 hari. Setelah itu, aplikasi akan "kadaluarsa" (tidak bisa dibuka) dan Anda harus melakukan proses instalasi (signing) ulang.
+2.
+Maksimal 3 Aplikasi: Anda hanya bisa menginstal maksimal 3 aplikasi buatan sendiri di dalam satu iPhone.
+3.
+Tanpa App Store: Anda tidak bisa mengunggah ke App Store atau menggunakan TestFlight.
+Cara Menggunakannya (Tanpa Membeli Mac):
+Karena Anda menggunakan Kali Linux, cara termudah untuk memasukkan file .ipa tersebut ke iPhone adalah dengan meminjam laptop Windows sebentar untuk menggunakan alat bernama Sideloadly.
+Langkah-langkahnya:
+1.
+Unduh dan instal Sideloadly di Windows.
+2.
+Hubungkan iPhone Anda ke Windows tersebut.
+3.
+Buka Sideloadly, lalu masukkan file KamusBiak.ipa yang Anda unduh dari GitHub tadi.
+4.
+Masukkan Apple ID dan Password Anda (ini akan digunakan untuk tanda tangan digital gratis).
+5.
+Klik Start. Aplikasi akan terinstal di iPhone Anda.
+6.
+Di iPhone: Buka Settings > General > VPN & Device Management, klik Apple ID Anda, dan pilih Trust (Percayai).
+Solusi "Tanpa Batas 7 Hari" (Tanpa Bayar):
+Jika Anda tidak ingin repot mengulang proses setiap 7 hari, ada satu cara populer di komunitas pengembang:
+•
+AltStore: Jika Anda memiliki akses ke laptop Windows/Mac yang selalu menyala di rumah (dalam satu jaringan Wi-Fi yang sama), AltStore dapat secara otomatis memperbarui masa berlaku aplikasi di iPhone Anda di latar belakang sebelum mencapai 7 hari. Jadi, aplikasi Anda akan terasa seperti terinstal permanen.
+Kesimpulan: Untuk penggunaan pribadi, tidak perlu membayar $99. Anda cukup menggunakan Apple ID biasa dan melakukan proses sideloading.
+Apakah Anda ingin saya bantu mengoptimalkan kode aplikasi agar lebih ringan saat dijalankan di iPhone versi lama?

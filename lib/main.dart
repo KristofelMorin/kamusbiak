@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:confetti/confetti.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -303,6 +304,27 @@ class _SearchPageState extends State<SearchPage> {
   bool _isLoading = false;
   String _selectedDialect = 'Semua';
   final List<String> _dialects = ['Semua', 'Umum', 'Numfor', 'Manwor', 'Meos War'];
+  final FlutterTts _flutterTts = FlutterTts();
+  int? _speakingWordId;
+
+  @override
+  void initState() {
+    super.initState();
+    _flutterTts.setCompletionHandler(() {
+      if (mounted) setState(() => _speakingWordId = null);
+    });
+    _flutterTts.setErrorHandler((msg) {
+      if (mounted) setState(() => _speakingWordId = null);
+    });
+  }
+
+  Future<void> _speak(WordEntry word) async {
+    setState(() => _speakingWordId = word.id);
+    await _flutterTts.setLanguage("id-ID");
+    await _flutterTts.setPitch(1.0);
+    // Konversi ke lowercase agar TTS tidak mengeja per huruf (initialism)
+    await _flutterTts.speak(word.entri.toLowerCase());
+  }
 
   void _onSearchChanged(String query) async {
     if (query.isEmpty) {
@@ -408,18 +430,28 @@ class _SearchPageState extends State<SearchPage> {
                             separatorBuilder: (context, index) => const Divider(),
                             itemBuilder: (context, index) {
                               final word = _searchResults[index];
+                              final isSpeaking = _speakingWordId == word.id;
                               return ListTile(
                                 title: Text(word.entri.toUpperCase(), style: TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
                                 subtitle: Text(word.definisi.map((d) => _formatSentence(d.arti)).join('; ')),
-                                trailing: IconButton(
-                                  icon: Icon(
-                                    word.isFavorite ? Icons.favorite : Icons.favorite_border,
-                                    color: word.isFavorite ? Colors.red : null,
-                                  ),
-                                  onPressed: () async {
-                                    await widget.dbService.toggleFavorite(word);
-                                    setState(() {});
-                                  },
+                                trailing: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    IconButton(
+                                      icon: Icon(Icons.volume_up, color: isSpeaking ? Colors.blue : Colors.grey),
+                                      onPressed: () => _speak(word),
+                                    ),
+                                    IconButton(
+                                      icon: Icon(
+                                        word.isFavorite ? Icons.favorite : Icons.favorite_border,
+                                        color: word.isFavorite ? Colors.red : null,
+                                      ),
+                                      onPressed: () async {
+                                        await widget.dbService.toggleFavorite(word);
+                                        setState(() {});
+                                      },
+                                    ),
+                                  ],
                                 ),
                                 onTap: () => _showDetailDialog(word),
                               );
@@ -442,23 +474,32 @@ class _SearchPageState extends State<SearchPage> {
     showDialog(
       context: context,
       builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          title: Row(
-            children: [
-              Expanded(child: Text('${word.entri.toUpperCase()} ${word.homonimKe ?? ''}')),
-              IconButton(
-                icon: Icon(
-                  word.isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: word.isFavorite ? Colors.red : null,
+        builder: (context, setDialogState) {
+          final isSpeaking = _speakingWordId == word.id;
+          return AlertDialog(
+            title: Row(
+              children: [
+                IconButton(
+                  icon: Icon(Icons.volume_up, color: isSpeaking ? Colors.blue : Colors.grey),
+                  onPressed: () async {
+                    await _speak(word);
+                    setDialogState(() {});
+                  },
                 ),
-                onPressed: () async {
-                  await widget.dbService.toggleFavorite(word);
-                  setDialogState(() {});
-                  setState(() {}); // Update search list background
-                },
-              ),
-            ],
-          ),
+                Expanded(child: Text('${word.entri.toUpperCase()} ${word.homonimKe ?? ''}')),
+                IconButton(
+                  icon: Icon(
+                    word.isFavorite ? Icons.favorite : Icons.favorite_border,
+                    color: word.isFavorite ? Colors.red : null,
+                  ),
+                  onPressed: () async {
+                    await widget.dbService.toggleFavorite(word);
+                    setDialogState(() {});
+                    setState(() {}); // Update search list background
+                  },
+                ),
+              ],
+            ),
           content: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -490,8 +531,26 @@ class _SearchPageState extends State<SearchPage> {
                   const SizedBox(height: 16),
                   const Text('Sub-Entri:', style: TextStyle(fontWeight: FontWeight.bold)),
                   ...word.subEntri.map((s) => Padding(
-                        padding: const EdgeInsets.only(top: 4.0),
-                        child: Text('• ${s.frasa.toUpperCase()}: ${_formatSentence(s.arti)}'),
+                        padding: const EdgeInsets.only(top: 8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('• ${s.frasa.toUpperCase()}: ${_formatSentence(s.arti)}', 
+                                 style: const TextStyle(fontWeight: FontWeight.w500)),
+                            if (s.contohPenggunaan?.kalimatBiak != null && s.contohPenggunaan!.kalimatBiak!.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(left: 12.0),
+                                child: Text('Contoh: ${s.contohPenggunaan!.kalimatBiak}', 
+                                     style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                              ),
+                            if (s.contohPenggunaan?.terjemahanIndonesia != null && s.contohPenggunaan!.terjemahanIndonesia!.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(left: 12.0),
+                                child: Text('Artinya: ${_formatSentence(s.contohPenggunaan!.terjemahanIndonesia)}', 
+                                     style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                              ),
+                          ],
+                        ),
                       )),
                 ],
               ],
@@ -500,10 +559,11 @@ class _SearchPageState extends State<SearchPage> {
           actions: [
             TextButton(onPressed: () => Navigator.pop(context), child: const Text('Tutup')),
           ],
-        ),
-      ),
-    );
-  }
+        );
+      },
+    ),
+  );
+}
 }
 
 class GamePage extends StatefulWidget {
@@ -917,11 +977,27 @@ class FavoritesPage extends StatefulWidget {
 class _FavoritesPageState extends State<FavoritesPage> {
   List<WordEntry> _favorites = [];
   bool _isLoading = true;
+  final FlutterTts _flutterTts = FlutterTts();
+  int? _speakingWordId;
 
   @override
   void initState() {
     super.initState();
+    _flutterTts.setCompletionHandler(() {
+      if (mounted) setState(() => _speakingWordId = null);
+    });
+    _flutterTts.setErrorHandler((msg) {
+      if (mounted) setState(() => _speakingWordId = null);
+    });
     _loadFavorites();
+  }
+
+  Future<void> _speak(WordEntry word) async {
+    setState(() => _speakingWordId = word.id);
+    await _flutterTts.setLanguage("id-ID");
+    await _flutterTts.setPitch(1.0);
+    // Konversi ke lowercase agar TTS tidak mengeja per huruf (initialism)
+    await _flutterTts.speak(word.entri.toLowerCase());
   }
 
   Future<void> _loadFavorites() async {
@@ -970,15 +1046,25 @@ class _FavoritesPageState extends State<FavoritesPage> {
                   separatorBuilder: (context, index) => const Divider(),
                   itemBuilder: (context, index) {
                     final word = _favorites[index];
+                    final isSpeaking = _speakingWordId == word.id;
                     return ListTile(
                       title: Text(word.entri.toUpperCase(), style: TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
                       subtitle: Text(word.definisi.map((d) => _formatSentence(d.arti)).join('; ')),
-                      trailing: IconButton(
-                        icon: const Icon(Icons.favorite, color: Colors.red),
-                        onPressed: () async {
-                          await widget.dbService.toggleFavorite(word);
-                          _loadFavorites();
-                        },
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            icon: Icon(Icons.volume_up, color: isSpeaking ? Colors.blue : Colors.grey),
+                            onPressed: () => _speak(word),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.favorite, color: Colors.red),
+                            onPressed: () async {
+                              await widget.dbService.toggleFavorite(word);
+                              _loadFavorites();
+                            },
+                          ),
+                        ],
                       ),
                       onTap: () => _showDetailDialog(word),
                     );
@@ -991,24 +1077,33 @@ class _FavoritesPageState extends State<FavoritesPage> {
     showDialog(
       context: context,
       builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) => AlertDialog(
-          title: Row(
-            children: [
-              Expanded(child: Text('${word.entri.toUpperCase()} ${word.homonimKe ?? ''}')),
-              IconButton(
-                icon: Icon(
-                  word.isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: word.isFavorite ? Colors.red : null,
+        builder: (context, setDialogState) {
+          final isSpeaking = _speakingWordId == word.id;
+          return AlertDialog(
+            title: Row(
+              children: [
+                IconButton(
+                  icon: Icon(Icons.volume_up, color: isSpeaking ? Colors.blue : Colors.grey),
+                  onPressed: () async {
+                    await _speak(word);
+                    setDialogState(() {});
+                  },
                 ),
-                onPressed: () async {
-                  await widget.dbService.toggleFavorite(word);
-                  setDialogState(() {});
-                  _loadFavorites();
-                },
-              ),
-            ],
-          ),
-          content: SingleChildScrollView(
+                Expanded(child: Text('${word.entri.toUpperCase()} ${word.homonimKe ?? ''}')),
+                IconButton(
+                  icon: Icon(
+                    word.isFavorite ? Icons.favorite : Icons.favorite_border,
+                    color: word.isFavorite ? Colors.red : null,
+                  ),
+                  onPressed: () async {
+                    await widget.dbService.toggleFavorite(word);
+                    setDialogState(() {});
+                    _loadFavorites();
+                  },
+                ),
+              ],
+            ),
+            content: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -1039,8 +1134,26 @@ class _FavoritesPageState extends State<FavoritesPage> {
                   const SizedBox(height: 16),
                   const Text('Sub-Entri:', style: TextStyle(fontWeight: FontWeight.bold)),
                   ...word.subEntri.map((s) => Padding(
-                        padding: const EdgeInsets.only(top: 4.0),
-                        child: Text('• ${s.frasa.toUpperCase()}: ${_formatSentence(s.arti)}'),
+                        padding: const EdgeInsets.only(top: 8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('• ${s.frasa.toUpperCase()}: ${_formatSentence(s.arti)}', 
+                                 style: const TextStyle(fontWeight: FontWeight.w500)),
+                            if (s.contohPenggunaan?.kalimatBiak != null && s.contohPenggunaan!.kalimatBiak!.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(left: 12.0),
+                                child: Text('Contoh: ${s.contohPenggunaan!.kalimatBiak}', 
+                                     style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                              ),
+                            if (s.contohPenggunaan?.terjemahanIndonesia != null && s.contohPenggunaan!.terjemahanIndonesia!.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(left: 12.0),
+                                child: Text('Artinya: ${_formatSentence(s.contohPenggunaan!.terjemahanIndonesia)}', 
+                                     style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                              ),
+                          ],
+                        ),
                       )),
                 ],
               ],
@@ -1049,16 +1162,11 @@ class _FavoritesPageState extends State<FavoritesPage> {
           actions: [
             TextButton(onPressed: () => Navigator.pop(context), child: const Text('Tutup')),
           ],
-        ),
-      ),
-    );
-  }
+        );
+      },
+    ),
+  );
 }
-
-class FavoritesPlaceholder extends StatelessWidget {
-  const FavoritesPlaceholder({super.key});
-  @override
-  Widget build(BuildContext context) => const Center(child: Text('Fitur Favorit akan segera hadir!'));
 }
 
 class AboutPage extends StatelessWidget {
@@ -1520,6 +1628,9 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
       ..subEntri = _subEntriList.map((s) {
         s.frasa = s.frasa.trim().toUpperCase();
         s.arti = _formatSentence(s.arti);
+        if (s.contohPenggunaan != null) {
+          s.contohPenggunaan!.terjemahanIndonesia = _formatSentence(s.contohPenggunaan!.terjemahanIndonesia);
+        }
         return s;
       }).toList();
 
@@ -1696,6 +1807,22 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
                         initialValue: _subEntriList[idx].arti,
                         decoration: const InputDecoration(labelText: 'Arti Frasa'),
                         onChanged: (v) => _subEntriList[idx].arti = v,
+                      ),
+                      TextFormField(
+                        initialValue: _subEntriList[idx].contohPenggunaan?.kalimatBiak,
+                        decoration: const InputDecoration(labelText: 'Contoh Kalimat (Biak)'),
+                        onChanged: (v) {
+                          _subEntriList[idx].contohPenggunaan ??= ContohPenggunaan();
+                          _subEntriList[idx].contohPenggunaan!.kalimatBiak = v;
+                        },
+                      ),
+                      TextFormField(
+                        initialValue: _subEntriList[idx].contohPenggunaan?.terjemahanIndonesia,
+                        decoration: const InputDecoration(labelText: 'Terjemahan (Indonesia)'),
+                        onChanged: (v) {
+                          _subEntriList[idx].contohPenggunaan ??= ContohPenggunaan();
+                          _subEntriList[idx].contohPenggunaan!.terjemahanIndonesia = v;
+                        },
                       ),
                     ],
                   ),

@@ -261,7 +261,7 @@
     "kelas_kata": "Benda",
     "definisi": [
       {
-        "arti": "Keladi (yang gatai apabila dimakan)\n",
+        "arti": "Keladi (yang gatal apabila dimakan)",
         "contoh_penggunaan": {
           "kalimat_biak": "W'anan abir orya awer ",
           "terjemahan_indonesia": "Engkau jangan makan keladi itu."
@@ -592,5 +592,529 @@
       }
     ],
     "sub_entri": []
+  },
+  {
+    "id": "BIAK_032",
+    "entri": "ADIKBA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Keladi air",
+        "contoh_penggunaan": {
+          "kalimat_biak": "Si ker adikba fanam warbeyer",
+          "terjemahan_indonesia": "Mereka menanam keladi air dekat sumur."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_033",
+    "entri": "ADOF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Belut laut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "Adof si kenem ro masen ia",
+          "terjemahan_indonesia": "Belut-belut laut hidup di air laut itu ."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_034",
+    "entri": "ADOREN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Jembatan (pada rumah-rumah yang dibangun di atas air).",
+        "contoh_penggunaan": {
+          "kalimat_biak": "adoren na ro rum sena na pok ba ",
+          "terjemahan_indonesia": "Jembatan-jembatan pada rumah-rumah mereka tidak kuat."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_035",
+    "entri": "ADU",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menolak",
+        "contoh_penggunaan": {
+          "kalimat_biak": "I d'adu farsarser byeda ",
+          "terjemahan_indonesia": "Ia menolak persembahannya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_036",
+    "entri": "ADU",
+    "homonim_ke": null,
+    "dialek": "Numfor, sopen",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menurunkan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "Abraham i d'adu Isak ",
+          "terjemahan_indonesia": "Abraham menurunkan lsak."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_037",
+    "entri": "ADUAR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tuba",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ko mun in sill kuker aduar ",
+          "terjemahan_indonesia": "Kita membunuh ikan-ikan dengan tuba."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_038",
+    "entri": "ADUFEN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Melangkahi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'adufen akyon yeda awer ",
+          "terjemahan_indonesia": "Engkau jangan melangkahi tongkat saya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_039",
+    "entri": "ADUMEK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tangkai/pegangan (untuk pisau,sabit dsb.)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya kin ino adumek ro rwa kaku",
+          "terjemahan_indonesia": "Saya memegang tangkai pisau ditangan kanan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_040",
+    "entri": "ADWAR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Sendok papeda (terbuat dari kayu untuk memutar/mengaduk bubur sagu)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "su i krafro adwar",
+          "terjemahan_indonesia": "Papeda itu melekat pada sendok papeda."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_041",
+    "entri": "ADWE",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Galah (untuk menjalankan perahu dengan jalan menolakkannya ditanah/lumpur)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "adwe ine i kwan kaku",
+          "terjemahan_indonesia": "Galah ini panjang sekali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_042",
+    "entri": "ADWEBER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Daging kelapa:",
+        "contoh_penggunaan": {
+          "kalimat_biak": " i d'an adweber",
+          "terjemahan_indonesia": "Ia makan daging kelapa"
+        }
+      },
+      {
+        "arti": "Sendok tempurung",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i frur adweber oso be aya ",
+          "terjemahan_indonesia": "Ia membuat sebuah sendok tempurung untuk saya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_043",
+    "entri": "ADWOR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bia susu (jenis kerang-kerangan)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si s'anan adwor orne ",
+          "terjemahan_indonesia": "Mereka makan bia susu ini."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_044",
+    "entri": "AF",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Guna-guna, santet",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa farbuk kuker insos ia snar af beda ",
+          "terjemahan_indonesia": "Engkau dapat kawin dengan gadis itu sebab guna-gunamu ."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_045",
+    "entri": "AF",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Kecil",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'un bom be af",
+          "terjemahan_indonesia": "Ia membawa tombak kecil."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_046",
+    "entri": "AFABE",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Nyaring",
+        "contoh_penggunaan": {
+          "kalimat_biak": "bati byeda kianes afabe kaku",
+          "terjemahan_indonesia": "Kawannya menangis nyaring sekali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_047",
+    "entri": "AFAFER",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Boros",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'afafer kaku awer",
+          "terjemahan_indonesia": "Engkau jangan boros sekali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_048",
+    "entri": "AFAFER",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Melulu (terus-menerus)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'an in sia afafer",
+          "terjemahan_indonesia": "Ia makan ikan-ikan melulu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_049",
+    "entri": "AFAFOR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Mengutuk",
+        "contoh_penggunaan": {
+          "kalimat_biak": "Manseren I d'afafor kawasa be barbor ",
+          "terjemahan_indonesia": "Tuhan mengutuk orang-orang yang jahat."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_050",
+    "entri": "AFEN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Mengemasi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'afen robena sena ",
+          "terjemahan_indonesia": "Mereka mengemasl harta benda mereka."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_051",
+    "entri": "AFER",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kapur",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i kram afer dine ",
+          "terjemahan_indonesia": "Ia menimbun kapur di sini."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_052",
+    "entri": "AFER",
+    "homonim_ke": 2,
+    "dialek": "Manwor, numfor, samber",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Memadamkan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'afer padamara",
+          "terjemahan_indonesia": "Ia memadamkan lampu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_053",
+    "entri": "AFNAK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Kiriman",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'un kmari afnak byeda",
+          "terjemahan_indonesia": "Ia membawa kiriman ayahnya"
+        }
+      },
+      {
+        "arti": "Mengirimkan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'afnak surat oso faro Yoram",
+          "terjemahan_indonesia": "Ia mengirimkan sepucuk surat kepada yoram."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_054",
+    "entri": "AFNOF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Agas",
+        "contoh_penggunaan": {
+          "kalimat_biak": "afnof oso i d'ark wesi byeda",
+          "terjemahan_indonesia": "Seekor agas menggigit kakinya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_055",
+    "entri": "AFOMI",
+    "homonim_ke": null,
+    "dialek": "Numfor",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kemenakan/keponakan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "afomi yeda ira be rum farkor",
+          "terjemahan_indonesia": "Kemenakan saya pergi ke sekolah"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_056",
+    "entri": "AFRUF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Mengejapkan (mata)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "I d'afruf mgasi",
+          "terjemahan_indonesia": "Ia mengejapkan matanya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_057",
+    "entri": "AFUR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Atap",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si frur afur",
+          "terjemahan_indonesia": "Mereka membuat atap"
+        }
+      },
+      {
+        "arti": "Mengatapi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'afur rum beda",
+          "terjemahan_indonesia": "Mereka mengatapi rumahmu"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_058",
+    "entri": "AFYAK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bantal",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'un keru i be afyak",
+          "terjemahan_indonesia": "Ia mengambil batu itu sebagai bantal"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_059",
+    "entri": "AFYO",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kabut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ro mob iwa bie afyo oso ba ",
+          "terjemahan_indonesia": "Ditempat itu tidak ada sesuatu kabut."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_060",
+    "entri": "AI BON",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Buah-buahan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "biuk rofanan ma ai bon faro si",
+          "terjemahan_indonesia": "Ia memberikan sayuran dan buah-buahan kepada mereka ."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "AI BON",
+        "kelas_kata": null,
+        "arti": "Buah-buahan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      }
+    ]
   }
 ]
