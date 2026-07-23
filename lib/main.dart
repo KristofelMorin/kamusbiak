@@ -208,23 +208,49 @@ class MainScaffold extends StatefulWidget {
 }
 
 class _MainScaffoldState extends State<MainScaffold> {
-  int _selectedIndex = 0;
+  int _selectedIndex = 2; // Default ke menu 'Cari' (Indeks 2)
   late List<Widget> _pages;
 
   @override
   void initState() {
     super.initState();
     _pages = [
-      SearchPage(dbService: widget.dbService),
       GamePage(dbService: widget.dbService),
       FavoritesPage(dbService: widget.dbService),
+      SearchPage(dbService: widget.dbService),
       SettingsPage(dbService: widget.dbService),
       const AboutPage(),
     ];
   }
 
+  Future<void> _onItemTapped(int index) async {
+    if (_selectedIndex == index) return;
+
+    // Proteksi jika sedang di menu Game (Index 0)
+    if (_selectedIndex == 0) {
+      final confirm = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Tinggalkan Game?'),
+          content: const Text('Progres permainan saat ini akan hilang.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
+            TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Ya')),
+          ],
+        ),
+      );
+      if (confirm != true) return;
+    }
+
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
@@ -244,45 +270,97 @@ class _MainScaffoldState extends State<MainScaffold> {
         if (confirm == true) exit(0);
       },
       child: Scaffold(
-        body: _selectedIndex == 1 
-            ? GamePage(key: UniqueKey(), dbService: widget.dbService)
-            : _selectedIndex == 2
-                ? FavoritesPage(key: UniqueKey(), dbService: widget.dbService)
-                : IndexedStack(
-                    index: _selectedIndex == 0 ? 0 : (_selectedIndex > 2 ? _selectedIndex - 2 : 0),
-                    children: [
-                      _pages[0], // Search
-                      _pages[3], // Settings
-                      _pages[4], // About
-                    ],
-                  ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) async {
-            if (_selectedIndex == 1 && index != 1) {
-              final confirm = await showDialog<bool>(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: const Text('Tinggalkan Game?'),
-                  content: const Text('Progres permainan saat ini akan hilang.'),
-                  actions: [
-                    TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
-                    TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Ya')),
-                  ],
-                ),
-              );
-              if (confirm != true) return;
-            }
-            setState(() {
-              _selectedIndex = index;
-            });
-          },
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.search), label: 'Cari'),
-            NavigationDestination(icon: Icon(Icons.videogame_asset), label: 'Game'),
-            NavigationDestination(icon: Icon(Icons.favorite_border), label: 'Favorit'),
-            NavigationDestination(icon: Icon(Icons.settings), label: 'Pengaturan'),
-            NavigationDestination(icon: Icon(Icons.info_outline), label: 'Info'),
+        extendBody: true, // Agar body di bawah BottomAppBar jika transparan
+        body: IndexedStack(
+          index: _selectedIndex,
+          children: [
+            GamePage(key: UniqueKey(), dbService: widget.dbService),
+            FavoritesPage(key: UniqueKey(), dbService: widget.dbService),
+            _pages[2], // Search
+            _pages[3], // Settings
+            _pages[4], // About
+          ],
+        ),
+        floatingActionButton: Container(
+          width: 70,
+          height: 70,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha(30),
+                blurRadius: 10,
+                offset: const Offset(0, -4),
+              ),
+            ],
+          ),
+          padding: const EdgeInsets.all(4), // Jarak bulatan putih dengan tombol merah
+          child: FloatingActionButton(
+            onPressed: () => _onItemTapped(2),
+            backgroundColor: _selectedIndex == 2 ? theme.colorScheme.primary : Colors.grey.shade400,
+            shape: const CircleBorder(),
+            elevation: 0,
+            child: const Icon(Icons.search, size: 35, color: Colors.white),
+          ),
+        ),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        bottomNavigationBar: BottomAppBar(
+          shape: const CircularNotchedRectangle(),
+          notchMargin: 8.0,
+          color: Colors.white,
+          elevation: 20,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // Bagian Kiri (Game & Favorit)
+              Row(
+                children: [
+                  _buildNavItem(0, Icons.videogame_asset, 'Game'),
+                  _buildNavItem(1, Icons.favorite, 'Favorit'),
+                ],
+              ),
+              const SizedBox(width: 40), // Ruang kosong untuk FAB di tengah
+              // Bagian Kanan (Pengaturan & Info)
+              Row(
+                children: [
+                  _buildNavItem(3, Icons.settings, 'Atur'),
+                  _buildNavItem(4, Icons.info_outline, 'Info'),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNavItem(int index, IconData icon, String label) {
+    final isSelected = _selectedIndex == index;
+    final theme = Theme.of(context);
+    
+    return InkWell(
+      onTap: () => _onItemTapped(index),
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        width: MediaQuery.of(context).size.width * 0.18,
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon, 
+              color: isSelected ? theme.colorScheme.primary : Colors.grey,
+              size: isSelected ? 28 : 24,
+            ),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                color: isSelected ? theme.colorScheme.primary : Colors.grey,
+              ),
+            ),
           ],
         ),
       ),
