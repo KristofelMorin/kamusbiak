@@ -667,9 +667,9 @@ class _GamePageState extends State<GamePage> {
         setState(() {
           _secondsRemaining--;
         });
-        // Beri efek suara detik di 5 detik terakhir
-        if (_secondsRemaining <= 5 && _secondsRemaining > 0) {
-          _playSound('tick.mp3');
+        // Mulai suara "menyambung" tepat di 5 detik terakhir
+        if (_secondsRemaining == 5) {
+          _playSound('tick.mp3', loop: true);
         }
       } else {
         _checkAnswer(""); // Waktu habis
@@ -677,11 +677,11 @@ class _GamePageState extends State<GamePage> {
     });
   }
 
-  Future<void> _playSound(String fileName) async {
+  Future<void> _playSound(String fileName, {bool loop = false}) async {
     try {
-      // Gunakan instance _audioPlayer yang sudah ada agar bisa dikontrol (stop/play)
-      // Stop suara sebelumnya agar tidak terjadi penumpukan/suara ganda
       await _audioPlayer.stop();
+      // Set mode loop jika diminta (untuk suara detik agar menyambung)
+      await _audioPlayer.setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.release);
       await _audioPlayer.setVolume(0.8);
       await _audioPlayer.play(AssetSource('sounds/$fileName'));
     } catch (e) {
