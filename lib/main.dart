@@ -80,7 +80,7 @@ class _LandingPageState extends State<LandingPage> with SingleTickerProviderStat
   Future<void> _navigateToHome() async {
     await Future.wait([
       widget.dbService.init(),
-      Future.delayed(const Duration(seconds: 4)),
+      Future.delayed(const Duration(seconds: 7)),
     ]);
 
     if (mounted) {
@@ -176,14 +176,6 @@ class _LandingPageState extends State<LandingPage> with SingleTickerProviderStat
                       ),
                     ),
                     const SizedBox(height: 64),
-                    const SizedBox(
-                      width: 30,
-                      height: 30,
-                      child: CircularProgressIndicator(
-                        color: Colors.white,
-                        strokeWidth: 2,
-                      ),
-                    ),
                   ],
                 ),
               ),
