@@ -233,10 +233,13 @@ class _MainScaffoldState extends State<MainScaffold> {
 
   Future<void> _onItemTapped(int index) async {
     if (_selectedIndex == index) {
-      // Jika sudah di menu Cari dan ditekan lagi, tetap aktifkan keyboard
       if (index == 2) _searchFocusNode.requestFocus();
       return;
     }
+
+    // Ambil referensi ke GamePage state melalui context jika perlu, 
+    // atau biarkan GamePage menangani lifecycle-nya sendiri.
+    // Namun untuk kepastian, kita bisa hentikan BGM di sini.
 
     // Proteksi jika sedang di menu Game (Index 0)
     if (_selectedIndex == 0) {
@@ -259,7 +262,6 @@ class _MainScaffoldState extends State<MainScaffold> {
     });
 
     if (index == 2) {
-      // Beri sedikit delay agar IndexedStack selesai berpindah sebelum fokus
       Future.delayed(const Duration(milliseconds: 100), () {
         _searchFocusNode.requestFocus();
       });
@@ -293,7 +295,10 @@ class _MainScaffoldState extends State<MainScaffold> {
         body: IndexedStack(
           index: _selectedIndex,
           children: [
-            GamePage(key: UniqueKey(), dbService: widget.dbService),
+            // Gunakan conditional rendering agar GamePage hancur saat pindah tab
+            _selectedIndex == 0 
+                ? GamePage(key: UniqueKey(), dbService: widget.dbService)
+                : const SizedBox.shrink(),
             FavoritesPage(key: UniqueKey(), dbService: widget.dbService),
             _pages[2], // Search
             _pages[3], // Settings
@@ -302,9 +307,9 @@ class _MainScaffoldState extends State<MainScaffold> {
         ),
         bottomNavigationBar: BottomAppBar(
           padding: const EdgeInsets.symmetric(horizontal: 10),
-          height: 65,
-          color: theme.colorScheme.primary, // Latar belakang Merah Utama
-          elevation: 20,
+          height: 70,
+          color: const Color(0xFFFFEBEE), // Warna Merah Pucat (Softer)
+          elevation: 10,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
@@ -323,34 +328,31 @@ class _MainScaffoldState extends State<MainScaffold> {
   Widget _buildSearchItem() {
     final isSelected = _selectedIndex == 2;
     final theme = Theme.of(context);
-    final color = isSelected ? theme.colorScheme.primary : Colors.grey.shade400;
+    final color = isSelected ? theme.colorScheme.primary : Colors.grey.shade600;
     
     return InkWell(
       onTap: () => _onItemTapped(2),
       borderRadius: BorderRadius.circular(35),
-      child: Transform.translate(
-        offset: const Offset(0, -18), 
-        child: Container(
-          width: 70,
-          height: 70,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            shape: BoxShape.circle,
-            border: Border.all(color: color, width: 3), 
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withAlpha(isSelected ? 40 : 20),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Center(
-            child: Icon(
-              Icons.search, 
-              size: 35, 
-              color: color, 
+      child: Container(
+        width: 60,
+        height: 60,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          shape: BoxShape.circle,
+          border: Border.all(color: color, width: isSelected ? 3 : 1), 
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withAlpha(isSelected ? 30 : 10),
+              blurRadius: 5,
+              offset: const Offset(0, 2),
             ),
+          ],
+        ),
+        child: Center(
+          child: Icon(
+            Icons.search, 
+            size: 30, 
+            color: color, 
           ),
         ),
       ),
@@ -361,9 +363,8 @@ class _MainScaffoldState extends State<MainScaffold> {
     final isSelected = _selectedIndex == index;
     final theme = Theme.of(context);
     
-    // Warna: Kuning saat dipilih, Putih saat tidak dipilih
-    final activeColor = theme.colorScheme.secondary;
-    final inactiveColor = Colors.white;
+    final activeColor = theme.colorScheme.primary;
+    final inactiveColor = Colors.grey.shade700;
     final itemColor = isSelected ? activeColor : inactiveColor;
     
     return InkWell(
