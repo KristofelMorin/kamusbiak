@@ -869,7 +869,7 @@ class _GamePageState extends State<GamePage> {
 
     // TAMPILAN DINAMIS DALAM SATU SCAFFOLD
     Widget currentView;
-    String title = "Permainan";
+    String title = "GAME";
 
     if (!_hasGameStarted) {
       currentView = _buildGuideView(theme);
@@ -1284,7 +1284,7 @@ class AboutPage extends StatelessWidget {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Info Aplikasi', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+        title: const Text('INFO APLIKASI', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
         backgroundColor: theme.colorScheme.primary,
         centerTitle: true,
       ),
@@ -1342,7 +1342,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Pengaturan', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+        title: const Text('PENGATURAN', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
         backgroundColor: theme.colorScheme.primary,
         centerTitle: true,
       ),
