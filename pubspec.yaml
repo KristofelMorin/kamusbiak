@@ -29,12 +29,14 @@ dev_dependencies:
 flutter_launcher_icons:
   android: "ic_launcher"
   ios: true
-  image_path: "assets/logo.png"
+  image_path: "assets/logo-baru.png"
   min_sdk_android: 21
+  adaptive_icon_background: "#D32F2F"
+  adaptive_icon_foreground: "assets/logo-baru.png"
 
 flutter:
   uses-material-design: true
   assets:
     - data-kamus.json
-    - assets/logo.png
+    - assets/logo-baru.png
     - assets/sounds/
