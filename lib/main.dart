@@ -130,7 +130,7 @@ class _LandingPageState extends State<LandingPage> with SingleTickerProviderStat
                           ),
                           child: ClipOval(
                             child: Image.asset(
-                              'assets/logo-baru.png',
+                              'assets/landing-page.png',
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -138,6 +138,28 @@ class _LandingPageState extends State<LandingPage> with SingleTickerProviderStat
                       ],
                     ),
                     const SizedBox(height: 32),
+                    const Text(
+                      'WOSBYAK',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 42,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 8,
+                        shadows: [
+                          Shadow(offset: Offset(0, 4), blurRadius: 10, color: Colors.black26),
+                        ],
+                      ),
+                    ),
+                    const Text(
+                      'KAMUS BIAK',
+                      style: TextStyle(
+                        color: Color(0xFFFFC107),
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 4,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                       decoration: BoxDecoration(
