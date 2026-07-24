@@ -680,7 +680,8 @@ class GamePage extends StatefulWidget {
 }
 
 class _GamePageState extends State<GamePage> {
-  List<WordEntry> _allEntries = [];
+  List<WordEntry> _allPool = []; // Seluruh data dari DB
+  List<WordEntry> _allEntries = []; // 10 Soal yang dipilih
   bool _isLoading = true;
   bool _hasGameStarted = false; // Flag untuk halaman panduan
   int _currentQuestionIndex = 0;
@@ -757,10 +758,18 @@ class _GamePageState extends State<GamePage> {
     final entries = await widget.dbService.getAllEntries();
     if (mounted) {
       setState(() {
-        _allEntries = List.from(entries)..shuffle();
-        if (_allEntries.length > 10) _allEntries = _allEntries.take(10).toList();
+        _allPool = List.from(entries);
+        _generateSessionQuestions();
         _isLoading = false;
       });
+    }
+  }
+
+  void _generateSessionQuestions() {
+    if (_allPool.isEmpty) return;
+    _allEntries = List.from(_allPool)..shuffle();
+    if (_allEntries.length > 10) {
+      _allEntries = _allEntries.take(10).toList();
     }
   }
 
@@ -798,6 +807,7 @@ class _GamePageState extends State<GamePage> {
 
   void _startNewGame() {
     _setupAndPlayBGM(); // Pastikan musik tetap/mulai berputar
+    _generateSessionQuestions(); // Acak ulang dan pilih 10 soal baru dari pool
     setState(() {
       _currentQuestionIndex = 0;
       _score = 0;
