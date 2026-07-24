@@ -211,13 +211,14 @@ class _MainScaffoldState extends State<MainScaffold> {
   int _selectedIndex = 2; // Default ke menu 'Cari' (Indeks 2)
   late List<Widget> _pages;
   late FocusNode _searchFocusNode;
+  int _gameSessionId = 0; // Untuk mereset GamePage
 
   @override
   void initState() {
     super.initState();
     _searchFocusNode = FocusNode();
     _pages = [
-      GamePage(dbService: widget.dbService),
+      const SizedBox.shrink(), // Placeholder for GamePage
       FavoritesPage(dbService: widget.dbService),
       SearchPage(dbService: widget.dbService, focusNode: _searchFocusNode),
       SettingsPage(dbService: widget.dbService),
@@ -237,10 +238,6 @@ class _MainScaffoldState extends State<MainScaffold> {
       return;
     }
 
-    // Ambil referensi ke GamePage state melalui context jika perlu, 
-    // atau biarkan GamePage menangani lifecycle-nya sendiri.
-    // Namun untuk kepastian, kita bisa hentikan BGM di sini.
-
     // Proteksi jika sedang di menu Game (Index 0)
     if (_selectedIndex == 0) {
       final confirm = await showDialog<bool>(
@@ -259,6 +256,9 @@ class _MainScaffoldState extends State<MainScaffold> {
 
     setState(() {
       _selectedIndex = index;
+      if (index == 0) {
+        _gameSessionId++; // Update ID untuk memicu pembuatan GamePage baru
+      }
     });
 
     if (index == 2) {
@@ -270,8 +270,6 @@ class _MainScaffoldState extends State<MainScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
@@ -295,9 +293,8 @@ class _MainScaffoldState extends State<MainScaffold> {
         body: IndexedStack(
           index: _selectedIndex,
           children: [
-            // Gunakan conditional rendering agar GamePage hancur saat pindah tab
             _selectedIndex == 0 
-                ? GamePage(key: UniqueKey(), dbService: widget.dbService)
+                ? GamePage(key: ValueKey('game_$_gameSessionId'), dbService: widget.dbService)
                 : const SizedBox.shrink(),
             FavoritesPage(key: UniqueKey(), dbService: widget.dbService),
             _pages[2], // Search
@@ -720,7 +717,7 @@ class _GamePageState extends State<GamePage> {
       android: AudioContextAndroid(
         contentType: AndroidContentType.music,
         usageType: AndroidUsageType.game,
-        audioFocus: AndroidAudioFocus.gain,
+        audioFocus: AndroidAudioFocus.gainTransientMayDuck,
       ),
       iOS: AudioContextIOS(
         category: AVAudioSessionCategory.ambient,
@@ -733,7 +730,9 @@ class _GamePageState extends State<GamePage> {
   @override
   void dispose() {
     _timer?.cancel();
+    _audioPlayer.stop();
     _audioPlayer.dispose();
+    _bgmPlayer.stop();
     _bgmPlayer.dispose();
     _confettiController.dispose();
     super.dispose();
@@ -831,7 +830,7 @@ class _GamePageState extends State<GamePage> {
 
   void _checkAnswer(String selected) {
     _timer?.cancel();
-    _audioPlayer.stop(); // HENTIKAN suara detik/SFX segera setelah soal dijawab
+    _audioPlayer.stop(); // Hentikan detik jam seketika
 
     final currentWord = _allEntries[_currentQuestionIndex];
     final bool isCorrect = selected == _correctAnswer;
@@ -908,6 +907,7 @@ class _GamePageState extends State<GamePage> {
         padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const Text('TEBAK KATA', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, letterSpacing: 4, color: Colors.black54)),
             const SizedBox(height: 24),
@@ -923,27 +923,35 @@ class _GamePageState extends State<GamePage> {
             const SizedBox(height: 16),
             const Text('Panduan Bermain', textAlign: TextAlign.center, style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
             const SizedBox(height: 32),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                _buildGuideItem(Icons.timer, 'Waktu Anda hanya 15 detik per soal.'),
-                _buildGuideItem(Icons.quiz, 'Terdapat ${_allEntries.length} soal pilihan ganda.'),
-                _buildGuideItem(Icons.stars, 'Dapatkan skor minimal 6 untuk lulus!'),
-                _buildGuideItem(Icons.warning_amber_rounded, 'Progres hilang jika Anda keluar aplikasi.'),
-              ],
+            // Centering the items using a constrained container
+            Container(
+              constraints: const BoxConstraints(maxWidth: 400),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  _buildGuideItem(Icons.timer, 'Waktu Anda hanya 15 detik per soal.'),
+                  _buildGuideItem(Icons.quiz, 'Terdapat ${_allEntries.length} soal pilihan ganda.'),
+                  _buildGuideItem(Icons.stars, 'Dapatkan skor minimal 6 untuk lulus!'),
+                  _buildGuideItem(Icons.music_note, 'Musik latar akan menemanimu bermain.'),
+                ],
+              ),
             ),
             const SizedBox(height: 48),
-            ElevatedButton(
-              onPressed: _startNewGame,
-              style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
-                backgroundColor: theme.colorScheme.primary,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                elevation: 5,
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: _startNewGame, 
+                icon: const Icon(Icons.play_circle_filled, size: 28),
+                label: const Text('MULAI SEKARANG', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 18),
+                  backgroundColor: theme.colorScheme.primary,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  elevation: 8,
+                ),
               ),
-              child: const Text('MULAI PERMAINAN', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
             ),
           ],
         ),
