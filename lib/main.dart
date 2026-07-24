@@ -336,12 +336,13 @@ class _MainScaffoldState extends State<MainScaffold> {
         decoration: BoxDecoration(
           color: Colors.white,
           shape: BoxShape.circle,
-          border: Border.all(color: color, width: isSelected ? 3 : 1), 
+          border: Border.all(color: color, width: isSelected ? 1.5 : 1), 
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withAlpha(isSelected ? 30 : 10),
-              blurRadius: 5,
-              offset: const Offset(0, 2),
+              color: Colors.black.withAlpha(isSelected ? 40 : 15),
+              blurRadius: 12,
+              spreadRadius: 1,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
