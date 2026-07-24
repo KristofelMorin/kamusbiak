@@ -200,6 +200,7 @@ class _MainScaffoldState extends State<MainScaffold> {
   late List<Widget> _pages;
   late FocusNode _searchFocusNode;
   int _gameSessionId = 0; // Untuk mereset GamePage
+  bool _isGameInProgress = false;
 
   @override
   void initState() {
@@ -227,7 +228,7 @@ class _MainScaffoldState extends State<MainScaffold> {
     }
 
     // Proteksi jika sedang di menu Game (Index 0)
-    if (_selectedIndex == 0) {
+    if (_selectedIndex == 0 && _isGameInProgress) {
       final confirm = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
@@ -246,6 +247,7 @@ class _MainScaffoldState extends State<MainScaffold> {
       _selectedIndex = index;
       if (index == 0) {
         _gameSessionId++; // Update ID untuk memicu pembuatan GamePage baru
+        _isGameInProgress = false; // Reset status saat masuk kembali ke panduan
       }
     });
 
@@ -282,7 +284,13 @@ class _MainScaffoldState extends State<MainScaffold> {
           index: _selectedIndex,
           children: [
             _selectedIndex == 0 
-                ? GamePage(key: ValueKey('game_$_gameSessionId'), dbService: widget.dbService)
+                ? GamePage(
+                    key: ValueKey('game_$_gameSessionId'), 
+                    dbService: widget.dbService,
+                    onStatusChanged: (inProgress) {
+                      setState(() => _isGameInProgress = inProgress);
+                    },
+                  )
                 : const SizedBox.shrink(),
             FavoritesPage(key: UniqueKey(), dbService: widget.dbService),
             _pages[2], // Search
@@ -664,7 +672,8 @@ class _SearchPageState extends State<SearchPage> {
 
 class GamePage extends StatefulWidget {
   final DatabaseService dbService;
-  const GamePage({super.key, required this.dbService});
+  final Function(bool)? onStatusChanged;
+  const GamePage({super.key, required this.dbService, this.onStatusChanged});
 
   @override
   State<GamePage> createState() => _GamePageState();
@@ -798,6 +807,7 @@ class _GamePageState extends State<GamePage> {
       _gameResults.clear();
       _generateOptions();
     });
+    widget.onStatusChanged?.call(true);
     _startTimer();
   }
 
@@ -842,6 +852,7 @@ class _GamePageState extends State<GamePage> {
         _startTimer();
       } else {
         _isGameOver = true;
+        widget.onStatusChanged?.call(false);
         // Musik BGM tetap berputar di skor akhir (jangan di-stop)
         
         // Mainkan suara hasil di Skor Akhir
