@@ -39,4 +39,5 @@ flutter:
   assets:
     - data-kamus.json
     - assets/logo-baru.png
+    - assets/landing-page.png
     - assets/sounds/
