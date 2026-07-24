@@ -116,8 +116,8 @@ class _LandingPageState extends State<LandingPage> with SingleTickerProviderStat
                       alignment: Alignment.center,
                       children: [
                         Container(
-                          width: 220,
-                          height: 220,
+                          width: 280,
+                          height: 280,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             boxShadow: [
