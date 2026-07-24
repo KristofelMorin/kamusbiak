@@ -938,14 +938,13 @@ class _GamePageState extends State<GamePage> {
               ),
             ),
             const SizedBox(height: 48),
-            SizedBox(
-              width: double.infinity,
+            Center(
               child: ElevatedButton.icon(
                 onPressed: _startNewGame, 
                 icon: const Icon(Icons.play_circle_filled, size: 28),
-                label: const Text('MULAI SEKARANG', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
+                label: const Text('MULAI', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 18),
+                  padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 32),
                   backgroundColor: theme.colorScheme.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -991,7 +990,7 @@ class _GamePageState extends State<GamePage> {
                 _checkAnswer(opt);
               },
               style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
               child: Text(opt, style: const TextStyle(fontSize: 18), textAlign: TextAlign.center),
@@ -1053,6 +1052,7 @@ class _GamePageState extends State<GamePage> {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 100), // Memberi ruang ekstra agar tidak tertutup navigasi
                   ],
                 ),
               ),
