@@ -210,21 +210,33 @@ class MainScaffold extends StatefulWidget {
 class _MainScaffoldState extends State<MainScaffold> {
   int _selectedIndex = 2; // Default ke menu 'Cari' (Indeks 2)
   late List<Widget> _pages;
+  late FocusNode _searchFocusNode;
 
   @override
   void initState() {
     super.initState();
+    _searchFocusNode = FocusNode();
     _pages = [
       GamePage(dbService: widget.dbService),
       FavoritesPage(dbService: widget.dbService),
-      SearchPage(dbService: widget.dbService),
+      SearchPage(dbService: widget.dbService, focusNode: _searchFocusNode),
       SettingsPage(dbService: widget.dbService),
       const AboutPage(),
     ];
   }
 
+  @override
+  void dispose() {
+    _searchFocusNode.dispose();
+    super.dispose();
+  }
+
   Future<void> _onItemTapped(int index) async {
-    if (_selectedIndex == index) return;
+    if (_selectedIndex == index) {
+      // Jika sudah di menu Cari dan ditekan lagi, tetap aktifkan keyboard
+      if (index == 2) _searchFocusNode.requestFocus();
+      return;
+    }
 
     // Proteksi jika sedang di menu Game (Index 0)
     if (_selectedIndex == 0) {
@@ -245,6 +257,13 @@ class _MainScaffoldState extends State<MainScaffold> {
     setState(() {
       _selectedIndex = index;
     });
+
+    if (index == 2) {
+      // Beri sedikit delay agar IndexedStack selesai berpindah sebelum fokus
+      Future.delayed(const Duration(milliseconds: 100), () {
+        _searchFocusNode.requestFocus();
+      });
+    }
   }
 
   @override
@@ -270,7 +289,7 @@ class _MainScaffoldState extends State<MainScaffold> {
         if (confirm == true) exit(0);
       },
       child: Scaffold(
-        extendBody: true, // Agar body di bawah BottomAppBar jika transparan
+        extendBody: true, 
         body: IndexedStack(
           index: _selectedIndex,
           children: [
@@ -281,54 +300,57 @@ class _MainScaffoldState extends State<MainScaffold> {
             _pages[4], // About
           ],
         ),
-        floatingActionButton: Container(
+        bottomNavigationBar: BottomAppBar(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          height: 65,
+          color: theme.colorScheme.primary, // Latar belakang Merah Utama
+          elevation: 20,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              _buildNavItem(0, Icons.videogame_asset, 'Game'),
+              _buildNavItem(1, Icons.favorite, 'Favorit'),
+              _buildSearchItem(),
+              _buildNavItem(3, Icons.settings, 'Atur'),
+              _buildNavItem(4, Icons.info_outline, 'Info'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSearchItem() {
+    final isSelected = _selectedIndex == 2;
+    final theme = Theme.of(context);
+    final color = isSelected ? theme.colorScheme.primary : Colors.grey.shade400;
+    
+    return InkWell(
+      onTap: () => _onItemTapped(2),
+      borderRadius: BorderRadius.circular(35),
+      child: Transform.translate(
+        offset: const Offset(0, -18), 
+        child: Container(
           width: 70,
           height: 70,
           decoration: BoxDecoration(
             color: Colors.white,
             shape: BoxShape.circle,
+            border: Border.all(color: color, width: 3), 
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withAlpha(30),
+                color: Colors.black.withAlpha(isSelected ? 40 : 20),
                 blurRadius: 10,
-                offset: const Offset(0, -4),
+                offset: const Offset(0, 4),
               ),
             ],
           ),
-          padding: const EdgeInsets.all(4), // Jarak bulatan putih dengan tombol merah
-          child: FloatingActionButton(
-            onPressed: () => _onItemTapped(2),
-            backgroundColor: _selectedIndex == 2 ? theme.colorScheme.primary : Colors.grey.shade400,
-            shape: const CircleBorder(),
-            elevation: 0,
-            child: const Icon(Icons.search, size: 35, color: Colors.white),
-          ),
-        ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        bottomNavigationBar: BottomAppBar(
-          shape: const CircularNotchedRectangle(),
-          notchMargin: 8.0,
-          color: Colors.white,
-          elevation: 20,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Bagian Kiri (Game & Favorit)
-              Row(
-                children: [
-                  _buildNavItem(0, Icons.videogame_asset, 'Game'),
-                  _buildNavItem(1, Icons.favorite, 'Favorit'),
-                ],
-              ),
-              const SizedBox(width: 40), // Ruang kosong untuk FAB di tengah
-              // Bagian Kanan (Pengaturan & Info)
-              Row(
-                children: [
-                  _buildNavItem(3, Icons.settings, 'Atur'),
-                  _buildNavItem(4, Icons.info_outline, 'Info'),
-                ],
-              ),
-            ],
+          child: Center(
+            child: Icon(
+              Icons.search, 
+              size: 35, 
+              color: color, 
+            ),
           ),
         ),
       ),
@@ -338,6 +360,11 @@ class _MainScaffoldState extends State<MainScaffold> {
   Widget _buildNavItem(int index, IconData icon, String label) {
     final isSelected = _selectedIndex == index;
     final theme = Theme.of(context);
+    
+    // Warna: Kuning saat dipilih, Putih saat tidak dipilih
+    final activeColor = theme.colorScheme.secondary;
+    final inactiveColor = Colors.white;
+    final itemColor = isSelected ? activeColor : inactiveColor;
     
     return InkWell(
       onTap: () => _onItemTapped(index),
@@ -350,16 +377,18 @@ class _MainScaffoldState extends State<MainScaffold> {
           children: [
             Icon(
               icon, 
-              color: isSelected ? theme.colorScheme.primary : Colors.grey,
-              size: isSelected ? 28 : 24,
+              color: itemColor,
+              size: 24,
             ),
             Text(
               label,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 10,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                color: isSelected ? theme.colorScheme.primary : Colors.grey,
+                color: itemColor,
               ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ],
         ),
@@ -370,7 +399,8 @@ class _MainScaffoldState extends State<MainScaffold> {
 
 class SearchPage extends StatefulWidget {
   final DatabaseService dbService;
-  const SearchPage({super.key, required this.dbService});
+  final FocusNode? focusNode;
+  const SearchPage({super.key, required this.dbService, this.focusNode});
 
   @override
   State<SearchPage> createState() => _SearchPageState();
@@ -449,6 +479,7 @@ class _SearchPageState extends State<SearchPage> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             child: TextField(
               controller: _searchController,
+              focusNode: widget.focusNode,
               onChanged: _onSearchChanged,
               decoration: InputDecoration(
                 hintText: 'Cari kata Biak atau Indonesia...',
