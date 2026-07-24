@@ -116,28 +116,24 @@ class _LandingPageState extends State<LandingPage> with SingleTickerProviderStat
                       alignment: Alignment.center,
                       children: [
                         Container(
-                          width: 180,
-                          height: 180,
+                          width: 220,
+                          height: 220,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withAlpha(40),
-                                blurRadius: 30,
-                                spreadRadius: 5,
+                                color: Colors.black.withAlpha(50),
+                                blurRadius: 40,
+                                spreadRadius: 2,
                               ),
                             ],
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFFFFD54F), Color(0xFFFFC107)],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
+                          ),
+                          child: ClipOval(
+                            child: Image.asset(
+                              'assets/logo-baru.png',
+                              fit: BoxFit.cover,
                             ),
                           ),
-                        ),
-                        const Icon(
-                          Icons.menu_book_rounded,
-                          size: 90,
-                          color: Color(0xFFD32F2F),
                         ),
                       ],
                     ),
@@ -1304,7 +1300,23 @@ class AboutPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.menu_book_rounded, size: 100, color: theme.colorScheme.primary),
+            Container(
+              width: 120,
+              height: 120,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withAlpha(20),
+                    blurRadius: 10,
+                    offset: const Offset(0, 5),
+                  ),
+                ],
+              ),
+              child: ClipOval(
+                child: Image.asset('assets/logo-baru.png'),
+              ),
+            ),
             const SizedBox(height: 16),
             const Text('WosByak v1.0.0', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
             const Padding(
