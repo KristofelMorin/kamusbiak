@@ -1116,5 +1116,511 @@
         }
       }
     ]
+  },
+  {
+    "id": "BIAK_061",
+    "entri": "AI BON",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Pohon bakau",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ai bon i sur royendi sare.",
+          "terjemahan_indonesia": "Pohon bakau itu. tumbuh di pantai."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "AI KABU",
+        "kelas_kata": null,
+        "arti": "Kayu besi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ai kabu i pakrek kaku",
+          "terjemahan_indonesia": "Kayu besi itu keras sekali"
+        }
+      },
+      {
+        "frasa": "AI KNAM",
+        "kelas_kata": null,
+        "arti": "Pokok kayu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si kar ai knam ia",
+          "terjemahan_indonesia": "Mereka menebang pokok kayu itu."
+        }
+      },
+      {
+        "frasa": "AI KUN",
+        "kelas_kata": null,
+        "arti": "Api unggun",
+        "contoh_penggunaan": {
+          "kalimat_biak": "inari si frur ai kun",
+          "terjemahan_indonesia": "Mereka akan membuat api unggun"
+        }
+      },
+      {
+        "frasa": "AI KUS",
+        "kelas_kata": null,
+        "arti": "Pucuk kayu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ases i d'an ai kus",
+          "terjemahan_indonesia": "Belalang itu makan pucuk kayu"
+        }
+      },
+      {
+        "frasa": "AI MAMUN",
+        "kelas_kata": null,
+        "arti": "Kayu azimat",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'un ai mamun fa i pok ",
+          "terjemahan_indonesia": "Ia membawa kayu azimat supaya ia kuat."
+        }
+      },
+      {
+        "frasa": "AI MASI",
+        "kelas_kata": null,
+        "arti": "Kayu jati",
+        "contoh_penggunaan": {
+          "kalimat_biak": " ai masi i pyum kaku",
+          "terjemahan_indonesia": "Kayu jati itu bagus sekali."
+        }
+      },
+      {
+        "frasa": "AI MGAN",
+        "kelas_kata": null,
+        "arti": "Pohon kenari",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya kon fanam ai mgan",
+          "terjemahan_indonesia": "Saya duduk dekat pohon kenari."
+        }
+      },
+      {
+        "frasa": "AI PIR",
+        "kelas_kata": null,
+        "arti": "Mata kayu:",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ai kus i ·sur ro ai pir",
+          "terjemahan_indonesia": "Pucuk kayu itu tumbuh dari mata kayu."
+        }
+      },
+      {
+        "frasa": "AI POKEM 1",
+        "kelas_kata": null,
+        "arti": "Bangkai",
+        "contoh_penggunaan": {
+          "kalimat_biak": "naf ma man sanen ai pokem sia",
+          "terjemahan_indonesia": "Anjing-anjing dan burung~burung memakan bangka~bangkai itu"
+        }
+      },
+      {
+        "frasa": "AI POKEM 2",
+        "kelas_kata": null,
+        "arti": "Kayu busuk",
+        "contoh_penggunaan": {
+          "kalimat_biak": "kabisasu isur ro ai pokem",
+          "terjemahan_indonesia": "Anggrek itu tumbuh di kayu busuk"
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_062",
+    "entri": "AIBON",
+    "homonim_ke": null,
+    "dialek": "Manwor, numfor",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Jantung",
+        "contoh_penggunaan": {
+          "kalimat_biak": "aibon byeda irada",
+          "terjemahan_indonesia": "Jantungnya bergetar."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_063",
+    "entri": "AIN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Jemu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'ain si mam i ",
+          "terjemahan_indonesia": "Mereka jemu memandangnya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_064",
+    "entri": "AIPA",
+    "homonim_ke": null,
+    "dialek": "Numfor, sopen",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kepiting besar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "aipa i kenem ro masen ",
+          "terjemahan_indonesia": "Kepiting besar itu hidup di air laut."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_065",
+    "entri": "AIPAN",
+    "homonim_ke": null,
+    "dialek": "Manwor, numfor, samber",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bengkawan, kajang (bilah bambu)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si frur atam aipan oso ",
+          "terjemahan_indonesia": "Mereka membuat sebengkawan kajang."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_066",
+    "entri": "AITUBU",
+    "homonim_ke": null,
+    "dialek": "Numfor, sopen",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Perhiasan hidung",
+        "contoh_penggunaan": {
+          "kalimat_biak": "aitubu byeda i pyum ",
+          "terjemahan_indonesia": "Perhiasan hidungnya bagus."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_067",
+    "entri": "AIWAN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Binatang, hewan",
+        "contoh_penggunaan": {
+          "kalimat_biak": " i swar ro aiwan sia",
+          "terjemahan_indonesia": "Ia menyayangi binatang-binatang."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_068",
+    "entri": "AIYA",
+    "homonim_ke": null,
+    "dialek": "",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Lintah",
+        "contoh_penggunaan": {
+          "kalimat_biak": "aiya oso i dark ro wesi",
+          "terjemahan_indonesia": "Seekor lintah menggigit kaki."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_069",
+    "entri": "AK",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Ikut, turut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'ak marisein",
+          "terjemahan_indonesia": "Engkau ikut bergembira."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_070",
+    "entri": "AK",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menguliti :",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'ak ai knam ia",
+          "terjemahan_indonesia": "Ia menguliti pohon kayu itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_071",
+    "entri": "AKAK",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tumbuh-tumbuhan menjalar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "akak isur ro yaf byeda ba",
+          "terjemahan_indonesia": "Tumbuh-tumbuhan menjalar itu tidak tumbuh di kebunnya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_072",
+    "entri": "AKBERI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kemah",
+        "contoh_penggunaan": {
+          "kalimat_biak": " Yabel i bawes akberi",
+          "terjemahan_indonesia": "Yabel mendirikan kemah."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_073",
+    "entri": "AKER",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menimbun, menyusun",
+        "contoh_penggunaan": {
+          "kalimat_biak": "kawasa s'aker keru fa si yar menu seda",
+          "terjemahan_indonesia": "Orang-orang menyusun batu untuk mengelilingi desa mereka."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_074",
+    "entri": "AKER",
+    "homonim_ke": 2,
+    "dialek": "Numfor, samber",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tempat tidur",
+        "contoh_penggunaan": {
+          "kalimat_biak": " i barekro aker",
+          "terjemahan_indonesia": "Ia berbaring di tempat tidur."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_075",
+    "entri": "AKI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tongkat kecil untuk makan papeda",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya frur aki oso ",
+          "terjemahan_indonesia": "Saya membuat sebuah tongkat kecil untuk makan papeda."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_076",
+    "entri": "AKIANKUR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Berliur",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'akiankur i man robean orne",
+          "terjemahan_indonesia": "Ia berliur melihat makanan ini."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_077",
+    "entri": "AKIREM",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Berpesan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'akirem faro au",
+          "terjemahan_indonesia": "Ia berpesan kepadamu"
+        }
+      },
+      {
+        "arti": "Memesan",
+        "contoh_penggunaan": {
+          "kalimat_biak": " i d'akirem romgun byeda",
+          "terjemahan_indonesia": "Ia sudah memesan anaknya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_078",
+    "entri": "AKMOK",
+    "homonim_ke": null,
+    "dialek": "Numfor, korido",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tumbuh-tumbuhan laut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "in sia s'anan akmok ro soren ",
+          "terjemahan_indonesia": "Ikan-ikan makan tumbuh-tumbuhan laut dilautan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_079",
+    "entri": "AKORI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bulan juli",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i ra be Serui ro paik akori",
+          "terjemahan_indonesia": "Ia pergi ke serui pada bulan juli."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_080",
+    "entri": "AKRO",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Binasa",
+        "contoh_penggunaan": {
+          "kalimat_biak": "inari mgo akro ba ",
+          "terjemahan_indonesia": "Kamu sekalian tidak akan binasa."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_081",
+    "entri": "AKRUKEN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Gentar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'akruken bembrob ba ",
+          "terjemahan_indonesia": "Mereka tidak gentar berperang."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_082",
+    "entri": "AKYA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tamu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "biuk fanfan faro akya byesi .",
+          "terjemahan_indonesia": "Ia memberikan hidangan kepada tamu-tamunya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_083",
+    "entri": "AKYEK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kakus/jamban (tempat buang air)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "kiapu ro akyek",
+          "terjemahan_indonesia": "Ia berak di kakus."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_084",
+    "entri": "AKYON",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tongkat:",
+        "contoh_penggunaan": {
+          "kalimat_biak": " i kin akyon byeda munda",
+          "terjemahan_indonesia": "Ia memegang tongkatnya saja."
+        }
+      }
+    ],
+    "sub_entri": []
   }
 ]
