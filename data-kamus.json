@@ -1622,5 +1622,403 @@
       }
     ],
     "sub_entri": []
+  },
+  {
+    "id": "BIAK_085",
+    "entri": "MAU",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Penokok sagu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa kin mau ro rwa kaku ",
+          "terjemahan_indonesia": "Engkau memegang penokok sagu di tangan kanan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_086",
+    "entri": "AMBAFEN",
+    "homonim_ke": null,
+    "dialek": "Numfor, sor, urembori, sopen, samber, korido",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Papan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si kan ro ambafen",
+          "terjemahan_indonesia": "Mereka duduk di papan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_087",
+    "entri": "AMBAI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bau",
+        "contoh_penggunaan": {
+          "kalimat_biak": "pampen ambai byeda i spum kaku",
+          "terjemahan_indonesia": "Bau bunga itu harum sekali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_088",
+    "entri": "AMBAR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Obor",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si pam ambar di kior ",
+          "terjemahan_indonesia": "Mereka memasang tiga buah obor."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_089",
+    "entri": "AMBER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Pendatang, orang asing",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si be amber ro menu beda",
+          "terjemahan_indonesia": "Mereka sebagai pendatang di kampungmu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_090",
+    "entri": "AMBEROF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Ikan gurita",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'anan amberof ma adof",
+          "terjemahan_indonesia": "Mereka makan ikan gurita dan belut laut."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_091",
+    "entri": "AMBOBER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Buluh",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ambober na sur ro yaf byeda",
+          "terjemahan_indonesia": "Buluh-buluh tumbuh di kebunnya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_092",
+    "entri": "AMBOREN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tempat tidur (yang terbuat dari papan)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "su barek ro amboren su beda",
+          "terjemahan_indonesia": "Mereka berdua berbaring di tempat tidur mereka berdua."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_093",
+    "entri": "AMBOREW",
+    "homonim_ke": null,
+    "dialek": "Samber, sopen, urembori",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Babak belur",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i min aya isof y'amborew",
+          "terjemahan_indonesia": "Ia memukul saya sampai saya babak belur"
+        }
+      },
+      {
+        "arti": "Deraan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa sma amborew di suru",
+          "terjemahan_indonesia": "Engkau memperoleh deraan dua kali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_094",
+    "entri": "AMBRIRES",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Retak",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ben i d'ambrires kwar",
+          "terjemahan_indonesia": "Piring itu telak retak."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_095",
+    "entri": "AMEK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Memegang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "y'amek mamami oser munda",
+          "terjemahan_indonesia": "Saya hanya memegang sebuah roti."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_096",
+    "entri": "AMEN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bambu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si kar amen  fa si frur ayar",
+          "terjemahan_indonesia": "Mereka memotong bambu untuk membuat pagar."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_097",
+    "entri": "AMFYANIR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Patung (dari kayu yang diukir)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si frur amyanir oso",
+          "terjemahan_indonesia": "Mereka membuat sebuah patung."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_098",
+    "entri": "AMIS",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Hancur lebur",
+        "contoh_penggunaan": {
+          "kalimat_biak": "menu i amis kwar",
+          "terjemahan_indonesia": "Desa itu telah hancur lebur."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_099",
+    "entri": "AMIS",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Keong (yang enak dimakan)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'an amis",
+          "terjemahan_indonesia": "Ia makan keong"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_100",
+    "entri": "AMIUN",
+    "homonim_ke": null,
+    "dialek": "Numfor, samber",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Jambu bol",
+        "contoh_penggunaan": {
+          "kalimat_biak": "y'anan amiun oser",
+          "terjemahan_indonesia": "Saya makan sebuah jambu bol."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_101",
+    "entri": "AMOM",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Berladang, berkebun",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya wan i fa i d'amom",
+          "terjemahan_indonesia": "Saya menyuruhnya supaya berkebun"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_102",
+    "entri": "AMOM",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menebus",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'amom sasar byeda kuker kandera na bor",
+          "terjemahan_indonesia": "Ia menebus kesalahannya dengan banyak kesengsaraan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_103",
+    "entri": "AMOMES",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Mencaci",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'amomes snon orya",
+          "terjemahan_indonesia": "Ia mencaci orang itu"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_104",
+    "entri": "AMOS",
+    "homonim_ke": null,
+    "dialek": "Numfor, urembori, sopen, samber, korido",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Udang karang, udang laut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si serf amos fa mamfna",
+          "terjemahan_indonesia": "Mereka mencari udang karang untuk lauk pauk."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_105",
+    "entri": "AMPER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Gaba-gaba",
+        "contoh_penggunaan": {
+          "kalimat_biak": "amper orne mkok baim",
+          "terjemahan_indonesia": "Gaba-gaba ini belum rusak."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_106",
+    "entri": "AMPERNA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Gusi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "amperna byeda i berik",
+          "terjemahan_indonesia": "Gusinyaberdarah."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_107",
+    "entri": "AMPERNOS",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Pelipis",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'os ampernos byeda awer",
+          "terjemahan_indonesia": "Engkau jangan memukul pelipisnya."
+        }
+      }
+    ],
+    "sub_entri": []
   }
 ]
