@@ -2020,5 +2020,295 @@
       }
     ],
     "sub_entri": []
+  },
+  {
+    "id": "BIAK_108",
+    "entri": "AMPNAPER",
+    "homonim_ke": null,
+    "dialek": "Samber, sopen, sor, urembori, korido",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Patek (penyakit kulit)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ampnaper byena mbram",
+          "terjemahan_indonesia": "Patek-pateknya berbau busuk."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_109",
+    "entri": "AMPOM",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Ulat sagu (yangkecil)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i mun ampom ia",
+          "terjemahan_indonesia": "Ia membunuh ulat sagu itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_110",
+    "entri": "AMPU",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Daun serai",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ampu i sur fanam warbeki",
+          "terjemahan_indonesia": "Serai itu tumbuh di dekat sungai."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_111",
+    "entri": "AMPURI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bambu (yang besar)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ampuri i kaki kaku",
+          "terjemahan_indonesia": "Bambu itu tinggi sekali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_112",
+    "entri": "AMSARIF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Semut halus",
+        "contoh_penggunaan": {
+          "kalimat_biak": "amsarif si kangramu ro mob iwa",
+          "terjemahan_indonesia": "Semut-semut halus banyak sekali di tempat itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_113",
+    "entri": "AMYABEN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Umbut (ujung batang kelapa, enau, dsb.)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "abaker sia s'an amyaber ia",
+          "terjemahan_indonesia": "Ulat-ulat kumbang makan umbut itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_114",
+    "entri": "AN",
+    "homonim_ke": null,
+    "dialek": "Numfor, sor, samber, sopen, urembori, korido",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Makan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "AN-AN",
+        "kelas_kata": null,
+        "arti": "Makan-makan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'an-ankuker bati byeda",
+          "terjemahan_indonesia": "Ia makan-makan dengan kawan-kawannya."
+        }
+      },
+      {
+        "frasa": "ROBEAN",
+        "kelas_kata": null,
+        "arti": "",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      },
+      {
+        "frasa": "ROFANAN",
+        "kelas_kata": null,
+        "arti": "",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_115",
+    "entri": "ANAN",
+    "homonim_ke": null,
+    "dialek": "Sopen, sor, urembori",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Makan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'anan robean",
+          "terjemahan_indonesia": "Engkau makan makanan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_116",
+    "entri": "ANANEF",
+    "homonim_ke": null,
+    "dialek": "Numfor, samber, sopen, korido, urembori",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Serbuk",
+        "contoh_penggunaan": {
+          "kalimat_biak": "anir s'ark ai ananef ",
+          "terjemahan_indonesia": "Anir (rayap) menggigit serbuk kayu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_117",
+    "entri": "ANAS",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Pelampung",
+        "contoh_penggunaan": {
+          "kalimat_biak": "anas i piar ro soren",
+          "terjemahan_indonesia": "Pelampung itu hanyut di laut."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_118",
+    "entri": "ANAWER",
+    "homonim_ke": null,
+    "dialek": "Numfor, samber, sopen, urembori, sor",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Merayap",
+        "contoh_penggunaan": {
+          "kalimat_biak": "kampnar i d'anawer ro arsen",
+          "terjemahan_indonesia": "Cecak itu merayap di dinding."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_119",
+    "entri": "ANDADI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tadi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "rob andadi ya bemafu",
+          "terjemahan_indonesia": "Tadi malam saya bermimpi."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_120",
+    "entri": "ANDAR",
+    "homonim_ke": null,
+    "dialek": "Samber, sopen, urembori, korido",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Dahi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "keru i min Yopi andar byeda",
+          "terjemahan_indonesia": "Batu itu menimpa dahi yopi."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_121",
+    "entri": "ANDE",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Lewat, berlalu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "kandera i d'ande kwar",
+          "terjemahan_indonesia": "Kesengsaraan tersebut telah berlalu"
+        }
+      },
+      {
+        "arti": "Melewati",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'ande rum seda awer",
+          "terjemahan_indonesia": "Engkau jangan melewati rumah mereka."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_122",
+    "entri": "ANDEI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Kebaikan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i fiasna andei faro si",
+          "terjemahan_indonesia": "Ia menunjukkan kebaikan kepada mereka."
+        }
+      }
+    ],
+    "sub_entri": []
   }
 ]
