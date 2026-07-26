@@ -2310,5 +2310,284 @@
       }
     ],
     "sub_entri": []
+  },
+  {
+    "id": "BIAK_123",
+    "entri": "ANDER",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Buah dada",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i wapen ander byesu ba",
+          "terjemahan_indonesia": "Ia tidak menutupi kedua buah dadanya"
+        }
+      },
+      {
+        "arti": "Dada",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa prer ander byeda awer ",
+          "terjemahan_indonesia": "Engkau jangan memukul dadanya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_124",
+    "entri": "ANDER",
+    "homonim_ke": 3,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Serambi, beranda",
+        "contoh_penggunaan": {
+          "kalimat_biak": "rum ander ayeda i syarbam",
+          "terjemahan_indonesia": "Serambi rumah saya iebar."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_125",
+    "entri": "ANDIR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tepi, pinggir",
+        "contoh_penggunaan": {
+          "kalimat_biak": "keru na bor ro war andir i ",
+          "terjemahan_indonesia": "Batu-batu banyak di tepi sungai."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_126",
+    "entri": "ANDIRES",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kedondong",
+        "contoh_penggunaan": {
+          "kalimat_biak": "andires be mgun i menir kaku ",
+          "terjemahan_indonesia": "Kedondong muda itu asam sekali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_127",
+    "entri": "ANDOBA",
+    "homonim_ke": null,
+    "dialek": "Numfor, manwor, sor, urembori, korido",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bala kelaparan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "andoba  i min menu mgobeda ba",
+          "terjemahan_indonesia": "Bala kelaparan tidak menimpa negerimu sekalian."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_128",
+    "entri": "ANDOR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Deraan, pukulan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i sma andor di fiak",
+          "terjemahan_indonesia": "Ia mendapat deraan empat kali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_129",
+    "entri": "ANER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Palung sungai (bagian sungai yang dalam)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wongor i bie ro aner",
+          "terjemahan_indonesia": "Buaya itu hidup di palung sungai."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_130",
+    "entri": "ANGAR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Akal",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i serf angar oso",
+          "terjemahan_indonesia": "Ia mencari suatu akal"
+        }
+      },
+      {
+        "arti": "Muslihat (upaya menjebak, menipu)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "angar byeda i bebye ba",
+          "terjemahan_indonesia": "Muslihatnya itu tidak baik"
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "ANGEN",
+        "kelas_kata": null,
+        "arti": "Kering (untuk tanah dsb)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "saprop i d'angen kwar",
+          "terjemahan_indonesia": "Tanah itu sudah kering"
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_131",
+    "entri": "ANGRA",
+    "homonim_ke": null,
+    "dialek": "Numfor, sor",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Jeruk, limau",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'an angra be mgun mewer",
+          "terjemahan_indonesia": "Ia tidak mau makan limau muda"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_132",
+    "entri": "ANI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Tersebut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si bawes rum sena ro bon ani",
+          "terjemahan_indonesia": "Mereka mendirikan rumah-rumah mereka di gunung tersebut"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_133",
+    "entri": "ANIWER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "",
+    "definisi": [
+      {
+        "arti": "Azimat (barang/tulisan yang dianggap mempunyai kesaktian)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i sron aniwer oso fa i pok",
+          "terjemahan_indonesia": "Ia berkalungan suatu azimat agar ia kuat."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "ANYIWER",
+        "kelas_kata": null,
+        "arti": "",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_134",
+    "entri": "ANINEF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Ludah",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'oren aninef byeda mengundi",
+          "terjemahan_indonesia": "Ia menelan ludahnya sendiri"
+        }
+      },
+      {
+        "arti": "Meludah",
+        "contoh_penggunaan": {
+          "kalimat_biak": "romgun i d'aninef ro saprop",
+          "terjemahan_indonesia": "Anak itu meludah di tanah"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_135",
+    "entri": "ANIR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Semut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "anir sia si mbrain ramuma",
+          "terjemahan_indonesia": "Semut-semut itu berjalan kian kemari"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_136",
+    "entri": "ANIYEN",
+    "homonim_ke": null,
+    "dialek": "Numfor, sopen, urembori",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Sasaran",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i so bom be oso",
+          "terjemahan_indonesia": "Ia melemparkan tombak ke suatu sasaran."
+        }
+      }
+    ],
+    "sub_entri": []
   }
 ]
