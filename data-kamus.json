@@ -2589,5 +2589,243 @@
       }
     ],
     "sub_entri": []
+  },
+  {
+    "id": "BIAK_137",
+    "entri": "ANNA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Tersebut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ro ras di wonem anna i ra",
+          "terjemahan_indonesia": "Dalam enam hari yang tersebut itu dia pergi."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_138",
+    "entri": "ANOF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bubu (alat untuk menangkap ikan)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i pam anof ro warbeki",
+          "terjemahan_indonesia": "Ia memasang bubu di sungai."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_139",
+    "entri": "ANPEK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Ketimun",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si ker anpek ro yaf sena",
+          "terjemahan_indonesia": "Mereka menanam ketimun di kebun-kebun mereka."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_140",
+    "entri": "ANPRO",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Hambar, tawar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ariaun ani i d'anpro, i nik ba",
+          "terjemahan_indonesia": "Obat tersebut tawar, tidak mujarab."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_141",
+    "entri": "ANSANUK",
+    "homonim_ke": null,
+    "dialek": "Samber, sopen",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Balai pertemuan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ngo ryur ro ansanuk",
+          "terjemahan_indonesia": "Kami berkumpul di balai pertemuan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_142",
+    "entri": "ANSI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Tersebut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "snon di samfur ansi si kok menu ngobeda",
+          "terjemahan_indonesia": "Sepuluh orang tersebut merusak kampung kami."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_143",
+    "entri": "ANSONA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Sekarang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ansona oras siw ro arwo",
+          "terjemahan_indonesia": "Sekarang jam sembilan pagi."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_144",
+    "entri": "ANSU",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Tersebut (lebih dari satu)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "su bar noken ansu",
+          "terjemahan_indonesia": "Mereka berdua memikul dua karung tersebut."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_145",
+    "entri": "ANSYAWEK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Cacing tambang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ansyawek i sya ro randip sneri byeda",
+          "terjemahan_indonesia": "Cacing tambang itu berada di perut babi."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_146",
+    "entri": "ANTOMEYER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Lidi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i fes antomeyer na be oser",
+          "terjemahan_indonesia": "Ia mengikat lidi-lidi menjadi satu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_147",
+    "entri": "ANTUWA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Sebatang kara",
+        "contoh_penggunaan": {
+          "kalimat_biak": "romgun orne i bie antuwa",
+          "terjemahan_indonesia": "Anak ini hidup sebatang kara."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_148",
+    "entri": "ANUN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kabar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si mnaf anun oso ba",
+          "terjemahan_indonesia": "Mereka tak mendengar suatu kabar."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_149",
+    "entri": "ANYAF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Sisir (terbuat dari bambu, khusus untuk menyisir rambut-rambut keriting)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i rir anyaf dine",
+          "terjemahan_indonesia": "Ia meletakkan sisir di sini."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_150",
+    "entri": "ANYIWER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Parut, alat pengukur, kukuran",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa rir anyiwer dia",
+          "terjemahan_indonesia": "Engkau meletakkan kukuran di situ."
+        }
+      }
+    ],
+    "sub_entri": []
   }
 ]
