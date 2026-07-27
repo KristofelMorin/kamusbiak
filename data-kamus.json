@@ -2827,5 +2827,535 @@
       }
     ],
     "sub_entri": []
+  },
+  {
+    "id": "BIAK_151",
+    "entri": "AP",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Memberitahukan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "Robert i d'ap faro kmari",
+          "terjemahan_indonesia": "Robert memberitahukan kepada ayahnya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_152",
+    "entri": "AP",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menyebut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'ap snombri",
+          "terjemahan_indonesia": "Ia menyebut namanya"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_153",
+    "entri": "APA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Pahat",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i kobes apa oso",
+          "terjemahan_indonesia": "Ia membeli sebuah pahat."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_154",
+    "entri": "APAPER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Lumpuh",
+        "contoh_penggunaan": {
+          "kalimat_biak": "snon orne i barek ras nabor snar i d'apaper",
+          "terjemahan_indonesia": "Orang ini berhari-hari berbaring sebab ia lumpuh."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_155",
+    "entri": "APEN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Berdiang (memanaskan diri di dekat api)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'apen fanam for be sak",
+          "terjemahan_indonesia": "Ia berdiang dekat api yang menyala."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_156",
+    "entri": "APEPEN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Keterangan",
+    "definisi": [
+      {
+        "arti": "Terus-menerus, selalu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa rama dine apepen",
+          "terjemahan_indonesia": "Engkau selalu datang di sini."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_157",
+    "entri": "APER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Melipat",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'aper surat oso",
+          "terjemahan_indonesia": "Ia melipat sepucuk surat."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_158",
+    "entri": "APIAK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Cetakan sagu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "apiak i d'ambrires kwar",
+          "terjemahan_indonesia": "Cetakan sagu itu telah retak."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_159",
+    "entri": "APIER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Mengaitkan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'apier komora ro arsen ia",
+          "terjemahan_indonesia": "Engkau mengaitkan kawat pada dinding itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_160",
+    "entri": "APIM",
+    "homonim_ke": null,
+    "dialek": "Numfor, samber, sor",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Memungut (dengan jari)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'apim fas orya awer",
+          "terjemahan_indonesia": "Engkau jangan memungut beras itu"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_161",
+    "entri": "APIMI",
+    "homonim_ke": null,
+    "dialek": "Numfor",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Saudara sepupu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'or apimi byeda",
+          "terjemahan_indonesia": "Ia memanggil saudara sepupunya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_162",
+    "entri": "APIMUK",
+    "homonim_ke": null,
+    "dialek": "Korido, samber, numfor, sor",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menggunting",
+        "contoh_penggunaan": {
+          "kalimat_biak": "snaro i d'apimuk rwuraim beda?",
+          "terjemahan_indonesia": "Apa sebab ia menggunting rambutmu"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_163",
+    "entri": "APOP",
+    "homonim_ke": null,
+    "dialek": "Korido, numfor, sor, urembori",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kupu-kupu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "apop oso i rob be rande-randa",
+          "terjemahan_indonesia": "Seekor kupu-kupu terbang kian kemari."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_164",
+    "entri": "APROP",
+    "homonim_ke": null,
+    "dialek": "Korido, numfor, sor, urembori",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Salib, kayu salib",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si pa i ro aprop",
+          "terjemahan_indonesia": "Mereka memaku dia pada kayu salib"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_165",
+    "entri": "APUS",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Nenek/kakek",
+        "contoh_penggunaan": {
+          "kalimat_biak": "apus yeda i snon Biak",
+          "terjemahan_indonesia": "Nenek saya orang biak."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_166",
+    "entri": "AR",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Berteriak",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'ar i d'or au",
+          "terjemahan_indonesia": "Ia berteriak memanggilmu."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "ARAR",
+        "kelas_kata": null,
+        "arti": "Teriakan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si mnaf arar byeda ba",
+          "terjemahan_indonesia": "Mereka tidak mendengar teriakannya."
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_167",
+    "entri": "AR",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Matoa",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ar orne i pre kaku",
+          "terjemahan_indonesia": "Matoa ini manis sekali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_168",
+    "entri": "AR",
+    "homonim_ke": 3,
+    "dialek": "Numfor, sopen, samber",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menyingsingkan (pakaian)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'ar sansun sena",
+          "terjemahan_indonesia": "Mereka menyingsingkan pakaian-pakaian mereka."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_169",
+    "entri": "ARA",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Aduh, oh (kata seru)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ara fabye, au swara kwar",
+          "terjemahan_indonesia": "Kasihan, engkau telah pergi."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_170",
+    "entri": "ARA",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Umpan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i buk ara faro in sia",
+          "terjemahan_indonesia": "Ia memberikan umpan kepada ikan-ikan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_171",
+    "entri": "ARAMES",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Meraba",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'arames ro fnureb",
+          "terjemahan_indonesia": "Mereka meraba di dalam gelap."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_172",
+    "entri": "ARAR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Mengikat erat-erat",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'arar  brua ia",
+          "terjemahan_indonesia": "Ia mengikat erat-erat peti itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_173",
+    "entri": "ARARYOF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Ngeri",
+        "contoh_penggunaan": {
+          "kalimat_biak": "kawasa s'sararyof ma si mkak",
+          "terjemahan_indonesia": "Orang-orang ngeri dan takut."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_174",
+    "entri": "ARBABIOR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Penyakit campak",
+        "contoh_penggunaan": {
+          "kalimat_biak": "arbabior byeda i pre baim",
+          "terjemahan_indonesia": "Penyakit campaknya belum sembuh."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_175",
+    "entri": "ARBOR",
+    "homonim_ke": 1,
+    "dialek": "Numfor, samber, sopen, urembori",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Kenyang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'anan ma s'inem isof s'arbor",
+          "terjemahan_indonesia": "Mereka makan dan minum sampai kenyang."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_176",
+    "entri": "ARBOR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "",
+    "definisi": [
+      {
+        "arti": "Serdawa/sendawa",
+        "contoh_penggunaan": {
+          "kalimat_biak": "snaro w'arbor",
+          "terjemahan_indonesia": "Apa engkau sendawa"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_177",
+    "entri": "ARDU",
+    "homonim_ke": null,
+    "dialek": "Numfor, sopen, sor, urembori",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menyimpan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'ardu brua ro sim byeda",
+          "terjemahan_indonesia": "Ia menyimpan peti di kamarnya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_178",
+    "entri": "ARDU",
+    "homonim_ke": null,
+    "dialek": "Sopen, sor",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Terguling, jatuh terguling",
+        "contoh_penggunaan": {
+          "kalimat_biak": "snon orwa i d'ardu mufes ",
+          "terjemahan_indonesia": "Orang itu jatuh terguling ke bawah."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_179",
+    "entri": "ARE",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menyandang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'are spada sena",
+          "terjemahan_indonesia": "Mereka menyandang pedang-pedang mereka"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_180",
+    "entri": "AREF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menginjak",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'aref saprop be bumben awer",
+          "terjemahan_indonesia": "Engkau jangan menginjak tanah yang becek."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "ARAREF",
+        "kelas_kata": null,
+        "arti": "Injakan (papan atau kayu injakan pada pintu masuk rumah)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'ek dofen araref ro rum byeda kwar",
+          "terjemahan_indonesia": "Engkau telah melangkahi injakan di rumahnya"
+        }
+      }
+    ]
   }
 ]
