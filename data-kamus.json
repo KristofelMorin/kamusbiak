@@ -3765,5 +3765,160 @@
       }
     ],
     "sub_entri": []
+  },
+  {
+    "id": "BIAK_203",
+    "entri": "ARSEN",
+    "homonim_ke": null,
+    "dialek": "Korido, manwor, samber, urembori",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Dinding",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si frur arsen keru",
+          "terjemahan_indonesia": "Mereka membuat dinding batu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_204",
+    "entri": "ARSWAR",
+    "homonim_ke": null,
+    "dialek": "Numfor, samber",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Sarang laba-laba",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa serf arswar",
+          "terjemahan_indonesia": "Engkau mencari sarang laba-laba."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_205",
+    "entri": "ARSYAWEK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Cacing tanah",
+        "contoh_penggunaan": {
+          "kalimat_biak": "zw'aref arsyawek orya awer",
+          "terjemahan_indonesia": "Engkau jangan menginjak cacing tanah itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_206",
+    "entri": "ARUF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Sayu, sangat sedih",
+        "contoh_penggunaan": {
+          "kalimat_biak": "insos iwa miam aruf",
+          "terjemahan_indonesia": "Gadis itu berpandangan sayu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_207",
+    "entri": "ARUKEN",
+    "homonim_ke": null,
+    "dialek": "Samber, sopen, urembori, korido",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Ikan buntal",
+        "contoh_penggunaan": {
+          "kalimat_biak": "aruken i pyum kaku",
+          "terjemahan_indonesia": "Ikan buntal itu indah sekali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_208",
+    "entri": "ARUWA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Lemah lembut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wawos byeda i d'aruwa",
+          "terjemahan_indonesia": "Perkataannya lemah lembut."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_209",
+    "entri": "ARWIS",
+    "homonim_ke": null,
+    "dialek": "Numfor",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Ke luar masuk",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'arwis ro rum orya",
+          "terjemahan_indonesia": "Mereka ke luar masuk di rumah itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_210",
+    "entri": "ARWO",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Pagi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ansona oras siw ro arwo",
+          "terjemahan_indonesia": "Sekarang jam sembilan pagi."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "ARWO BEBYE",
+        "kelas_kata": null,
+        "arti": "Selamat pagi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya kofen arwo bebye faro si",
+          "terjemahan_indonesia": "Saya mengucapkan selamat pagi kepada mereka."
+        }
+      },
+      {
+        "frasa": "ARWO KAM",
+        "kelas_kata": null,
+        "arti": "Setiap pagi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ori i d'iber arwo kam ma i syun wer ro mandira",
+          "terjemahan_indonesia": "Matahari terbit setiap pagi dan terbenam lagi pada petang hari."
+        }
+      }
+    ]
   }
 ]
