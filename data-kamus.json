@@ -3920,5 +3920,247 @@
         }
       }
     ]
+  },
+  {
+    "id": "BIAK_211",
+    "entri": "AS",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Anai-anai (rayap)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "as s'anan arsen ai",
+          "terjemahan_indonesia": "Anai-anai makan dinding kayu"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_212",
+    "entri": "AS",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Berenang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "in sia s'as ro war",
+          "terjemahan_indonesia": "Ikan-ikan berenang di air."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_213",
+    "entri": "AS",
+    "homonim_ke": 3,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Bersila (duduk melipat kaki bersilangan)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si kon s'as",
+          "terjemahan_indonesia": "Mereka duduk bersila."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_214",
+    "entri": "AS",
+    "homonim_ke": 4,
+    "dialek": "Numfor, sor, urembori",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Asap",
+        "contoh_penggunaan": {
+          "kalimat_biak": "as be kpor i min menu ia",
+          "terjemahan_indonesia": "Asap tebal itu menimpa kampung itu."
+        }
+      },
+      {
+        "arti": "Berasap",
+        "contoh_penggunaan": {
+          "kalimat_biak": "bon i d'as ba kwar",
+          "terjemahan_indonesia": "Gunung itu sudah tidak berasap."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_215",
+    "entri": "ASA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kemenangan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ko sma asa kwar",
+          "terjemahan_indonesia": "Kita telah memperoleh kemenangan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_216",
+    "entri": "ASASR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Pohon beringin",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si kon fanam asar beba",
+          "terjemahan_indonesia": "Mereka duduk dekat pohon beringin besar."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_217",
+    "entri": "ASASYA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Rintangan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "mgo mkak asasya awer",
+          "terjemahan_indonesia": "Kamu sekalian jangan takut rintangan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_218",
+    "entri": "ASAWA",
+    "homonim_ke": null,
+    "dialek": "Numfor, sor",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Pepaya",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si ker asawa fanam rum sena",
+          "terjemahan_indonesia": "Mereka menanam pepaya dekat rumah-rumah mereka."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_219",
+    "entri": "ASIS",
+    "homonim_ke": null,
+    "dialek": "Numfor, samber, sopen, urembori",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Jambul (rambut yang dianyam), sejambak bulu (rambut)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "man mbruk asis byeda i pyum",
+          "terjemahan_indonesia": "Jambul burung mambruknya bagus sekali"
+        }
+      },
+      {
+        "arti": "Menyisiri",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'asis romgun ani",
+          "terjemahan_indonesia": "Ia menyisiri anak laki-laki tersebut."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_220",
+    "entri": "ASKATA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Ganti",
+    "definisi": [
+      {
+        "arti": "Astaga",
+        "contoh_penggunaan": {
+          "kalimat_biak": "askata, kawasa osya bembrob wer",
+          "terjemahan_indonesia": "Astaga, orang-orang itu berperang lagi."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_221",
+    "entri": "ASOS",
+    "homonim_ke": null,
+    "dialek": "Numfor, samber, sopen, urembori",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kerang-kerangan kecil",
+        "contoh_penggunaan": {
+          "kalimat_biak": "asos sia bor ro yendi sare",
+          "terjemahan_indonesia": "Kerang-kerangan kecil banyak di pantai."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_222",
+    "entri": "ASPIDEF",
+    "homonim_ke": null,
+    "dialek": "Numfor, samber, korido, sopen",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Halus",
+        "contoh_penggunaan": {
+          "kalimat_biak": "inkbor rib byeda i d'aspidef kaku",
+          "terjemahan_indonesia": "Kulit gadis itu halus sekali."
+        }
+      },
+      {
+        "arti": "Licin",
+        "contoh_penggunaan": {
+          "kalimat_biak": "neyan orne i d'aspidef",
+          "terjemahan_indonesia": "Jalan ini licin."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_223",
+    "entri": "ASUPA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Bersin",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'asupa di kior",
+          "terjemahan_indonesia": "Ia bersin tiga kali."
+        }
+      }
+    ],
+    "sub_entri": []
   }
 ]
