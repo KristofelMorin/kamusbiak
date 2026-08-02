@@ -1653,8 +1653,10 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
   late TextEditingController _idKamusController;
   late TextEditingController _entriController;
   late TextEditingController _homonimController;
-  late TextEditingController _dialekController;
   late TextEditingController _kelasKataController;
+  
+  final List<String> _availableDialects = ['Umum', 'Numfor', 'Manwor', 'Meos War', 'Samber', 'Sopen', 'Sor', 'Urembori', 'Korido'];
+  late List<String> _selectedDialects;
   
   late List<Definisi> _definisiList;
   late List<SubEntri> _subEntriList;
@@ -1665,8 +1667,13 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
     _idKamusController = TextEditingController(text: widget.entry?.idKamus ?? 'Memuat ID...');
     _entriController = TextEditingController(text: widget.entry?.entri ?? '');
     _homonimController = TextEditingController(text: widget.entry?.homonimKe?.toString() ?? '');
-    _dialekController = TextEditingController(text: widget.entry?.dialek ?? 'Umum');
     _kelasKataController = TextEditingController(text: widget.entry?.kelasKata ?? '');
+    
+    _selectedDialects = (widget.entry?.dialek ?? 'Umum')
+        .split(',')
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
     
     if (widget.entry == null) {
       _loadAutoId();
@@ -1714,7 +1721,7 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
   void _clearForm() {
     _entriController.clear();
     _homonimController.clear();
-    _dialekController.text = "Umum";
+    _selectedDialects = ['Umum'];
     _kelasKataController.clear();
     _definisiList = [Definisi()..arti = ''..contohPenggunaan = ContohPenggunaan()];
     _subEntriList = [];
@@ -1731,7 +1738,7 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
     final isDup = await widget.dbService.checkDuplicate(
       normalizedEntri, 
       int.tryParse(_homonimController.text), 
-      _dialekController.text.trim(),
+      _selectedDialects.join(', '),
       excludeId: widget.entry?.id
     );
 
@@ -1761,7 +1768,7 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
       ..idKamus = finalIdKamus
       ..entri = normalizedEntri
       ..homonimKe = int.tryParse(_homonimController.text)
-      ..dialek = _formatSentence(_dialekController.text)
+      ..dialek = _selectedDialects.isEmpty ? "Umum" : _selectedDialects.join(', ')
       ..kelasKata = _formatSentence(_kelasKataController.text)
       ..definisi = _definisiList.map((d) {
         d.arti = _formatSentence(d.arti);
@@ -1869,9 +1876,34 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
               validator: (v) => v!.isEmpty ? 'Wajib diisi' : null,
             ),
             const SizedBox(height: 16),
-            TextFormField(
-              controller: _dialekController,
-              decoration: const InputDecoration(labelText: 'Dialek', border: OutlineInputBorder()),
+            InputDecorator(
+              decoration: const InputDecoration(
+                labelText: 'Dialek',
+                border: OutlineInputBorder(),
+                contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              ),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 0,
+                children: _availableDialects.map((d) {
+                  final isSelected = _selectedDialects.contains(d);
+                  return FilterChip(
+                    label: Text(d, style: TextStyle(fontSize: 12, color: isSelected ? Colors.white : Colors.black)),
+                    selected: isSelected,
+                    selectedColor: theme.colorScheme.primary,
+                    checkmarkColor: Colors.white,
+                    onSelected: (bool selected) {
+                      setState(() {
+                        if (selected) {
+                          _selectedDialects.add(d);
+                        } else {
+                          _selectedDialects.remove(d);
+                        }
+                      });
+                    },
+                  );
+                }).toList(),
+              ),
             ),
             const SizedBox(height: 16),
             TextFormField(
