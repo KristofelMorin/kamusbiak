@@ -609,6 +609,8 @@ class _SearchPageState extends State<SearchPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
+                Text('Dialek: ${word.dialek}', style: const TextStyle(color: Colors.black87)),
+                const SizedBox(height: 4),
                 Text('Kelas Kata: ${_formatSentence(word.kelasKata)}', style: const TextStyle(fontStyle: FontStyle.italic)),
                 const Divider(),
                 const Text('Definisi:', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -617,7 +619,18 @@ class _SearchPageState extends State<SearchPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('• ${_formatSentence(d.arti)}'),
+                          RichText(
+                            text: TextSpan(
+                              style: const TextStyle(color: Colors.black87, fontSize: 14),
+                              children: [
+                                const TextSpan(text: '• '),
+                                TextSpan(
+                                  text: _formatSentence(d.arti),
+                                  style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blueGrey),
+                                ),
+                              ],
+                            ),
+                          ),
                           if (d.contohPenggunaan?.kalimatBiak != null && d.contohPenggunaan!.kalimatBiak!.isNotEmpty)
                             Padding(
                               padding: const EdgeInsets.only(left: 12.0),
@@ -639,8 +652,22 @@ class _SearchPageState extends State<SearchPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('• ${s.frasa.toUpperCase()}: ${_formatSentence(s.arti)}', 
-                                 style: const TextStyle(fontWeight: FontWeight.w500)),
+                            RichText(
+                              text: TextSpan(
+                                style: const TextStyle(color: Colors.black87, fontSize: 14),
+                                children: [
+                                  const TextSpan(text: '• '),
+                                  TextSpan(
+                                    text: '${s.frasa.toUpperCase()}: ',
+                                    style: const TextStyle(fontWeight: FontWeight.w500),
+                                  ),
+                                  TextSpan(
+                                    text: _formatSentence(s.arti),
+                                    style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blueGrey),
+                                  ),
+                                ],
+                              ),
+                            ),
                             if (s.contohPenggunaan?.kalimatBiak != null && s.contohPenggunaan!.kalimatBiak!.isNotEmpty)
                               Padding(
                                 padding: const EdgeInsets.only(left: 12.0),
@@ -1237,6 +1264,8 @@ class _FavoritesPageState extends State<FavoritesPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
+                Text('Dialek: ${word.dialek}', style: const TextStyle(color: Colors.black87)),
+                const SizedBox(height: 4),
                 Text('Kelas Kata: ${_formatSentence(word.kelasKata)}', style: const TextStyle(fontStyle: FontStyle.italic)),
                 const Divider(),
                 const Text('Definisi:', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -1245,7 +1274,18 @@ class _FavoritesPageState extends State<FavoritesPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('• ${_formatSentence(d.arti)}'),
+                          RichText(
+                            text: TextSpan(
+                              style: const TextStyle(color: Colors.black87, fontSize: 14),
+                              children: [
+                                const TextSpan(text: '• '),
+                                TextSpan(
+                                  text: _formatSentence(d.arti),
+                                  style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blueGrey),
+                                ),
+                              ],
+                            ),
+                          ),
                           if (d.contohPenggunaan?.kalimatBiak != null && d.contohPenggunaan!.kalimatBiak!.isNotEmpty)
                             Padding(
                               padding: const EdgeInsets.only(left: 12.0),
@@ -1267,8 +1307,22 @@ class _FavoritesPageState extends State<FavoritesPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('• ${s.frasa.toUpperCase()}: ${_formatSentence(s.arti)}', 
-                                 style: const TextStyle(fontWeight: FontWeight.w500)),
+                            RichText(
+                              text: TextSpan(
+                                style: const TextStyle(color: Colors.black87, fontSize: 14),
+                                children: [
+                                  const TextSpan(text: '• '),
+                                  TextSpan(
+                                    text: '${s.frasa.toUpperCase()}: ',
+                                    style: const TextStyle(fontWeight: FontWeight.w500),
+                                  ),
+                                  TextSpan(
+                                    text: _formatSentence(s.arti),
+                                    style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blueGrey),
+                                  ),
+                                ],
+                              ),
+                            ),
                             if (s.contohPenggunaan?.kalimatBiak != null && s.contohPenggunaan!.kalimatBiak!.isNotEmpty)
                               Padding(
                                 padding: const EdgeInsets.only(left: 12.0),
