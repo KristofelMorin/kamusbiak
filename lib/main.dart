@@ -1653,9 +1653,10 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
   late TextEditingController _idKamusController;
   late TextEditingController _entriController;
   late TextEditingController _homonimController;
-  late TextEditingController _kelasKataController;
+  String? _selectedKelasKata;
   
   final List<String> _availableDialects = ['Umum', 'Numfor', 'Manwor', 'Meos War', 'Samber', 'Sopen', 'Sor', 'Urembori', 'Korido'];
+  final List<String> _availableKelasKata = ['Benda', 'Kerja', 'Sifat', 'Keterangan', 'Ganti', 'Depan', 'Sambung', 'Bilangan', 'Seru'];
   late List<String> _selectedDialects;
   
   late List<Definisi> _definisiList;
@@ -1667,7 +1668,11 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
     _idKamusController = TextEditingController(text: widget.entry?.idKamus ?? 'Memuat ID...');
     _entriController = TextEditingController(text: widget.entry?.entri ?? '');
     _homonimController = TextEditingController(text: widget.entry?.homonimKe?.toString() ?? '');
-    _kelasKataController = TextEditingController(text: widget.entry?.kelasKata ?? '');
+    
+    _selectedKelasKata = widget.entry?.kelasKata;
+    if (_selectedKelasKata != null && !_availableKelasKata.contains(_selectedKelasKata)) {
+      _selectedKelasKata = null; // Reset if invalid value in DB
+    }
     
     _selectedDialects = (widget.entry?.dialek ?? 'Umum')
         .split(',')
@@ -1722,7 +1727,7 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
     _entriController.clear();
     _homonimController.clear();
     _selectedDialects = ['Umum'];
-    _kelasKataController.clear();
+    _selectedKelasKata = null;
     _definisiList = [Definisi()..arti = ''..contohPenggunaan = ContohPenggunaan()];
     _subEntriList = [];
     _loadAutoId(); // Muat ID baru
@@ -1769,7 +1774,7 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
       ..entri = normalizedEntri
       ..homonimKe = int.tryParse(_homonimController.text)
       ..dialek = _selectedDialects.isEmpty ? "Umum" : _selectedDialects.join(', ')
-      ..kelasKata = _formatSentence(_kelasKataController.text)
+      ..kelasKata = _selectedKelasKata ?? ""
       ..definisi = _definisiList.map((d) {
         d.arti = _formatSentence(d.arti);
         if (d.contohPenggunaan != null) {
@@ -1906,9 +1911,23 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
               ),
             ),
             const SizedBox(height: 16),
-            TextFormField(
-              controller: _kelasKataController,
-              decoration: const InputDecoration(labelText: 'Kelas Kata', border: OutlineInputBorder()),
+            DropdownButtonFormField<String>(
+              value: _selectedKelasKata,
+              decoration: const InputDecoration(
+                labelText: 'Kelas Kata',
+                border: OutlineInputBorder(),
+              ),
+              items: _availableKelasKata.map((String value) {
+                return DropdownMenuItem<String>(
+                  value: value,
+                  child: Text(value),
+                );
+              }).toList(),
+              onChanged: (newValue) {
+                setState(() {
+                  _selectedKelasKata = newValue;
+                });
+              },
             ),
             const SizedBox(height: 24),
             
