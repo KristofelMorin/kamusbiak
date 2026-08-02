@@ -609,9 +609,9 @@ class _SearchPageState extends State<SearchPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Dialek: ${word.dialek}', style: const TextStyle(color: Colors.black87)),
+                Text('Dialek: ${word.dialek}', style: const TextStyle(color: Colors.grey)),
                 const SizedBox(height: 4),
-                Text('Kelas Kata: ${_formatSentence(word.kelasKata)}', style: const TextStyle(fontStyle: FontStyle.italic)),
+                Text('Kelas Kata: ${_formatSentence(word.kelasKata)}', style: const TextStyle(fontStyle: FontStyle.italic, color: Colors.grey)),
                 const Divider(),
                 const Text('Definisi:', style: TextStyle(fontWeight: FontWeight.bold)),
                 ...word.definisi.map((d) => Padding(
@@ -634,12 +634,12 @@ class _SearchPageState extends State<SearchPage> {
                           if (d.contohPenggunaan?.kalimatBiak != null && d.contohPenggunaan!.kalimatBiak!.isNotEmpty)
                             Padding(
                               padding: const EdgeInsets.only(left: 12.0),
-                              child: Text('Contoh: ${d.contohPenggunaan!.kalimatBiak}', style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                              child: Text('Contoh: ${d.contohPenggunaan!.kalimatBiak}', style: const TextStyle(color: Colors.grey, fontSize: 13, fontStyle: FontStyle.italic)),
                             ),
                           if (d.contohPenggunaan?.terjemahanIndonesia != null && d.contohPenggunaan!.terjemahanIndonesia!.isNotEmpty)
                             Padding(
                               padding: const EdgeInsets.only(left: 12.0),
-                              child: Text('Artinya: ${_formatSentence(d.contohPenggunaan!.terjemahanIndonesia)}', style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                              child: Text('Artinya: ${_formatSentence(d.contohPenggunaan!.terjemahanIndonesia)}', style: const TextStyle(color: Colors.grey, fontSize: 13, fontStyle: FontStyle.italic)),
                             ),
                         ],
                       ),
@@ -672,13 +672,13 @@ class _SearchPageState extends State<SearchPage> {
                               Padding(
                                 padding: const EdgeInsets.only(left: 12.0),
                                 child: Text('Contoh: ${s.contohPenggunaan!.kalimatBiak}', 
-                                     style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                                     style: const TextStyle(color: Colors.grey, fontSize: 13, fontStyle: FontStyle.italic)),
                               ),
                             if (s.contohPenggunaan?.terjemahanIndonesia != null && s.contohPenggunaan!.terjemahanIndonesia!.isNotEmpty)
                               Padding(
                                 padding: const EdgeInsets.only(left: 12.0),
                                 child: Text('Artinya: ${_formatSentence(s.contohPenggunaan!.terjemahanIndonesia)}', 
-                                     style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                                     style: const TextStyle(color: Colors.grey, fontSize: 13, fontStyle: FontStyle.italic)),
                               ),
                           ],
                         ),
@@ -1264,9 +1264,9 @@ class _FavoritesPageState extends State<FavoritesPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Dialek: ${word.dialek}', style: const TextStyle(color: Colors.black87)),
+                Text('Dialek: ${word.dialek}', style: const TextStyle(color: Colors.grey)),
                 const SizedBox(height: 4),
-                Text('Kelas Kata: ${_formatSentence(word.kelasKata)}', style: const TextStyle(fontStyle: FontStyle.italic)),
+                Text('Kelas Kata: ${_formatSentence(word.kelasKata)}', style: const TextStyle(fontStyle: FontStyle.italic, color: Colors.grey)),
                 const Divider(),
                 const Text('Definisi:', style: TextStyle(fontWeight: FontWeight.bold)),
                 ...word.definisi.map((d) => Padding(
@@ -1289,12 +1289,12 @@ class _FavoritesPageState extends State<FavoritesPage> {
                           if (d.contohPenggunaan?.kalimatBiak != null && d.contohPenggunaan!.kalimatBiak!.isNotEmpty)
                             Padding(
                               padding: const EdgeInsets.only(left: 12.0),
-                              child: Text('Contoh: ${d.contohPenggunaan!.kalimatBiak}', style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                              child: Text('Contoh: ${d.contohPenggunaan!.kalimatBiak}', style: const TextStyle(color: Colors.grey, fontSize: 13, fontStyle: FontStyle.italic)),
                             ),
                           if (d.contohPenggunaan?.terjemahanIndonesia != null && d.contohPenggunaan!.terjemahanIndonesia!.isNotEmpty)
                             Padding(
                               padding: const EdgeInsets.only(left: 12.0),
-                              child: Text('Artinya: ${_formatSentence(d.contohPenggunaan!.terjemahanIndonesia)}', style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                              child: Text('Artinya: ${_formatSentence(d.contohPenggunaan!.terjemahanIndonesia)}', style: const TextStyle(color: Colors.grey, fontSize: 13, fontStyle: FontStyle.italic)),
                             ),
                         ],
                       ),
@@ -1327,13 +1327,13 @@ class _FavoritesPageState extends State<FavoritesPage> {
                               Padding(
                                 padding: const EdgeInsets.only(left: 12.0),
                                 child: Text('Contoh: ${s.contohPenggunaan!.kalimatBiak}', 
-                                     style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                                     style: const TextStyle(color: Colors.grey, fontSize: 13, fontStyle: FontStyle.italic)),
                               ),
                             if (s.contohPenggunaan?.terjemahanIndonesia != null && s.contohPenggunaan!.terjemahanIndonesia!.isNotEmpty)
                               Padding(
                                 padding: const EdgeInsets.only(left: 12.0),
                                 child: Text('Artinya: ${_formatSentence(s.contohPenggunaan!.terjemahanIndonesia)}', 
-                                     style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                                     style: const TextStyle(color: Colors.grey, fontSize: 13, fontStyle: FontStyle.italic)),
                               ),
                           ],
                         ),
