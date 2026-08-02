@@ -4162,5 +4162,209 @@
       }
     ],
     "sub_entri": []
+  },
+  {
+    "id": "BIAK_224",
+    "entri": "ASYOK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Sendok",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'anan kuker asyok ba",
+          "terjemahan_indonesia": "Mereka makan tanpa sendok."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_225",
+    "entri": "ASYOSER",
+    "homonim_ke": null,
+    "dialek": "Samber, sopen, sor, urembori",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Pasak (paku yang dibuat dari kayu)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i prer asyoser ia",
+          "terjemahan_indonesia": "Ia memukul pasak itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_226",
+    "entri": "ATAM",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kajang (anyaman dari bambu untuk atap.",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si fes atam kuker abra",
+          "terjemahan_indonesia": "Mereka mengikat kajang dengan tali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_227",
+    "entri": "ATARUWA",
+    "homonim_ke": null,
+    "dialek": "Numfor, samber, sor",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bintang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya mam ataruwa sia ro nanggi",
+          "terjemahan_indonesia": "Saya memandang bintang-bintang di langit"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_228",
+    "entri": "AU",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Ganti",
+    "definisi": [
+      {
+        "arti": "Engkau",
+        "contoh_penggunaan": {
+          "kalimat_biak": "yos au",
+          "terjemahan_indonesia": "Saya memanggil engkau."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_229",
+    "entri": "AUM",
+    "homonim_ke": null,
+    "dialek": "Manwor",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Tersenyum",
+        "contoh_penggunaan": {
+          "kalimat_biak": "insos i d'aum munda",
+          "terjemahan_indonesia": "Gadis itu tersenyum saja."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_230",
+    "entri": "AUMES",
+    "homonim_ke": null,
+    "dialek": "Numfor, samber, sor",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Bersiul, bersiul-siul",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'aumes snar i marisein",
+          "terjemahan_indonesia": "Ia bersiul-siul sebab ia bersenang hati."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_231",
+    "entri": "AUNDI",
+    "homonim_ke": null,
+    "dialek": "Numfor, sor",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Haluan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "su kein ro aundi",
+          "terjemahan_indonesia": "Mereka berdua duduk di haluan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_232",
+    "entri": "AUR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Sulur-suluran (akar tumbuhan)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si karuk aur ia",
+          "terjemahan_indonesia": "Mereka memutuskan sulur-suluran itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_233",
+    "entri": "AURI",
+    "homonim_ke": null,
+    "dialek": "Samber, sopen",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Alat penusuk",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i fios kuker auri oso",
+          "terjemahan_indonesia": "Ia menusuk dengan suatu alat penusuk."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_234",
+    "entri": "AW",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menciptakan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ro awar medero Manseren I d'aw nangi ma dunia",
+          "terjemahan_indonesia": "Pada mula pertama tuhan menciptakan langit dan bumi."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_235",
+    "entri": "AW",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menyerahkan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'aw romgun oso faro au",
+          "terjemahan_indonesia": "Ia menyerahkan seorang anak kepadamu."
+        }
+      }
+    ],
+    "sub_entri": []
   }
 ]
