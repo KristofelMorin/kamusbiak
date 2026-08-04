@@ -4366,5 +4366,488 @@
       }
     ],
     "sub_entri": []
+  },
+  {
+    "id": "BIAK_236",
+    "entri": "COBA KATA",
+    "homonim_ke": null,
+    "dialek": "Numfor, Manwor",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Coba kata",
+        "contoh_penggunaan": {
+          "kalimat_biak": "coba kata",
+          "terjemahan_indonesia": "Coba kata"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_237",
+    "entri": "AWA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Mangga",
+        "contoh_penggunaan": {
+          "kalimat_biak": "awa be mgu i pre kaku",
+          "terjemahan_indonesia": "Mangga kecil itu masak sekali"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_238",
+    "entri": "AWAB",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kalong (kelelawar besar)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "awab si rob ro rob",
+          "terjemahan_indonesia": "Kalong-kalong beterbangan pada malam hari."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_239",
+    "entri": "AWAK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Yatim/piatu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'or kabom sia ma awak sia",
+          "terjemahan_indonesia": "Mereka memanggil para janda dan para piatu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_240",
+    "entri": "AWAR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Awal",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si rama awar syadi",
+          "terjemahan_indonesia": "Mereka datang lebih awal."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_241",
+    "entri": "AWAU",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Kesusahan, kesukaran",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i sma awau ro mbron",
+          "terjemahan_indonesia": "Ia memperoleh kesusahan di semak-semak."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_242",
+    "entri": "AWE",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Mengangkangkan (kaki)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'awe wemin subeda awer",
+          "terjemahan_indonesia": "Engkau jangan mengangkangkan kedua kakimu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_243",
+    "entri": "AWEK",
+    "homonim_ke": null,
+    "dialek": "Numfor, Sor",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tangga",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'ek awek ia",
+          "terjemahan_indonesia": "Ia menaiki tangga itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_244",
+    "entri": "AWEKO",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Burung kakatua",
+        "contoh_penggunaan": {
+          "kalimat_biak": "aweko oso i d'ark rwapin byeda",
+          "terjemahan_indonesia": "Seekor burung kakatua menggigit jari tangannya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_245",
+    "entri": "AWER",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Bisu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "snon orne i d'awer",
+          "terjemahan_indonesia": "Orang ini bisu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_246",
+    "entri": "AWER",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Dubur (anus)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa mam awer byeda ke?",
+          "terjemahan_indonesia": "Engkau melihat duburnya kah?"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_247",
+    "entri": "AWER",
+    "homonim_ke": 3,
+    "dialek": "Umum",
+    "kelas_kata": "Keterangan",
+    "definisi": [
+      {
+        "arti": "Jangan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa mkak awer",
+          "terjemahan_indonesia": "Engkau jangan takut"
+        }
+      },
+      {
+        "arti": "Tidak boleh",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya rama ro mob orya awer",
+          "terjemahan_indonesia": "Saya tidak boleh datang di tempat itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_248",
+    "entri": "AWIAS",
+    "homonim_ke": null,
+    "dialek": "Numfor",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Obor (dari daun kelapa kering)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'afer awias",
+          "terjemahan_indonesia": "Ia memadamkan obor itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_249",
+    "entri": "AWIN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Ibu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "awin kmam yesu ro Biak",
+          "terjemahan_indonesia": "Ibu bapak saya dari biak."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_250",
+    "entri": "AWOS",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Berkata",
+        "contoh_penggunaan": {
+          "kalimat_biak": "y'awos ba snar ya makak",
+          "terjemahan_indonesia": "Saya tak berkata sebab saya takut."
+        }
+      },
+      {
+        "arti": "Mengatakan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'awos yar be samseyen",
+          "terjemahan_indonesia": "Ia mengatakan perkara yang sulit."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "AWOS WEF",
+        "kelas_kata": null,
+        "arti": "Membentak",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'awos wef si",
+          "terjemahan_indonesia": "Ia membentak mereka."
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_251",
+    "entri": "AWREPEN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Merangkul, memeluk",
+        "contoh_penggunaan": {
+          "kalimat_biak": "Yosef i d'awrepen Benyamin",
+          "terjemahan_indonesia": "Yosef merangkul benyamin."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_252",
+    "entri": "AWU",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Muntah",
+        "contoh_penggunaan": {
+          "kalimat_biak": "romgun i d'awu",
+          "terjemahan_indonesia": "Anak laki-laki itu muntah."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_253",
+    "entri": "AY",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Seru",
+    "definisi": [
+      {
+        "arti": "Aduh",
+        "contoh_penggunaan": {
+          "kalimat_biak": "Ay, rwuri yeda i duf",
+          "terjemahan_indonesia": "Aduh, kepalaku sakit."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_254",
+    "entri": "AYA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Ganti",
+    "definisi": [
+      {
+        "arti": "Saya",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i srer aya",
+          "terjemahan_indonesia": "Ia menipu saya."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "AYA IS ORNE",
+        "kelas_kata": null,
+        "arti": "Ya",
+        "contoh_penggunaan": {
+          "kalimat_biak": "I kiarem aya is orne",
+          "terjemahan_indonesia": "Ia menjawab \"ya\"."
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_255",
+    "entri": "AYAM",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Lantai (pada rumah panggung, terbuat dari papan)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "inkbor i pios ayam",
+          "terjemahan_indonesia": "Gadis itu menyapu lantai."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_256",
+    "entri": "AYAN",
+    "homonim_ke": null,
+    "dialek": "Numfor, Samber, Urembori",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Goyang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "rum byeda i d'ayan snar tatewai",
+          "terjemahan_indonesia": "Rumahnya goyang sebab gempa bumi."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_257",
+    "entri": "AYAR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Pagar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si frur ayar ro yaf sena",
+          "terjemahan_indonesia": "Mereka membuat pagar di kebun-kebun mereka."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_258",
+    "entri": "AYAR",
+    "homonim_ke": 2,
+    "dialek": "Korido, Numfor, Samber",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Bercahaya",
+        "contoh_penggunaan": {
+          "kalimat_biak": "for i d'ayar",
+          "terjemahan_indonesia": "Api itu bercahaya"
+        }
+      },
+      {
+        "arti": "Menerangi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'ayar sim yeda",
+          "terjemahan_indonesia": "Ia menerangi kamar saya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_259",
+    "entri": "AYAS",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kayu (bambu) yang dipasang melintang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ayas na pok kaku",
+          "terjemahan_indonesia": "Kasau-kasau itu kuat sekali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_260",
+    "entri": "AYAS",
+    "homonim_ke": 2,
+    "dialek": "Korido, Numfor, Samber, Sopen, Urembori",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Berkumandang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya mnaf mawon i d'ayas",
+          "terjemahan_indonesia": "Saya mendengar gong berkumandang."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_261",
+    "entri": "AYUN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Berlayar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'ayun be meos Kumamba",
+          "terjemahan_indonesia": "Mereka berlayar ke pulau kumamba."
+        }
+      }
+    ],
+    "sub_entri": []
   }
 ]
