@@ -4368,23 +4368,6 @@
     "sub_entri": []
   },
   {
-    "id": "BIAK_236",
-    "entri": "COBA KATA",
-    "homonim_ke": null,
-    "dialek": "Numfor, Manwor",
-    "kelas_kata": "Sifat",
-    "definisi": [
-      {
-        "arti": "Coba kata",
-        "contoh_penggunaan": {
-          "kalimat_biak": "coba kata",
-          "terjemahan_indonesia": "Coba kata"
-        }
-      }
-    ],
-    "sub_entri": []
-  },
-  {
     "id": "BIAK_237",
     "entri": "AWA",
     "homonim_ke": null,
@@ -4845,6 +4828,302 @@
         "contoh_penggunaan": {
           "kalimat_biak": "s'ayun be meos Kumamba",
           "terjemahan_indonesia": "Mereka berlayar ke pulau kumamba."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_262",
+    "entri": "BA",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Besar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si frur festa be ba",
+          "terjemahan_indonesia": "Mereka mengadakan pesta besar."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_263",
+    "entri": "BA",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Keterangan",
+    "definisi": [
+      {
+        "arti": "Bukan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya bati byeda ba",
+          "terjemahan_indonesia": "Saya bukan kawannya."
+        }
+      },
+      {
+        "arti": "Tida",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ansona si rama ba",
+          "terjemahan_indonesia": "Sekarang mereka tidak datang."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_264",
+    "entri": "BA",
+    "homonim_ke": 3,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menggali",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si ba warbeyer ba",
+          "terjemahan_indonesia": "Mereka tidak menggali sumur."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_265",
+    "entri": "BAB",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Ikan pari",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ng'anan bab mewer",
+          "terjemahan_indonesia": "Kami tidak boleh makan ikan pari."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_266",
+    "entri": "BAB",
+    "homonim_ke": null,
+    "dialek": "Numfor, Samber, Sopen",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Memaksa",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya bab au ba",
+          "terjemahan_indonesia": "Saya tidak memaksamu."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "BABAB",
+        "kelas_kata": null,
+        "arti": "Paksaan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya san kuker babab ba",
+          "terjemahan_indonesia": "Saya tidak menyuruh dengan paksaan."
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_267",
+    "entri": "BABARA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kaskado",
+        "contoh_penggunaan": {
+          "kalimat_biak": "babara byeda i pre kwar",
+          "terjemahan_indonesia": "Kaskadonya telah sembuh."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_268",
+    "entri": "BABER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Telanjang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa baber dine awer",
+          "terjemahan_indonesia": "Engkau tidak boleh telanjang di sini."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_269",
+    "entri": "BABI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Liar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "abris be babi i sur ro yaf byeda",
+          "terjemahan_indonesia": "Rumput liar itu tumbuh di kebunnya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_270",
+    "entri": "BABO",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Baru",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa kobes sansun babo",
+          "terjemahan_indonesia": "Engkau membeli pakaian baru"
+        }
+      },
+      {
+        "arti": "Muda",
+        "contoh_penggunaan": {
+          "kalimat_biak": "nek i d'anan ram babo",
+          "terjemahan_indonesia": "Kambing itu makan daun muda."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_271",
+    "entri": "BABOI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Pasti, tentu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya so au baboi",
+          "terjemahan_indonesia": "Saya pasti menyertaimu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_272",
+    "entri": "BADE",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Nyiru",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i rir tepon ro bade",
+          "terjemahan_indonesia": "Ia menaruh tepung di nyiru."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_273",
+    "entri": "BADIR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menunjukkan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ori, paik, ma mak si badir ras, rob, paik, ma taun",
+          "terjemahan_indonesia": "Matahari, bulan, dan bintang menunjukkan siang, malam, bulan, dan tahun."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_274",
+    "entri": "BAIM",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Keterangan",
+    "definisi": [
+      {
+        "arti": "Belum",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'enef baim",
+          "terjemahan_indonesia": "Ia belum tidur."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_275",
+    "entri": "BAK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Membayar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa bak faro si",
+          "terjemahan_indonesia": "Engkau membayar kepada mereka"
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "BABAK",
+        "kelas_kata": null,
+        "arti": "Bayaran",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i sma babak beba",
+          "terjemahan_indonesia": "Ia mendapat bayaran besar."
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_276",
+    "entri": "BAKEN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Badan, tubuh",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa pum baken byeda awer",
+          "terjemahan_indonesia": "Engkau jangan memukul badannya"
+        }
+      },
+      {
+        "arti": "Batang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "baken kuker rares na kein ro mob ia",
+          "terjemahan_indonesia": "Batang dengan akarnya tinggal di tempat itu."
         }
       }
     ],
