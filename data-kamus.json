@@ -5128,5 +5128,604 @@
       }
     ],
     "sub_entri": []
+  },
+  {
+    "id": "BIAK_277",
+    "entri": "BAMBAM",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Jurang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i sapi ro bambam",
+          "terjemahan_indonesia": "Ia jatuh di jurang."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_278",
+    "entri": "BAN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Membangunkan, membangkitkan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i ban kawasa s'enef",
+          "terjemahan_indonesia": "Ia membangunkan orang-orang tidur."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_279",
+    "entri": "BAN",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Mencuci",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si ban sansun sena",
+          "terjemahan_indonesia": "Mereka mencuci pakaian-pakaian mereka."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_280",
+    "entri": "BAN",
+    "homonim_ke": 3,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Mengangkat",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i ban akyon byeda",
+          "terjemahan_indonesia": "Ia mengangkat tongkatnya."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "BAN SUBA",
+        "kelas_kata": null,
+        "arti": "Menyembah, mengangkat sembah",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si ban suba faro karwar",
+          "terjemahan_indonesia": "Mereka menyembah kepada patung."
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_281",
+    "entri": "BANI (BEDA ANI)",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Ganti",
+    "definisi": [
+      {
+        "arti": "Tersebut itu (kepunyaan)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "w'or romgun bani",
+          "terjemahan_indonesia": "Engkau memanggil anakmu tersebut."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_282",
+    "entri": "BANIO",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Mertua",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i kein ro banio rum byeda",
+          "terjemahan_indonesia": "Ia tinggal di rumah mertuanya"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_283",
+    "entri": "BAPE",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Depan",
+    "definisi": [
+      {
+        "arti": "Tetapi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si bur be yaf bape wa kein ro rum beda",
+          "terjemahan_indonesia": "Mereka berangkat ke kebun tetapi engkau tinggal di rumahmu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_284",
+    "entri": "BAR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Memikul",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si bar robena sena",
+          "terjemahan_indonesia": "Mereka memikul harta benda mereka"
+        }
+      },
+      {
+        "arti": "Menanggung",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya bar sasar yeda mangundaya",
+          "terjemahan_indonesia": "Saya menanggung dosa saya sendiri."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_285",
+    "entri": "BARBAR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bendera",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'un barbar oso",
+          "terjemahan_indonesia": "Mereka membawa sebuah bendera."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_286",
+    "entri": "BARBOR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Jahat",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i barbor ba, wa mkak awer",
+          "terjemahan_indonesia": "Ia tidak jahat, engkau jangan takut."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_287",
+    "entri": "BAREK",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Barat",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si kein ro rbar barek",
+          "terjemahan_indonesia": "Mereka tinggal di sebelah barat"
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "WAM BAREK",
+        "kelas_kata": null,
+        "arti": "Lih. wam i",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_288",
+    "entri": "BAREK",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Berbaring",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i barek ro sim byeda",
+          "terjemahan_indonesia": "Ia berbaring di kamarnya"
+        }
+      },
+      {
+        "arti": "Rebah, roboh",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i barek ma i mar",
+          "terjemahan_indonesia": "Ia roboh dan mati."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "BAREK EPEN",
+        "kelas_kata": null,
+        "arti": "Mengerami",
+        "contoh_penggunaan": {
+          "kalimat_biak": "mankoki i barek epen penor byena",
+          "terjemahan_indonesia": "Ayam itu mengerami telur-telurnya."
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_289",
+    "entri": "BARMOR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Ginjal",
+        "contoh_penggunaan": {
+          "kalimat_biak": "barmor byeda i duf",
+          "terjemahan_indonesia": "Ginjalnya sakit."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_290",
+    "entri": "BAROAF",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bambu telang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa kar baroaf orne awer",
+          "terjemahan_indonesia": "Engkau jangan memotong bambu telang ini."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_291",
+    "entri": "BARSAI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bungsu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "beknik be barsai i keinus kma yedi",
+          "terjemahan_indonesia": "Adik yang bungsu menjaga ayah saya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_292",
+    "entri": "BARYAM",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Sagu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si kar baryam knam",
+          "terjemahan_indonesia": "Mereka memotong pohon sagu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_293",
+    "entri": "BAS",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Membuka",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya bas kerwa orne ba",
+          "terjemahan_indonesia": "Saya tak membuka pintu ini."
+        }
+      },
+      {
+        "arti": "Terbuka",
+        "contoh_penggunaan": {
+          "kalimat_biak": "kerwa na bas kam",
+          "terjemahan_indonesia": "Semua pintu-pintu terbuka."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_294",
+    "entri": "BASER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menampar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa baser i",
+          "terjemahan_indonesia": "Engkau menampar dia."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_295",
+    "entri": "BATAR",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Ganjal",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i piam batar fa brua i kaki",
+          "terjemahan_indonesia": "Ia memasang ganjal agar peti itu tinggi."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_296",
+    "entri": "BATAWER",
+    "homonim_ke": null,
+    "dialek": "Sopen, Sor, Urembori",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Ubi kayu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si ker batawe ro yaf sena",
+          "terjemahan_indonesia": "Mereka menanam ubi kayu di kebun-kebun mereka."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_297",
+    "entri": "BATI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kawan, teman",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si baser bati yeda",
+          "terjemahan_indonesia": "Mereka menampar kawan saya."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "BEBATI",
+        "kelas_kata": null,
+        "arti": "Berkawan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya bebati kuker si",
+          "terjemahan_indonesia": "Saya berkawan dengan mereka."
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_298",
+    "entri": "BATIN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Labu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si ker batin ma anpek",
+          "terjemahan_indonesia": "Mereka menanam labu dan ketimun."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_299",
+    "entri": "BATUWATU",
+    "homonim_ke": null,
+    "dialek": "Numfor, Korido",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Pemantik api",
+        "contoh_penggunaan": {
+          "kalimat_biak": "kuker batuwatu oso i kun for",
+          "terjemahan_indonesia": "Dengan sebuah pemantik api ia menyalakan api."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_300",
+    "entri": "BAWES",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Bangun",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i bawes baim",
+          "terjemahan_indonesia": "Ia belum bangun"
+        }
+      },
+      {
+        "arti": "Membangun, mendirikan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si bawes rum beba",
+          "terjemahan_indonesia": "Mereka membangun rumah besar."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "BAUS",
+        "kelas_kata": null,
+        "arti": "",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_301",
+    "entri": "BAWESI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Setan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i kiar faro bawesi",
+          "terjemahan_indonesia": "Ia percaya kepada setan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_302",
+    "entri": "BAYA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Bakul (yang dibuat dari daun pandan)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "biar baya di suru",
+          "terjemahan_indonesia": "Ia memikul dua buah bakul."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_303",
+    "entri": "BE",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Depan",
+    "definisi": [
+      {
+        "arti": "(awalan pembentuk kata kerja)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i be pangum robean",
+          "terjemahan_indonesia": "Ia membungkus makanan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_304",
+    "entri": "BE",
+    "homonim_ke": 2,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Lipat, kali",
+        "contoh_penggunaan": {
+          "kalimat_biak": "romgun ia marbias be fik",
+          "terjemahan_indonesia": "Anak itu bersin tujuh kali."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_305",
+    "entri": "BE",
+    "homonim_ke": 3,
+    "dialek": "Umum",
+    "kelas_kata": "Depan",
+    "definisi": [
+      {
+        "arti": "Yang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "kiein kuker kawasa be naps",
+          "terjemahan_indonesia": "Ia tinggal dengan orang-orang yang jujur."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "ARKOK BEBYE",
+        "kelas_kata": null,
+        "arti": "Lih. arkok",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      },
+      {
+        "frasa": "ARWO BEBYE",
+        "kelas_kata": null,
+        "arti": "Lih. arwo",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      },
+      {
+        "frasa": "BEKNIK",
+        "kelas_kata": null,
+        "arti": "Adik",
+        "contoh_penggunaan": {
+          "kalimat_biak": "beknik beda i rama baim",
+          "terjemahan_indonesia": "Adikmu belum datang."
+        }
+      }
+    ]
   }
 ]
