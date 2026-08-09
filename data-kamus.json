@@ -5727,5 +5727,332 @@
         }
       }
     ]
+  },
+  {
+    "id": "BIAK_306",
+    "entri": "BEMYARDEN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Gula",
+        "contoh_penggunaan": {
+          "kalimat_biak": "kiobes bemyarden ba",
+          "terjemahan_indonesia": "Ia tidak membeli gula."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_307",
+    "entri": "BEPAU",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tembakau",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i bepangum bepau orya ba",
+          "terjemahan_indonesia": "Ia tidak membungkus tembakau itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_308",
+    "entri": "BE",
+    "homonim_ke": 4,
+    "dialek": "Umum",
+    "kelas_kata": "Ganti",
+    "definisi": [
+      {
+        "arti": "Hai, hallo",
+        "contoh_penggunaan": {
+          "kalimat_biak": "be Yosef, arwo bebye!",
+          "terjemahan_indonesia": "Halo yosef, selamat pagi!"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_309",
+    "entri": "BE",
+    "homonim_ke": 5,
+    "dialek": "Umum",
+    "kelas_kata": "Depan",
+    "definisi": [
+      {
+        "arti": "Ke",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya ra be Jayapura",
+          "terjemahan_indonesia": "Saya pergi ke jayapura"
+        }
+      },
+      {
+        "arti": "Kepada",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ko nadi be Manseren",
+          "terjemahan_indonesia": "Kita berdoa kepada tuhan."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "RO RAS BE RAS",
+        "kelas_kata": null,
+        "arti": "Lih. ro ii",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_310",
+    "entri": "BE",
+    "homonim_ke": 6,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Kulit (yang sifatnya keras dan kuat)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i san srai be",
+          "terjemahan_indonesia": "Ia membuang kulit kelapa."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_311",
+    "entri": "BE",
+    "homonim_ke": 8,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menjadi",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'ow au korano",
+          "terjemahan_indonesia": "Mengangkatmu menjadi korano (kepala kampung di papua)."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_312",
+    "entri": "BE",
+    "homonim_ke": 9,
+    "dialek": "Umum",
+    "kelas_kata": "Sambung",
+    "definisi": [
+      {
+        "arti": "(partikel penghubung predikat verbal dengan obyeknya)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'anan be robean",
+          "terjemahan_indonesia": "Mereka makan makanan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_313",
+    "entri": "BE",
+    "homonim_ke": 10,
+    "dialek": "Umum",
+    "kelas_kata": "Ganti",
+    "definisi": [
+      {
+        "arti": "Sebagai, untuk",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'un nek oso be farsarser",
+          "terjemahan_indonesia": "Ia membawa seekor kambing untuk persembahan."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_314",
+    "entri": "BEBA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Besar",
+        "contoh_penggunaan": {
+          "kalimat_biak": "si bawes rum beba",
+          "terjemahan_indonesia": "Mereka membangun rumah besar"
+        }
+      },
+      {
+        "arti": "Kakak",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d'or beba byeda",
+          "terjemahan_indonesia": "Ia memanggil kakaknya."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_315",
+    "entri": "BEBENI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Penyebab",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa bebeni yar ia",
+          "terjemahan_indonesia": "Engkau penyebab perkara itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_316",
+    "entri": "BEDA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Ganti",
+    "definisi": [
+      {
+        "arti": "(kata ganti person kedua tunggal)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ya mnaf wawos beda",
+          "terjemahan_indonesia": "Saya mendengar percakapanmu."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "BEDA MESER",
+        "kelas_kata": null,
+        "arti": "Harapan, punya hari esok",
+        "contoh_penggunaan": {
+          "kalimat_biak": "sup orne su beda meser",
+          "terjemahan_indonesia": "Tanah ini tanah harapan"
+        }
+      },
+      {
+        "frasa": "KOBEDA",
+        "kelas_kata": null,
+        "arti": "Lih. ko",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      },
+      {
+        "frasa": "KUBEDA",
+        "kelas_kata": null,
+        "arti": "Lih. ku",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      },
+      {
+        "frasa": "MGOBEDA",
+        "kelas_kata": null,
+        "arti": "Lih. mgo",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      },
+      {
+        "frasa": "NGOBEDA",
+        "kelas_kata": null,
+        "arti": "Lih. ngo",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      },
+      {
+        "frasa": "SUBEDA",
+        "kelas_kata": null,
+        "arti": "Lih. su i",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_317",
+    "entri": "BEDARI",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Akibatnya, sehingga",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa ra bedari i ra kako",
+          "terjemahan_indonesia": "Engkau pergi sehingga ia pergi juga"
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "BEBEDARI",
+        "kelas_kata": null,
+        "arti": "Mengakibatkan",
+        "contoh_penggunaan": {
+          "kalimat_biak": "fararur beda bebedari i msor",
+          "terjemahan_indonesia": "Perbuatanmu mengakibatkan ia marah."
+        }
+      }
+    ]
+  },
+  {
+    "id": "BIAK_318",
+    "entri": "BEDES",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Layu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "pampen i bedes kwar",
+          "terjemahan_indonesia": "Bunga itu telah layu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_319",
+    "entri": "BEDOK",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Air",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'aron ro bedok orya ba",
+          "terjemahan_indonesia": "Mereka tidak menyelam di air itu."
+        }
+      }
+    ],
+    "sub_entri": []
   }
 ]
