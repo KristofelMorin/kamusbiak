@@ -130,7 +130,7 @@ class _LandingPageState extends State<LandingPage> with SingleTickerProviderStat
                           ),
                           child: ClipOval(
                             child: Image.asset(
-                              'assets/landing-page.png',
+                              'assets/launcher_icon.jpg',
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -1381,7 +1381,7 @@ class AboutPage extends StatelessWidget {
                 ],
               ),
               child: ClipOval(
-                child: Image.asset('assets/logo-baru.png'),
+                child: Image.asset('assets/launcher_icon.jpg', fit: BoxFit.cover),
               ),
             ),
             const SizedBox(height: 16),
@@ -1500,6 +1500,11 @@ class _ManageEntriesPageState extends State<ManageEntriesPage> {
   Future<void> _loadEntries() async {
     setState(() => _isLoading = true);
     final entries = await widget.dbService.getAllEntries();
+    entries.sort((a, b) {
+      final comp = a.entri.toLowerCase().compareTo(b.entri.toLowerCase());
+      if (comp != 0) return comp;
+      return (a.homonimKe ?? 0).compareTo(b.homonimKe ?? 0);
+    });
     if (mounted) {
       setState(() {
         _allEntries = entries;

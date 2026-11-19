@@ -78,7 +78,13 @@ class DatabaseService {
 
   Future<List<WordEntry>> getAllEntries() async {
     if (_isar == null) return [];
-    return isar.wordEntrys.where().findAll();
+    final entries = await isar.wordEntrys.where().findAll();
+    entries.sort((a, b) {
+      final comp = a.entri.toLowerCase().compareTo(b.entri.toLowerCase());
+      if (comp != 0) return comp;
+      return (a.homonimKe ?? 0).compareTo(b.homonimKe ?? 0);
+    });
+    return entries;
   }
 
   Future<String> generateAutoIdKamus() async {
@@ -125,7 +131,13 @@ class DatabaseService {
 
   Future<List<WordEntry>> getFavoriteEntries() async {
     if (_isar == null) return [];
-    return await isar.wordEntrys.where().isFavoriteEqualTo(true).findAll();
+    final entries = await isar.wordEntrys.where().isFavoriteEqualTo(true).findAll();
+    entries.sort((a, b) {
+      final comp = a.entri.toLowerCase().compareTo(b.entri.toLowerCase());
+      if (comp != 0) return comp;
+      return (a.homonimKe ?? 0).compareTo(b.homonimKe ?? 0);
+    });
+    return entries;
   }
 
   Future<void> deleteWordEntry(int id) async {
@@ -142,7 +154,7 @@ class DatabaseService {
     
     final cleanQuery = query.trim().toLowerCase();
     
-    final allWords = await isar.wordEntrys.where().findAll();
+    final allWords = await getAllEntries();
     
     return allWords.where((word) {
       if (word.entri.toLowerCase().contains(cleanQuery)) return true;
