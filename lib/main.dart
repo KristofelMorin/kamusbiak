@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'models/word_entry.dart';
 import 'services/database_service.dart';
+import 'services/cloud_sync_service.dart';
 import 'dart:io';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
@@ -213,6 +214,69 @@ class _MainScaffoldState extends State<MainScaffold> {
       SettingsPage(dbService: widget.dbService),
       const AboutPage(),
     ];
+    WidgetsBinding.instance.addPostFrameCallback((_) => _checkCloudUpdate());
+  }
+
+  Future<void> _checkCloudUpdate() async {
+    final cloudService = CloudSyncService();
+    final hasUpdate = await cloudService.hasPendingUpdate();
+    if (!hasUpdate || !mounted) return;
+
+    final cloudInfo = await cloudService.fetchCloudVersion();
+    if (cloudInfo == null || !mounted) return;
+
+    final confirm = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: const Row(
+          children: [
+            Icon(Icons.system_update, color: Colors.blue),
+            SizedBox(width: 8),
+            Text('Pembaruan Kosakata'),
+          ],
+        ),
+        content: Text(
+          'Terdapat pembaruan kosakata dari administrator (Versi ${cloudInfo.version} - ${cloudInfo.totalWords} kata).\n\nApakah Anda ingin mengunduh pembaruan data sekarang?'
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Nanti Saja'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text('Perbarui Sekarang'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirm == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Mengunduh pembaruan kosakata dari cloud...')),
+      );
+
+      final cloudEntries = await cloudService.fetchEntriesFromCloud();
+      if (cloudEntries != null && cloudEntries.isNotEmpty && mounted) {
+        await widget.dbService.clearAllData();
+        for (var entry in cloudEntries) {
+          await widget.dbService.saveWordEntry(entry);
+        }
+        await cloudService.setLocalVersion(cloudInfo.version);
+
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Berhasil memperbarui ${cloudEntries.length} kosakata!')),
+          );
+          setState(() {});
+        }
+      }
+    }
   }
 
   @override
@@ -1444,12 +1508,26 @@ class _SettingsPageState extends State<SettingsPage> {
             title: const Text('Sinkronisasi Ulang'),
             subtitle: const Text('Impor dari file data-kamus.json'),
             onTap: () async {
-              setState(() => _isSyncing = true);
-              final res = await widget.dbService.importFromJson();
-              _refresh();
-              setState(() => _isSyncing = false);
-              if (!mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res)));
+              final confirm = await showDialog<bool>(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: const Text('Sinkronisasi Ulang?'),
+                  content: const Text('Tindakan ini akan memuat ulang seluruh data dari file data-kamus.json ke database. Lanjutkan?'),
+                  actions: [
+                    TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
+                    TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Ya, Sinkronkan')),
+                  ],
+                ),
+              );
+
+              if (confirm == true) {
+                setState(() => _isSyncing = true);
+                final res = await widget.dbService.importFromJson();
+                _refresh();
+                setState(() => _isSyncing = false);
+                if (!mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res)));
+              }
             },
           ),
           ListTile(

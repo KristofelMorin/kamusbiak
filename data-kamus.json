@@ -645,23 +645,6 @@
     "sub_entri": []
   },
   {
-    "id": "BIAK_035",
-    "entri": "ADU",
-    "homonim_ke": 1,
-    "dialek": "Umum",
-    "kelas_kata": "Kerja",
-    "definisi": [
-      {
-        "arti": "Menolak",
-        "contoh_penggunaan": {
-          "kalimat_biak": "I d'adu farsarser byeda ",
-          "terjemahan_indonesia": "Ia menolak persembahannya."
-        }
-      }
-    ],
-    "sub_entri": []
-  },
-  {
     "id": "BIAK_036",
     "entri": "ADU",
     "homonim_ke": null,
@@ -673,6 +656,23 @@
         "contoh_penggunaan": {
           "kalimat_biak": "Abraham i d'adu Isak ",
           "terjemahan_indonesia": "Abraham menurunkan lsak."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_035",
+    "entri": "ADU",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Menolak",
+        "contoh_penggunaan": {
+          "kalimat_biak": "I d'adu farsarser byeda ",
+          "terjemahan_indonesia": "Ia menolak persembahannya."
         }
       }
     ],
@@ -1624,23 +1624,6 @@
     "sub_entri": []
   },
   {
-    "id": "BIAK_085",
-    "entri": "MAU",
-    "homonim_ke": null,
-    "dialek": "Umum",
-    "kelas_kata": "Benda",
-    "definisi": [
-      {
-        "arti": "Penokok sagu",
-        "contoh_penggunaan": {
-          "kalimat_biak": "wa kin mau ro rwa kaku ",
-          "terjemahan_indonesia": "Engkau memegang penokok sagu di tangan kanan."
-        }
-      }
-    ],
-    "sub_entri": []
-  },
-  {
     "id": "BIAK_086",
     "entri": "AMBAFEN",
     "homonim_ke": null,
@@ -2506,33 +2489,6 @@
     "sub_entri": []
   },
   {
-    "id": "BIAK_133",
-    "entri": "ANIWER",
-    "homonim_ke": null,
-    "dialek": "Umum",
-    "kelas_kata": "",
-    "definisi": [
-      {
-        "arti": "Azimat (barang/tulisan yang dianggap mempunyai kesaktian)",
-        "contoh_penggunaan": {
-          "kalimat_biak": "i sron aniwer oso fa i pok",
-          "terjemahan_indonesia": "Ia berkalungan suatu azimat agar ia kuat."
-        }
-      }
-    ],
-    "sub_entri": [
-      {
-        "frasa": "ANYIWER",
-        "kelas_kata": null,
-        "arti": "",
-        "contoh_penggunaan": {
-          "kalimat_biak": "",
-          "terjemahan_indonesia": ""
-        }
-      }
-    ]
-  },
-  {
     "id": "BIAK_134",
     "entri": "ANINEF",
     "homonim_ke": null,
@@ -2572,6 +2528,33 @@
       }
     ],
     "sub_entri": []
+  },
+  {
+    "id": "BIAK_133",
+    "entri": "ANIWER",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "",
+    "definisi": [
+      {
+        "arti": "Azimat (barang/tulisan yang dianggap mempunyai kesaktian)",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i sron aniwer oso fa i pok",
+          "terjemahan_indonesia": "Ia berkalungan suatu azimat agar ia kuat."
+        }
+      }
+    ],
+    "sub_entri": [
+      {
+        "frasa": "ANYIWER",
+        "kelas_kata": null,
+        "arti": "",
+        "contoh_penggunaan": {
+          "kalimat_biak": "",
+          "terjemahan_indonesia": ""
+        }
+      }
+    ]
   },
   {
     "id": "BIAK_136",
@@ -3247,23 +3230,6 @@
     "sub_entri": []
   },
   {
-    "id": "BIAK_175",
-    "entri": "ARBOR",
-    "homonim_ke": 1,
-    "dialek": "Numfor, samber, sopen, urembori",
-    "kelas_kata": "Sifat",
-    "definisi": [
-      {
-        "arti": "Kenyang",
-        "contoh_penggunaan": {
-          "kalimat_biak": "s'anan ma s'inem isof s'arbor",
-          "terjemahan_indonesia": "Mereka makan dan minum sampai kenyang."
-        }
-      }
-    ],
-    "sub_entri": []
-  },
-  {
     "id": "BIAK_176",
     "entri": "ARBOR",
     "homonim_ke": null,
@@ -3275,6 +3241,23 @@
         "contoh_penggunaan": {
           "kalimat_biak": "snaro w'arbor",
           "terjemahan_indonesia": "Apa engkau sendawa"
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_175",
+    "entri": "ARBOR",
+    "homonim_ke": 1,
+    "dialek": "Numfor, samber, sopen, urembori",
+    "kelas_kata": "Sifat",
+    "definisi": [
+      {
+        "arti": "Kenyang",
+        "contoh_penggunaan": {
+          "kalimat_biak": "s'anan ma s'inem isof s'arbor",
+          "terjemahan_indonesia": "Mereka makan dan minum sampai kenyang."
         }
       }
     ],
@@ -4892,23 +4875,6 @@
     "sub_entri": []
   },
   {
-    "id": "BIAK_265",
-    "entri": "BAB",
-    "homonim_ke": 1,
-    "dialek": "Umum",
-    "kelas_kata": "Benda",
-    "definisi": [
-      {
-        "arti": "Ikan pari",
-        "contoh_penggunaan": {
-          "kalimat_biak": "ng'anan bab mewer",
-          "terjemahan_indonesia": "Kami tidak boleh makan ikan pari."
-        }
-      }
-    ],
-    "sub_entri": []
-  },
-  {
     "id": "BIAK_266",
     "entri": "BAB",
     "homonim_ke": null,
@@ -4934,6 +4900,23 @@
         }
       }
     ]
+  },
+  {
+    "id": "BIAK_265",
+    "entri": "BAB",
+    "homonim_ke": 1,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Ikan pari",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ng'anan bab mewer",
+          "terjemahan_indonesia": "Kami tidak boleh makan ikan pari."
+        }
+      }
+    ],
+    "sub_entri": []
   },
   {
     "id": "BIAK_267",
@@ -5729,40 +5712,6 @@
     ]
   },
   {
-    "id": "BIAK_306",
-    "entri": "BEMYARDEN",
-    "homonim_ke": null,
-    "dialek": "Umum",
-    "kelas_kata": "Benda",
-    "definisi": [
-      {
-        "arti": "Gula",
-        "contoh_penggunaan": {
-          "kalimat_biak": "kiobes bemyarden ba",
-          "terjemahan_indonesia": "Ia tidak membeli gula."
-        }
-      }
-    ],
-    "sub_entri": []
-  },
-  {
-    "id": "BIAK_307",
-    "entri": "BEPAU",
-    "homonim_ke": null,
-    "dialek": "Umum",
-    "kelas_kata": "Benda",
-    "definisi": [
-      {
-        "arti": "Tembakau",
-        "contoh_penggunaan": {
-          "kalimat_biak": "i bepangum bepau orya ba",
-          "terjemahan_indonesia": "Ia tidak membungkus tembakau itu."
-        }
-      }
-    ],
-    "sub_entri": []
-  },
-  {
     "id": "BIAK_308",
     "entri": "BE",
     "homonim_ke": 4,
@@ -6050,6 +5999,91 @@
         "contoh_penggunaan": {
           "kalimat_biak": "s'aron ro bedok orya ba",
           "terjemahan_indonesia": "Mereka tidak menyelam di air itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_306",
+    "entri": "BEMYARDEN",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Gula",
+        "contoh_penggunaan": {
+          "kalimat_biak": "kiobes bemyarden ba",
+          "terjemahan_indonesia": "Ia tidak membeli gula."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_307",
+    "entri": "BEPAU",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Tembakau",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i bepangum bepau orya ba",
+          "terjemahan_indonesia": "Ia tidak membungkus tembakau itu."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_320",
+    "entri": "D",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Ganti",
+    "definisi": [
+      {
+        "arti": "(kgo. person ketiga tunggal, sebagai subyek yang menghadapi vokal) ia, dia",
+        "contoh_penggunaan": {
+          "kalimat_biak": "i d anan mamami",
+          "terjemahan_indonesia": "Ia makan roti."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_321",
+    "entri": "DA",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Kerja",
+    "definisi": [
+      {
+        "arti": "Hanyut",
+        "contoh_penggunaan": {
+          "kalimat_biak": "ram i da ro warbeki",
+          "terjemahan_indonesia": "Daun itu hanyut di sungai."
+        }
+      }
+    ],
+    "sub_entri": []
+  },
+  {
+    "id": "BIAK_085",
+    "entri": "MAU",
+    "homonim_ke": null,
+    "dialek": "Umum",
+    "kelas_kata": "Benda",
+    "definisi": [
+      {
+        "arti": "Penokok sagu",
+        "contoh_penggunaan": {
+          "kalimat_biak": "wa kin mau ro rwa kaku ",
+          "terjemahan_indonesia": "Engkau memegang penokok sagu di tangan kanan."
         }
       }
     ],

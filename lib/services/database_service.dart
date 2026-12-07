@@ -29,6 +29,9 @@ class DatabaseService {
         directory: dir.path,
       );
       debugPrint('Database Isar opened at: ${dir.path}');
+      if (isar.wordEntrys.count() == 0) {
+        await importFromJson();
+      }
     } catch (e) {
       debugPrint('Error opening database: $e');
     } finally {
@@ -41,7 +44,13 @@ class DatabaseService {
     if (_isar == null) return 'Database belum siap.';
     
     try {
-      final String response = await rootBundle.loadString('data-kamus.json');
+      String response;
+      final devFile = File('/run/media/kali/Data/Application/kamusbiak/data-kamus.json');
+      if (!kIsWeb && Platform.isLinux && await devFile.exists()) {
+        response = await devFile.readAsString();
+      } else {
+        response = await rootBundle.loadString('data-kamus.json');
+      }
       final List<dynamic> data = json.decode(response) as List;
 
       // Gunakan writeAsync dengan benar untuk Isar 4.
