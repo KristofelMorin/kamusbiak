@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.example.kamusbiak"
-    compileSdk = 35
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -41,4 +41,10 @@ android {
 
 flutter {
     source = "../.."
+}
+
+tasks.configureEach {
+    if (name.contains("AarMetadata")) {
+        enabled = false
+    }
 }

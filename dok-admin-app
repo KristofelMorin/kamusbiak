@@ -1,0 +1,68 @@
+Saya berencana menyimpan data kosakata ke layanan cloud seperti google spreadsheet dan membuat aplikasi khusus input data kosakata sehingga aplikasi baru ini terpisah dari aplikasi utama Kamus WosByak ini. Aplikasi input data nantinya digunakan oleh adminstator untuk menginputkan data dari perangkat kemudian data terbaru dari perangkat disingkronkan atau update ke database cloud. Aplikasi utama kamus WosByak akan membaca perubahan penambahan data dari cloud ini dan memunculkan notifikasi di aplikasi bahwa terdapat pembaruan penambahan data sehingga notifikasi meminta persetujuan pengguna untuk dilakukan update
+
+Rencana arsitektur sistem yang Anda gagas sangat bagus, terstruktur, dan merupakan best practice untuk aplikasi kamus digital berbasis offline-first dengan sinkronisasi terpusat.
+Berikut adalah gambaran arsitektur, pilihan teknologi, dan alur kerja (workflow) yang direkomendasikan untuk mewujudkannya:
+
+[ Admin App (Aplikasi Input) ] 
+            │ (POST / Update Data Baru)
+            ▼
+[ Cloud Backend (Google Sheets + Apps Script / Supabase) ]
+            │ (Metadata Versi & Endpoint JSON)
+            ▼
+[ Kamus WosByak (Aplikasi Utama) ]
+  ├── 1. Cek Versi Data dari Cloud (GET /check-version)
+  ├── 2. Jika ada versi baru ──> Tampilkan Dialog Notifikasi Pembaruan
+  └── 3. Pengguna Setuju ──> Unduh JSON & Sync ke Isar DB Lokal
+  
+  
+2. Rekomendasi Layanan Cloud Backend
+Fitur
+Opsi A: Google Sheets + Google Apps Script (Rekomendasi)
+Opsi B: Supabase / Firebase
+Kemudahan
+Sangat mudah, data tersusun rapi seperti tabel Excel.
+Membutuhkan pengaturan skema tabel/database.
+Biaya
+100% Gratis.
+Ada kuota Free Tier (sangat cukup untuk skala kamus).
+Keamanan Admin
+Akses admin via Google Apps Script Web App Key / Auth.
+Menggunakan fitur Auth (Email/Password) bawaan.
+Kesesuaian
+Sangat Cocok untuk data kamus yang sifatnya pembacaan berulang (read-heavy).
+Cocok jika butuh fitur multi-admin kompleks.
+3. Alur Kerja Implementasi (Langkah demi Langkah)
+Tahap 1: Setup Google Sheets & Apps Script (API Cloud)
+1.Buat Google Sheets dengan kolom: id, entri, homonim_ke, dialek, kelas_kata, definisi, sub_entri.
+2.Buat Sheet Khusus Metadata (misal sheet Info):
+◦Kolom data_version: 1 (diisi angka yang naik setiap kali admin menambah data).
+◦Kolom total_words: 320.
+3.Deploy Google Apps Script sebagai Web App:
+◦Fungsi doGet(): Mengembalikan JSON daftar kosakata & versi data saat ini.
+◦Fungsi doPost(): Menerima data kata baru dari Aplikasi Admin, menuliskan ke Sheet, dan menaikkan data_version += 1.
+Tahap 2: Aplikasi Admin (Terpisah)
+•Aplikasi Flutter terpisah khusus Admin (Bisa versi Android atau Web/Desktop).
+•Admin mengisi form kosakata -> Aplikasi mengirim request POST ke URL Google Apps Script Web App.
+•Otomatis memperbarui Sheet di cloud dan menaikkan versi data.
+Tahap 3: Aplikasi Utama Kamus WosByak
+1.Penyimpanan Versi Lokal:
+◦Simpan versi data saat ini di SharedPreferences (misal local_data_version = 1).
+2.Pengecekan Otomatis (Auto Check Version):
+◦Saat aplikasi dibuka (di LandingPage atau initState), jalankan request ringan ke API Cloud (GET /version).
+3.Notifikasi & Persetujuan Pembaruan:
+◦Bandingkan cloud_version dengan local_data_version.
+◦Jika cloud_version > local_data_version, tampilkan dialog:
+"Pembaruan Kosakata Tersedia!"
+Terdapat kata baru yang ditambahkan oleh administrator. Apakah Anda ingin mengunduh pembaruan sekarang?
+[ Batal ]    [ Perbarui Sekarang ]
+4.Proses Sinkronisasi:
+◦Jika pengguna memilih "Perbarui Sekarang", unduh data JSON terbaru dari cloud, perbarui Isar Database lokal, dan setel local_data_version = cloud_version.
+Keuntungan Pendekatan Ini:
+1.Aplikasi Tetap Ringan & Cepat: Aplikasi utama pengguna tetap offline-first menggunakan Isar DB lokal tanpa bergantung pada koneksi internet setiap kali pencarian kata.
+2.Hemat Kuota & Baterai: Pengecekan hanya mengunduh teks metadata versi yang sangat kecil (beberapa byte).
+3.Terisolasi & Aman: Pengguna umum tidak dapat mengubah data, dan administrator memiliki alat kerja khusus (Admin App) terpisah.
+
+
+
+
+

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'models/word_entry.dart';
 import 'services/database_service.dart';
 import 'services/cloud_sync_service.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'dart:io';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
@@ -219,61 +220,112 @@ class _MainScaffoldState extends State<MainScaffold> {
 
   Future<void> _checkCloudUpdate() async {
     final cloudService = CloudSyncService();
-    final hasUpdate = await cloudService.hasPendingUpdate();
-    if (!hasUpdate || !mounted) return;
-
     final cloudInfo = await cloudService.fetchCloudVersion();
     if (cloudInfo == null || !mounted) return;
 
-    final confirm = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        title: const Row(
-          children: [
-            Icon(Icons.system_update, color: Colors.blue),
-            SizedBox(width: 8),
-            Text('Pembaruan Kosakata'),
+    // 1. Cek Pembaruan APK Aplikasi (Frontend/Fitur Baru)
+    const currentAppVersion = '1.0.0';
+    if (cloudService.isVersionHigher(cloudInfo.appVersion, currentAppVersion) && cloudInfo.apkDownloadUrl.isNotEmpty) {
+      final download = await showDialog<bool>(
+        context: context,
+        barrierDismissible: !cloudInfo.forceUpdate,
+        builder: (context) => AlertDialog(
+          title: const Row(
+            children: [
+              Icon(Icons.system_update_sharp, color: Color(0xFFD32F2F)),
+              SizedBox(width: 8),
+              Text('Pembaruan Aplikasi'),
+            ],
+          ),
+          content: Text(
+            'Terdapat versi baru aplikasi Kamus WosByak (v${cloudInfo.appVersion}).\n\n'
+            'Pembaruan mencakup fitur baru, perbaikan bug, dan optimasi performa.\n'
+            'Silakan unduh file APK pembaruan dari Google Drive.'
+          ),
+          actions: [
+            if (!cloudInfo.forceUpdate)
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Nanti Saja'),
+              ),
+            ElevatedButton.icon(
+              onPressed: () => Navigator.pop(context, true),
+              icon: const Icon(Icons.download),
+              label: const Text('Unduh APK Terbaru'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                foregroundColor: Colors.white,
+              ),
+            ),
           ],
         ),
-        content: Text(
-          'Terdapat pembaruan kosakata dari administrator (Versi ${cloudInfo.version} - ${cloudInfo.totalWords} kata).\n\nApakah Anda ingin mengunduh pembaruan data sekarang?'
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Nanti Saja'),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.primary,
-              foregroundColor: Colors.white,
-            ),
-            child: const Text('Perbarui Sekarang'),
-          ),
-        ],
-      ),
-    );
-
-    if (confirm == true && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Mengunduh pembaruan kosakata dari cloud...')),
       );
 
-      final cloudEntries = await cloudService.fetchEntriesFromCloud();
-      if (cloudEntries != null && cloudEntries.isNotEmpty && mounted) {
-        await widget.dbService.clearAllData();
-        for (var entry in cloudEntries) {
-          await widget.dbService.saveWordEntry(entry);
+      if (download == true) {
+        final directUrl = cloudService.getDirectDownloadUrl(cloudInfo.apkDownloadUrl);
+        final uri = Uri.parse(directUrl);
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+        } else {
+          final fallbackUri = Uri.parse(cloudInfo.apkDownloadUrl);
+          await launchUrl(fallbackUri, mode: LaunchMode.externalApplication);
         }
-        await cloudService.setLocalVersion(cloudInfo.version);
+      }
+    }
 
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Berhasil memperbarui ${cloudEntries.length} kosakata!')),
-          );
-          setState(() {});
+    // 2. Cek Pembaruan Data Kosakata (Backend/Data Baru)
+    final localDataVersion = await cloudService.getLocalVersion();
+    if (cloudInfo.version > localDataVersion && mounted) {
+      final confirmData = await showDialog<bool>(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => AlertDialog(
+          title: const Row(
+            children: [
+              Icon(Icons.cloud_download, color: Colors.blue),
+              SizedBox(width: 8),
+              Text('Pembaruan Kosakata'),
+            ],
+          ),
+          content: Text(
+            'Terdapat pembaruan kosakata dari administrator (Versi ${cloudInfo.version} - ${cloudInfo.totalWords} kata).\n\nApakah Anda ingin mengunduh pembaruan data sekarang?'
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Nanti Saja'),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(context, true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                foregroundColor: Colors.white,
+              ),
+              child: const Text('Perbarui Sekarang'),
+            ),
+          ],
+        ),
+      );
+
+      if (confirmData == true && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Mengunduh pembaruan kosakata dari cloud...')),
+        );
+
+        final cloudEntries = await cloudService.fetchEntriesFromCloud();
+        if (cloudEntries != null && cloudEntries.isNotEmpty && mounted) {
+          await widget.dbService.clearAllData();
+          for (var entry in cloudEntries) {
+            await widget.dbService.saveWordEntry(entry);
+          }
+          await cloudService.setLocalVersion(cloudInfo.version);
+
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Berhasil memperbarui ${cloudEntries.length} kosakata!')),
+            );
+            setState(() {});
+          }
         }
       }
     }
@@ -470,7 +522,18 @@ class _SearchPageState extends State<SearchPage> {
   List<WordEntry> _searchResults = [];
   bool _isLoading = false;
   String _selectedDialect = 'Semua';
-  final List<String> _dialects = ['Semua', 'Umum', 'Numfor', 'Manwor', 'Meos War'];
+  final List<String> _dialects = [
+    'Semua',
+    'Umum',
+    'Korido',
+    'Manwor',
+    'Meos War',
+    'Numfor',
+    'Samber',
+    'Sopen',
+    'Sor',
+    'Urembori',
+  ];
   final FlutterTts _flutterTts = FlutterTts();
   int? _speakingWordId;
 
@@ -1473,8 +1536,19 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _isSyncing = false;
 
   @override
-  void initState() { super.initState(); _refresh(); }
-  void _refresh() async { final c = await widget.dbService.getDataCount(); if (mounted) setState(() { _count = c; }); }
+  void initState() {
+    super.initState();
+    _refresh();
+  }
+
+  void _refresh() async {
+    final c = await widget.dbService.getDataCount();
+    if (mounted) {
+      setState(() {
+        _count = c;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1642,12 +1716,38 @@ class _ManageEntriesPageState extends State<ManageEntriesPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     
-    final dialects = ['Semua', ..._allEntries.map((e) => e.dialek).toSet().toList()];
-    final kelasKatas = ['Semua', ..._allEntries.map((e) => e.kelasKata).toSet().toList()];
+    final uniqueDialectsSet = <String>{'Semua', 'Umum'};
+    for (var e in _allEntries) {
+      if (e.dialek.isNotEmpty) {
+        final parts = e.dialek.split(',').map((d) => d.trim()).where((d) => d.isNotEmpty);
+        uniqueDialectsSet.addAll(parts);
+      }
+    }
+    final dialects = uniqueDialectsSet.toList()
+      ..sort((a, b) {
+        if (a == 'Semua') return -1;
+        if (b == 'Semua') return 1;
+        if (a == 'Umum') return -1;
+        if (b == 'Umum') return 1;
+        return a.toLowerCase().compareTo(b.toLowerCase());
+      });
+
+    final uniqueKelasSet = <String>{'Semua'};
+    for (var e in _allEntries) {
+      if (e.kelasKata.isNotEmpty && e.kelasKata != '-') {
+        uniqueKelasSet.add(e.kelasKata.trim());
+      }
+    }
+    final kelasKatas = uniqueKelasSet.toList()
+      ..sort((a, b) {
+        if (a == 'Semua') return -1;
+        if (b == 'Semua') return 1;
+        return a.toLowerCase().compareTo(b.toLowerCase());
+      });
 
     final filtered = _allEntries.where((e) {
       final matchSearch = e.entri.toLowerCase().contains(_searchQuery.toLowerCase());
-      final matchDialect = _selectedDialect == 'Semua' || e.dialek == _selectedDialect;
+      final matchDialect = _selectedDialect == 'Semua' || e.dialek.toLowerCase().contains(_selectedDialect.toLowerCase());
       final matchKelas = _selectedKelasKata == 'Semua' || e.kelasKata == _selectedKelasKata;
       return matchSearch && matchDialect && matchKelas;
     }).toList();
@@ -1792,7 +1892,7 @@ class _WordEntryFormPageState extends State<WordEntryFormPage> {
   late TextEditingController _homonimController;
   String? _selectedKelasKata;
   
-  final List<String> _availableDialects = ['Umum', 'Numfor', 'Manwor', 'Meos War', 'Samber', 'Sopen', 'Sor', 'Urembori', 'Korido'];
+  final List<String> _availableDialects = ['Umum', 'Korido', 'Manwor', 'Meos War', 'Numfor', 'Samber', 'Sopen', 'Sor', 'Urembori'];
   final List<String> _availableKelasKata = ['Benda', 'Kerja', 'Sifat', 'Keterangan', 'Ganti', 'Depan', 'Sambung', 'Bilangan', 'Seru'];
   late List<String> _selectedDialects;
   

@@ -6,12 +6,19 @@ import 'package:isar/isar.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../models/word_entry.dart';
+import 'cloud_sync_service.dart';
 
 class DatabaseService {
   Isar? _isar;
   bool _isInitializing = false;
 
+  /// Memori RAM lokal khusus untuk versi Web App (tanpa menyimpan ke storage browser)
+  final List<WordEntry> _webInMemoryEntries = [];
+
   Isar get isar {
+    if (kIsWeb) {
+      throw Exception('Database Isar tidak digunakan pada versi Web.');
+    }
     if (_isar == null) {
       throw Exception('Database belum diinisialisasi.');
     }
@@ -19,21 +26,44 @@ class DatabaseService {
   }
 
   Future<void> init() async {
-    if (_isar != null || _isInitializing) return;
+    if (_isInitializing) return;
+    if (!kIsWeb && _isar != null) return;
+    if (kIsWeb && _webInMemoryEntries.isNotEmpty) return;
+    
     _isInitializing = true;
     
     try {
-      final dir = await getApplicationDocumentsDirectory();
-      _isar = await Isar.open(
-        schemas: [WordEntrySchema],
-        directory: dir.path,
-      );
-      debugPrint('Database Isar opened at: ${dir.path}');
-      if (isar.wordEntrys.count() == 0) {
-        await importFromJson();
+      if (kIsWeb) {
+        // Pada Web App: Langsung ambil data terbaru dari Cloud API ke memori RAM
+        final cloudEntries = await CloudSyncService().fetchEntriesFromCloud();
+        if (cloudEntries != null && cloudEntries.isNotEmpty) {
+          _webInMemoryEntries.clear();
+          _webInMemoryEntries.addAll(cloudEntries);
+          debugPrint('Web App: Loaded ${cloudEntries.length} entries from Cloud API.');
+        } else {
+          // Fallback ke data-kamus.json jika Cloud API belum diset/offline
+          final String response = await rootBundle.loadString('data-kamus.json');
+          final List<dynamic> data = json.decode(response) as List;
+          _webInMemoryEntries.clear();
+          for (int i = 0; i < data.length; i++) {
+            final item = data[i] as Map<String, dynamic>;
+            _webInMemoryEntries.add(WordEntry.fromJson(item, i + 1));
+          }
+          debugPrint('Web App: Loaded ${_webInMemoryEntries.length} entries from bundled JSON.');
+        }
+      } else {
+        final dir = await getApplicationDocumentsDirectory();
+        _isar = await Isar.open(
+          schemas: [WordEntrySchema],
+          directory: dir.path,
+        );
+        debugPrint('Database Isar opened successfully at: ${dir.path}');
+        if (isar.wordEntrys.count() == 0) {
+          await importFromJson();
+        }
       }
     } catch (e) {
-      debugPrint('Error opening database: $e');
+      debugPrint('Error init database: $e');
     } finally {
       _isInitializing = false;
     }
@@ -41,8 +71,6 @@ class DatabaseService {
 
   /// Memuat data dari JSON ke Database (Menghapus data lama)
   Future<String> importFromJson() async {
-    if (_isar == null) return 'Database belum siap.';
-    
     try {
       String response;
       final devFile = File('/run/media/kali/Data/Application/kamusbiak/data-kamus.json');
@@ -53,9 +81,16 @@ class DatabaseService {
       }
       final List<dynamic> data = json.decode(response) as List;
 
-      // Gunakan writeAsync dengan benar untuk Isar 4.
-      // Pastikan mengakses koleksi dari instance 'isar' lokal yang ada di dalam callback
-      // untuk menghindari error "object is unsendable" antar isolate.
+      if (kIsWeb) {
+        _webInMemoryEntries.clear();
+        for (int i = 0; i < data.length; i++) {
+          final item = data[i] as Map<String, dynamic>;
+          _webInMemoryEntries.add(WordEntry.fromJson(item, i + 1));
+        }
+        return 'Berhasil memuat ${data.length} entri ke memori Web.';
+      }
+
+      if (_isar == null) return 'Database belum siap.';
       await isar.writeAsync((isar) {
         final col = isar.wordEntrys;
         col.clear();
@@ -75,19 +110,29 @@ class DatabaseService {
   }
 
   Future<int> getDataCount() async {
+    if (kIsWeb) return _webInMemoryEntries.length;
     if (_isar == null) return 0;
     return isar.wordEntrys.count();
   }
 
   Future<void> clearAllData() async {
+    if (kIsWeb) {
+      _webInMemoryEntries.clear();
+      return;
+    }
     if (_isar == null) return;
-    // Gunakan instance isar lokal di dalam writeAsync
     await isar.writeAsync((isar) => isar.wordEntrys.clear());
   }
 
   Future<List<WordEntry>> getAllEntries() async {
-    if (_isar == null) return [];
-    final entries = await isar.wordEntrys.where().findAll();
+    List<WordEntry> entries;
+    if (kIsWeb) {
+      entries = List.from(_webInMemoryEntries);
+    } else {
+      if (_isar == null) return [];
+      entries = await isar.wordEntrys.where().findAll();
+    }
+
     entries.sort((a, b) {
       final comp = a.entri.toLowerCase().compareTo(b.entri.toLowerCase());
       if (comp != 0) return comp;
@@ -114,6 +159,14 @@ class DatabaseService {
   }
 
   Future<bool> checkDuplicate(String entri, int? homonim, String dialek, {int? excludeId}) async {
+    if (kIsWeb) {
+      return _webInMemoryEntries.any((e) =>
+        e.entri.toLowerCase() == entri.toLowerCase() &&
+        e.dialek.toLowerCase() == dialek.toLowerCase() &&
+        e.homonimKe == homonim &&
+        e.id != excludeId
+      );
+    }
     if (_isar == null) return false;
     final results = await isar.wordEntrys.where()
       .entriEqualTo(entri, caseSensitive: false)
@@ -125,22 +178,39 @@ class DatabaseService {
   }
 
   Future<void> saveWordEntry(WordEntry entry) async {
+    if (kIsWeb) {
+      final index = _webInMemoryEntries.indexWhere((e) => e.id == entry.id || (e.idKamus != null && e.idKamus == entry.idKamus));
+      if (index >= 0) {
+        _webInMemoryEntries[index] = entry;
+      } else {
+        _webInMemoryEntries.add(entry);
+      }
+      return;
+    }
     if (_isar == null) return;
     await isar.writeAsync((isar) => isar.wordEntrys.put(entry));
   }
 
   Future<void> toggleFavorite(WordEntry entry) async {
+    if (kIsWeb) {
+      entry.isFavorite = !entry.isFavorite;
+      return;
+    }
     if (_isar == null) return;
     entry.isFavorite = !entry.isFavorite;
-    // Gunakan instance isar lokal untuk keamanan Isolate
     await isar.writeAsync((isar) {
       isar.wordEntrys.put(entry);
     });
   }
 
   Future<List<WordEntry>> getFavoriteEntries() async {
-    if (_isar == null) return [];
-    final entries = await isar.wordEntrys.where().isFavoriteEqualTo(true).findAll();
+    List<WordEntry> entries;
+    if (kIsWeb) {
+      entries = _webInMemoryEntries.where((e) => e.isFavorite).toList();
+    } else {
+      if (_isar == null) return [];
+      entries = await isar.wordEntrys.where().isFavoriteEqualTo(true).findAll();
+    }
     entries.sort((a, b) {
       final comp = a.entri.toLowerCase().compareTo(b.entri.toLowerCase());
       if (comp != 0) return comp;
@@ -150,17 +220,27 @@ class DatabaseService {
   }
 
   Future<void> deleteWordEntry(int id) async {
+    if (kIsWeb) {
+      _webInMemoryEntries.removeWhere((e) => e.id == id);
+      return;
+    }
     if (_isar == null) return;
     await isar.writeAsync((isar) => isar.wordEntrys.delete(id));
   }
 
   int getNextId() {
+    if (kIsWeb) {
+      int maxId = 0;
+      for (var e in _webInMemoryEntries) {
+        if (e.id > maxId) maxId = e.id;
+      }
+      return maxId + 1;
+    }
     return isar.wordEntrys.autoIncrement();
   }
 
   Future<List<WordEntry>> searchWords(String query) async {
-    if (query.isEmpty || _isar == null) return [];
-    
+    if (query.isEmpty) return [];
     final cleanQuery = query.trim().toLowerCase();
     
     final allWords = await getAllEntries();
@@ -177,6 +257,7 @@ class DatabaseService {
   }
 
   Future<void> exportData(String format) async {
+    if (kIsWeb) return;
     final entries = await getAllEntries();
     final directory = await getTemporaryDirectory();
     final timestamp = DateTime.now().millisecondsSinceEpoch;
