@@ -203,6 +203,9 @@ class _MainScaffoldState extends State<MainScaffold> {
   late FocusNode _searchFocusNode;
   int _gameSessionId = 0; // Untuk mereset GamePage
   bool _isGameInProgress = false;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final TextEditingController _webSearchController = TextEditingController();
+  final GlobalKey<_SearchPageState> _searchPageKey = GlobalKey<_SearchPageState>();
 
   @override
   void initState() {
@@ -211,7 +214,11 @@ class _MainScaffoldState extends State<MainScaffold> {
     _pages = [
       const SizedBox.shrink(), // Placeholder for GamePage
       FavoritesPage(dbService: widget.dbService),
-      SearchPage(dbService: widget.dbService, focusNode: _searchFocusNode),
+      SearchPage(
+        dbService: widget.dbService,
+        focusNode: _searchFocusNode,
+        onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
+      ),
       SettingsPage(dbService: widget.dbService),
       const AboutPage(),
     ];
@@ -374,8 +381,357 @@ class _MainScaffoldState extends State<MainScaffold> {
     }
   }
 
+  Widget _buildWebHamburgerDrawer() {
+    final theme = Theme.of(context);
+    return Drawer(
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          DrawerHeader(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [const Color(0xFFB71C1C), theme.colorScheme.primary],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 55,
+                  height: 55,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 6)],
+                  ),
+                  child: ClipOval(
+                    child: Image.asset('assets/launcher_icon.jpg', fit: BoxFit.cover),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Kamus Bahasa Biak',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
+                ),
+                const Text(
+                  'WosByak Digital',
+                  style: TextStyle(color: Colors.white70, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          ListTile(
+            leading: Icon(Icons.search, color: _selectedIndex == 2 ? theme.colorScheme.primary : Colors.grey.shade700),
+            title: Text('Cari Kosakata', style: TextStyle(fontWeight: _selectedIndex == 2 ? FontWeight.bold : FontWeight.normal)),
+            selected: _selectedIndex == 2,
+            onTap: () {
+              Navigator.pop(context);
+              _onItemTapped(2);
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.videogame_asset, color: _selectedIndex == 0 ? theme.colorScheme.primary : Colors.grey.shade700),
+            title: Text('Game Kuis', style: TextStyle(fontWeight: _selectedIndex == 0 ? FontWeight.bold : FontWeight.normal)),
+            selected: _selectedIndex == 0,
+            onTap: () {
+              Navigator.pop(context);
+              _onItemTapped(0);
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.favorite, color: _selectedIndex == 1 ? theme.colorScheme.primary : Colors.grey.shade700),
+            title: Text('Favorit Saya', style: TextStyle(fontWeight: _selectedIndex == 1 ? FontWeight.bold : FontWeight.normal)),
+            selected: _selectedIndex == 1,
+            onTap: () {
+              Navigator.pop(context);
+              _onItemTapped(1);
+            },
+          ),
+          const Divider(),
+          ListTile(
+            leading: Icon(Icons.settings, color: _selectedIndex == 3 ? theme.colorScheme.primary : Colors.grey.shade700),
+            title: Text('Atur (Pengaturan)', style: TextStyle(fontWeight: _selectedIndex == 3 ? FontWeight.bold : FontWeight.normal)),
+            selected: _selectedIndex == 3,
+            onTap: () {
+              Navigator.pop(context);
+              _onItemTapped(3);
+            },
+          ),
+          ListTile(
+            leading: Icon(Icons.info_outline, color: _selectedIndex == 4 ? theme.colorScheme.primary : Colors.grey.shade700),
+            title: Text('Info Aplikasi', style: TextStyle(fontWeight: _selectedIndex == 4 ? FontWeight.bold : FontWeight.normal)),
+            selected: _selectedIndex == 4,
+            onTap: () {
+              Navigator.pop(context);
+              _onItemTapped(4);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildWebHeaderBar() {
+    final theme = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      color: theme.colorScheme.primary,
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1200),
+          child: Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.menu, color: Colors.white, size: 28),
+                onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+                tooltip: 'Menu Navigasi',
+              ),
+              const SizedBox(width: 8),
+              Container(
+                width: 38,
+                height: 38,
+                decoration: const BoxDecoration(shape: BoxShape.circle),
+                child: ClipOval(child: Image.asset('assets/launcher_icon.jpg', fit: BoxFit.cover)),
+              ),
+              const SizedBox(width: 10),
+              InkWell(
+                onTap: () => _onItemTapped(2),
+                child: const Text(
+                  'WosByak',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 22, letterSpacing: 1),
+                ),
+              ),
+              const SizedBox(width: 20),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: Colors.white24,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Row(
+                  children: [
+                    Text('Biak', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+                    SizedBox(width: 4),
+                    Icon(Icons.swap_horiz, color: Colors.white, size: 14),
+                    SizedBox(width: 4),
+                    Text('Indonesia', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 20),
+              Expanded(
+                child: Container(
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    children: [
+                      const SizedBox(width: 12),
+                      Icon(Icons.search, color: theme.colorScheme.primary, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
+                          controller: _webSearchController,
+                          focusNode: _searchFocusNode,
+                          onSubmitted: (val) {
+                            _onItemTapped(2);
+                            _searchPageKey.currentState?.setSearchQuery(val);
+                          },
+                          onChanged: (val) {
+                            if (_selectedIndex == 2) {
+                              _searchPageKey.currentState?.setSearchQuery(val);
+                            }
+                          },
+                          decoration: const InputDecoration(
+                            hintText: 'Cari kata Biak atau Indonesia...',
+                            border: InputBorder.none,
+                            isDense: true,
+                            contentPadding: EdgeInsets.symmetric(vertical: 10),
+                          ),
+                        ),
+                      ),
+                      if (_webSearchController.text.isNotEmpty)
+                        IconButton(
+                          icon: const Icon(Icons.clear, size: 18),
+                          onPressed: () {
+                            _webSearchController.clear();
+                            if (_selectedIndex == 2) {
+                              _searchPageKey.currentState?.setSearchQuery('');
+                            }
+                          },
+                        ),
+                      Container(
+                        margin: const EdgeInsets.all(3),
+                        child: ElevatedButton(
+                          onPressed: () {
+                            _onItemTapped(2);
+                            _searchPageKey.currentState?.setSearchQuery(_webSearchController.text);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: theme.colorScheme.primary,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+                            padding: const EdgeInsets.symmetric(horizontal: 18),
+                          ),
+                          child: const Text('Cari', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildWebBreadcrumbBar() {
+    String currentPath = 'Pencarian Kosakata';
+    if (_selectedIndex == 0) currentPath = 'Game Kuis Kosakata';
+    if (_selectedIndex == 1) currentPath = 'Favorit Saya';
+    if (_selectedIndex == 3) currentPath = 'Pengaturan Aplikasi (Atur)';
+    if (_selectedIndex == 4) currentPath = 'Info Aplikasi';
+
+    return Container(
+      width: double.infinity,
+      color: const Color(0xFFE8EAF6),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1000),
+          child: Row(
+            children: [
+              const Icon(Icons.home, size: 15, color: Colors.black54),
+              const SizedBox(width: 6),
+              InkWell(
+                onTap: () => _onItemTapped(2),
+                child: const Text('Kamus Biak', style: TextStyle(fontSize: 12, color: Colors.black54, fontWeight: FontWeight.bold)),
+              ),
+              const Text('  >  ', style: TextStyle(fontSize: 12, color: Colors.black38)),
+              Text(
+                currentPath,
+                style: const TextStyle(fontSize: 12, color: Color(0xFFD32F2F), fontWeight: FontWeight.bold),
+              ),
+              const Spacer(),
+              if (_selectedIndex != 2)
+                ElevatedButton.icon(
+                  onPressed: () => _onItemTapped(2),
+                  icon: const Icon(Icons.arrow_back, size: 14),
+                  label: const Text('Kembali ke Kamus Utama', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFD32F2F),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    elevation: 1,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    Widget content = Scaffold(
+      key: _scaffoldKey,
+      drawer: kIsWeb ? _buildWebHamburgerDrawer() : null,
+      extendBody: !kIsWeb, 
+      body: kIsWeb
+          ? Column(
+              children: [
+                _buildWebHeaderBar(),
+                _buildWebBreadcrumbBar(),
+                Expanded(
+                  child: Container(
+                    color: const Color(0xFFF4F5F7),
+                    child: SingleChildScrollView(
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 950),
+                          child: IndexedStack(
+                            index: _selectedIndex,
+                            children: [
+                              _selectedIndex == 0 
+                                  ? GamePage(
+                                      key: ValueKey('game_$_gameSessionId'), 
+                                      dbService: widget.dbService,
+                                      onStatusChanged: (inProgress) {
+                                        setState(() => _isGameInProgress = inProgress);
+                                      },
+                                    )
+                                  : const SizedBox.shrink(),
+                              FavoritesPage(key: UniqueKey(), dbService: widget.dbService),
+                              SearchPage(
+                                key: _searchPageKey,
+                                dbService: widget.dbService,
+                                focusNode: _searchFocusNode,
+                                onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
+                              ),
+                              SettingsPage(dbService: widget.dbService),
+                              const AboutPage(),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            )
+          : Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 850),
+                child: IndexedStack(
+                  index: _selectedIndex,
+                  children: [
+                    _selectedIndex == 0 
+                        ? GamePage(
+                            key: ValueKey('game_$_gameSessionId'), 
+                            dbService: widget.dbService,
+                            onStatusChanged: (inProgress) {
+                              setState(() => _isGameInProgress = inProgress);
+                            },
+                          )
+                        : const SizedBox.shrink(),
+                    FavoritesPage(key: UniqueKey(), dbService: widget.dbService),
+                    _pages[2], // Search
+                    _pages[3], // Settings
+                    _pages[4], // About
+                  ],
+                ),
+              ),
+            ),
+      bottomNavigationBar: kIsWeb
+          ? null
+          : BottomAppBar(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              height: 70,
+              color: const Color(0xFFFFEBEE), // Warna Merah Pucat (Softer)
+              elevation: 10,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _buildNavItem(0, Icons.videogame_asset, 'Game'),
+                  _buildNavItem(1, Icons.favorite, 'Favorit'),
+                  _buildSearchItem(),
+                  _buildNavItem(3, Icons.settings, 'Atur'),
+                  _buildNavItem(4, Icons.info_outline, 'Info'),
+                ],
+              ),
+            ),
+    );
+
+    if (kIsWeb) return content;
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) async {
@@ -394,43 +750,7 @@ class _MainScaffoldState extends State<MainScaffold> {
         );
         if (confirm == true) exit(0);
       },
-      child: Scaffold(
-        extendBody: true, 
-        body: IndexedStack(
-          index: _selectedIndex,
-          children: [
-            _selectedIndex == 0 
-                ? GamePage(
-                    key: ValueKey('game_$_gameSessionId'), 
-                    dbService: widget.dbService,
-                    onStatusChanged: (inProgress) {
-                      setState(() => _isGameInProgress = inProgress);
-                    },
-                  )
-                : const SizedBox.shrink(),
-            FavoritesPage(key: UniqueKey(), dbService: widget.dbService),
-            _pages[2], // Search
-            _pages[3], // Settings
-            _pages[4], // About
-          ],
-        ),
-        bottomNavigationBar: BottomAppBar(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          height: 70,
-          color: const Color(0xFFFFEBEE), // Warna Merah Pucat (Softer)
-          elevation: 10,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildNavItem(0, Icons.videogame_asset, 'Game'),
-              _buildNavItem(1, Icons.favorite, 'Favorit'),
-              _buildSearchItem(),
-              _buildNavItem(3, Icons.settings, 'Atur'),
-              _buildNavItem(4, Icons.info_outline, 'Info'),
-            ],
-          ),
-        ),
-      ),
+      child: content,
     );
   }
 
@@ -511,7 +831,8 @@ class _MainScaffoldState extends State<MainScaffold> {
 class SearchPage extends StatefulWidget {
   final DatabaseService dbService;
   final FocusNode? focusNode;
-  const SearchPage({super.key, required this.dbService, this.focusNode});
+  final VoidCallback? onOpenDrawer;
+  const SearchPage({super.key, required this.dbService, this.focusNode, this.onOpenDrawer});
 
   @override
   State<SearchPage> createState() => _SearchPageState();
@@ -584,9 +905,251 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
+  Widget _buildBablaDialectGrid() {
+    final dialectsList = [
+      {'name': 'Semua Dialek Biak', 'value': 'Semua', 'icon': '🌐'},
+      {'name': 'Biak - Umum', 'value': 'Umum', 'icon': '🇮🇩'},
+      {'name': 'Biak - Dialek Numfor', 'value': 'Numfor', 'icon': '🏝️'},
+      {'name': 'Biak - Dialek Manwor', 'value': 'Manwor', 'icon': '🏝️'},
+      {'name': 'Biak - Dialek Meos War', 'value': 'Meos War', 'icon': '🏝️'},
+      {'name': 'Biak - Dialek Korido', 'value': 'Korido', 'icon': '🏝️'},
+      {'name': 'Biak - Dialek Samber', 'value': 'Samber', 'icon': '🏝️'},
+      {'name': 'Biak - Dialek Sopen', 'value': 'Sopen', 'icon': '🏝️'},
+      {'name': 'Biak - Dialek Sor', 'value': 'Sor', 'icon': '🏝️'},
+      {'name': 'Biak - Dialek Urembori', 'value': 'Urembori', 'icon': '🏝️'},
+    ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isWide = constraints.maxWidth > 520;
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: isWide ? 2 : 1,
+            childAspectRatio: isWide ? 6.0 : 6.5,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 8,
+          ),
+          itemCount: dialectsList.length,
+          itemBuilder: (context, index) {
+            final item = dialectsList[index];
+            final isSelected = _selectedDialect == item['value'];
+            return InkWell(
+              onTap: () {
+                setState(() {
+                  _selectedDialect = item['value']!;
+                });
+                _onSearchChanged(_searchController.text);
+              },
+              borderRadius: BorderRadius.circular(6),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: isSelected ? const Color(0xFFFFEBEE) : Colors.grey.shade50,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: isSelected ? const Color(0xFFD32F2F) : Colors.grey.shade300),
+                ),
+                child: Row(
+                  children: [
+                    Text(item['icon']!, style: const TextStyle(fontSize: 16)),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        item['name']!,
+                        style: TextStyle(
+                          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                          color: isSelected ? const Color(0xFFD32F2F) : Colors.black87,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                    if (isSelected) const Icon(Icons.check_circle, size: 16, color: Color(0xFFD32F2F)),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildSearchResultsList() {
+    final theme = Theme.of(context);
+    return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: _searchResults.length,
+      separatorBuilder: (context, index) => const Divider(height: 1),
+      itemBuilder: (context, index) {
+        final word = _searchResults[index];
+        final isSpeaking = _speakingWordId == word.id;
+        return ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          title: Row(
+            children: [
+              Text(
+                word.entri.toUpperCase(),
+                style: TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.primary, fontSize: 16),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.red.shade50,
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(color: Colors.red.shade200),
+                ),
+                child: Text(
+                  word.dialek,
+                  style: const TextStyle(fontSize: 10, color: Color(0xFFD32F2F), fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 4.0),
+            child: Text(
+              word.definisi.map((d) => _formatSentence(d.arti)).join('; '),
+              style: const TextStyle(fontSize: 13, color: Colors.black87),
+            ),
+          ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                icon: Icon(Icons.volume_up, color: isSpeaking ? Colors.blue : Colors.grey.shade600),
+                onPressed: () => _speak(word),
+                tooltip: 'Pengucapan Suara',
+              ),
+              IconButton(
+                icon: Icon(
+                  word.isFavorite ? Icons.favorite : Icons.favorite_border,
+                  color: word.isFavorite ? Colors.red : Colors.grey.shade600,
+                ),
+                onPressed: () async {
+                  await widget.dbService.toggleFavorite(word);
+                  setState(() {});
+                },
+                tooltip: 'Simpan ke Favorit',
+              ),
+            ],
+          ),
+          onTap: () => _showDetailDialog(word),
+        );
+      },
+    );
+  }
+
+  void setSearchQuery(String query) {
+    _searchController.text = query;
+    _onSearchChanged(query);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
+    if (kIsWeb) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+        child: Card(
+          elevation: 3,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          color: Colors.white,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Top Accent Ribbon Badge Tag (Bab.la style)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFD32F2F),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(8),
+                    bottomRight: Radius.circular(8),
+                  ),
+                ),
+                child: const Text(
+                  'KAMUS ONLINE BAHASA BIAK - INDONESIA',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 11,
+                    letterSpacing: 1,
+                  ),
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Dialect Section Heading
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Ragam Dialek Bahasa Biak',
+                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
+                        ),
+                        if (_selectedDialect != 'Semua')
+                          TextButton.icon(
+                            onPressed: () {
+                              setState(() => _selectedDialect = 'Semua');
+                              _onSearchChanged(_searchController.text);
+                            },
+                            icon: const Icon(Icons.filter_alt_off, size: 16),
+                            label: const Text('Reset Dialek', style: TextStyle(fontSize: 12)),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+
+                    // 2-Column Bab.la Style Dialect Grid
+                    _buildBablaDialectGrid(),
+
+                    const SizedBox(height: 20),
+                    const Divider(),
+                    const SizedBox(height: 12),
+
+                    // Results Header
+                    Text(
+                      _searchController.text.isEmpty
+                          ? 'Kosakata (Dialek: $_selectedDialect)'
+                          : 'Hasil Pencarian (${_searchResults.length} Kata ditemukan)',
+                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
+                    ),
+                    const SizedBox(height: 12),
+
+                    // Word Results View
+                    if (_isLoading)
+                      const Center(child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator()))
+                    else if (_searchController.text.isNotEmpty && _searchResults.isEmpty)
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(32),
+                        child: const Column(
+                          children: [
+                            Icon(Icons.search_off, size: 48, color: Colors.grey),
+                            SizedBox(height: 12),
+                            Text('Kosakata tidak ditemukan', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black54)),
+                            Text('Coba kata kunci lain atau pilih Dialek "Semua".', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                          ],
+                        ),
+                      )
+                    else
+                      _buildSearchResultsList(),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -865,19 +1428,19 @@ class _GamePageState extends State<GamePage> {
     
     _loadData();
     
-    // Konfigurasi konteks audio global agar BGM tidak terpotong oleh SFX
-    AudioPlayer.global.setAudioContext(AudioContext(
-      android: AudioContextAndroid(
-        contentType: AndroidContentType.music,
-        usageType: AndroidUsageType.game,
-        audioFocus: AndroidAudioFocus.gainTransientMayDuck,
-      ),
-      iOS: AudioContextIOS(
-        category: AVAudioSessionCategory.ambient,
-      ),
-    ));
-
-    _setupAndPlayBGM();
+    if (!kIsWeb) {
+      AudioPlayer.global.setAudioContext(AudioContext(
+        android: AudioContextAndroid(
+          contentType: AndroidContentType.music,
+          usageType: AndroidUsageType.game,
+          audioFocus: AndroidAudioFocus.gainTransientMayDuck,
+        ),
+        iOS: AudioContextIOS(
+          category: AVAudioSessionCategory.ambient,
+        ),
+      ));
+      _setupAndPlayBGM();
+    }
   }
 
   @override
@@ -891,14 +1454,25 @@ class _GamePageState extends State<GamePage> {
     super.dispose();
   }
 
+  void _safeSetState(VoidCallback fn) {
+    if (!mounted) return;
+    if (kIsWeb) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          setState(fn);
+        }
+      });
+    } else {
+      setState(fn);
+    }
+  }
+
   Future<void> _setupAndPlayBGM() async {
+    if (kIsWeb) return; // Abaikan BGM audio native pada web untuk mencegah error autoplay browser
     try {
-      // Pastikan mode loop diatur sebelum play
       await _bgmPlayer.setReleaseMode(ReleaseMode.loop);
-      await _bgmPlayer.setPlayerMode(PlayerMode.mediaPlayer); // Mode untuk file panjang
+      await _bgmPlayer.setPlayerMode(PlayerMode.mediaPlayer);
       await _bgmPlayer.setVolume(0.3);
-      
-      // Cek status, jika belum play baru mulai
       if (_bgmPlayer.state != PlayerState.playing) {
         await _bgmPlayer.play(AssetSource('sounds/bgm.mp3'));
       }
@@ -908,11 +1482,18 @@ class _GamePageState extends State<GamePage> {
   }
 
   Future<void> _loadData() async {
-    setState(() => _isLoading = true);
+    if (!mounted) return;
+    _safeSetState(() => _isLoading = true);
+    
+    // Inisialisasi database jika di web agar data ter-load sempurna
+    await widget.dbService.init();
+    
     final entries = await widget.dbService.getAllEntries();
+    final validEntries = entries.where((e) => e.definisi.isNotEmpty && e.definisi.first.arti.trim().isNotEmpty).toList();
+    
     if (mounted) {
-      setState(() {
-        _allPool = List.from(entries);
+      _safeSetState(() {
+        _allPool = validEntries;
         _generateSessionQuestions();
         _isLoading = false;
       });
@@ -929,28 +1510,31 @@ class _GamePageState extends State<GamePage> {
 
   void _startTimer() {
     _timer?.cancel();
-    setState(() {
-      _secondsRemaining = 15;
-    });
+    _secondsRemaining = 15;
+    _safeSetState(() {});
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
       if (_secondsRemaining > 0) {
-        setState(() {
+        _safeSetState(() {
           _secondsRemaining--;
         });
-        // Mulai suara "menyambung" tepat di 5 detik terakhir
-        if (_secondsRemaining == 5) {
+        if (_secondsRemaining == 5 && !kIsWeb) {
           _playSound('tick.mp3', loop: true);
         }
       } else {
-        _checkAnswer(""); // Waktu habis
+        timer.cancel();
+        Future.microtask(() => _checkAnswer(""));
       }
     });
   }
 
   Future<void> _playSound(String fileName, {bool loop = false}) async {
+    if (kIsWeb) return; // Abaikan SFX audio native pada web
     try {
       await _audioPlayer.stop();
-      // Set mode loop jika diminta (untuk suara detik agar menyambung)
       await _audioPlayer.setReleaseMode(loop ? ReleaseMode.loop : ReleaseMode.release);
       await _audioPlayer.setVolume(0.8);
       await _audioPlayer.play(AssetSource('sounds/$fileName'));
@@ -960,9 +1544,9 @@ class _GamePageState extends State<GamePage> {
   }
 
   void _startNewGame() {
-    _setupAndPlayBGM(); // Pastikan musik tetap/mulai berputar
-    _generateSessionQuestions(); // Acak ulang dan pilih 10 soal baru dari pool
-    setState(() {
+    _setupAndPlayBGM();
+    _generateSessionQuestions();
+    _safeSetState(() {
       _currentQuestionIndex = 0;
       _score = 0;
       _isGameOver = false;
@@ -976,24 +1560,36 @@ class _GamePageState extends State<GamePage> {
   }
 
   void _generateOptions() {
-    if (_allEntries.isEmpty) return;
+    if (_allEntries.isEmpty || _currentQuestionIndex >= _allEntries.length) return;
     final currentWord = _allEntries[_currentQuestionIndex];
-    _correctAnswer = currentWord.definisi.isNotEmpty ? currentWord.definisi.first.arti : "Tanpa Arti";
+    _correctAnswer = currentWord.definisi.first.arti.trim();
     
     List<String> decoys = [];
-    final tempEntries = List<WordEntry>.from(_allEntries)..shuffle();
+    final tempEntries = List<WordEntry>.from(_allPool)..shuffle();
     for (var e in tempEntries) {
-      if (e.entri != currentWord.entri && e.definisi.isNotEmpty) {
-        decoys.add(e.definisi.first.arti);
-        if (decoys.length >= 3) break;
+      if (e.entri.toLowerCase() != currentWord.entri.toLowerCase() && e.definisi.isNotEmpty) {
+        final decoyArti = e.definisi.first.arti.trim();
+        if (decoyArti != _correctAnswer && !decoys.contains(decoyArti)) {
+          decoys.add(decoyArti);
+          if (decoys.length >= 3) break;
+        }
       }
     }
+    
+    while (decoys.length < 3) {
+      decoys.add('Pilihan ${decoys.length + 1}');
+    }
+    
     _options = [ _correctAnswer, ...decoys ]..shuffle();
   }
 
   void _checkAnswer(String selected) {
     _timer?.cancel();
-    _audioPlayer.stop(); // Hentikan detik jam seketika
+    if (!kIsWeb) {
+      try {
+        _audioPlayer.stop();
+      } catch (_) {}
+    }
 
     final currentWord = _allEntries[_currentQuestionIndex];
     final bool isCorrect = selected == _correctAnswer;
@@ -1009,37 +1605,51 @@ class _GamePageState extends State<GamePage> {
       'status': isCorrect ? 'Benar' : 'Salah'
     });
 
-    setState(() {
-      if (_currentQuestionIndex < _allEntries.length - 1) {
-        _currentQuestionIndex++;
-        _generateOptions();
-        _startTimer();
-      } else {
-        _isGameOver = true;
-        widget.onStatusChanged?.call(false);
-        // Musik BGM tetap berputar di skor akhir (jangan di-stop)
-        
-        // Mainkan suara hasil di Skor Akhir
-        if (_score >= 6) {
-          _playSound('celebrate.mp3'); // Suara sahutan meriah
-          _confettiController.play(); 
+    if (mounted) {
+      _safeSetState(() {
+        if (_currentQuestionIndex < _allEntries.length - 1) {
+          _currentQuestionIndex++;
+          _generateOptions();
         } else {
-          _playSound('fail.mp3'); // Suara gemuruh kekecewaan
+          _isGameOver = true;
+          widget.onStatusChanged?.call(false);
+          
+          if (_score >= 6) {
+            _playSound('celebrate.mp3');
+            _confettiController.play(); 
+          } else {
+            _playSound('fail.mp3');
+          }
         }
+      });
+      if (!_isGameOver) {
+        _startTimer();
       }
-    });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    if (_isLoading) return const Center(child: CircularProgressIndicator());
+    if (_isLoading) return const Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()));
     
     if (_allEntries.length < 4) {
-      return const Center(child: Padding(
+      final Widget warning = const Center(child: Padding(
         padding: EdgeInsets.all(32.0),
-        child: Text('Masukkan minimal 4 kosakata di Kelola Data untuk bermain game!', textAlign: TextAlign.center),
+        child: Text('Masukkan minimal 4 kosakata untuk dapat bermain game!', textAlign: TextAlign.center, style: TextStyle(fontSize: 16)),
       ));
+      if (kIsWeb) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+          child: Card(
+            elevation: 3,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            color: Colors.white,
+            child: Padding(padding: const EdgeInsets.all(32.0), child: warning),
+          ),
+        );
+      }
+      return Scaffold(body: warning);
     }
 
     // TAMPILAN DINAMIS DALAM SATU SCAFFOLD
@@ -1053,6 +1663,40 @@ class _GamePageState extends State<GamePage> {
       title = "HASIL PERMAINAN";
     } else {
       currentView = _buildQuizView(theme);
+    }
+
+    if (kIsWeb) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+        child: Card(
+          elevation: 3,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          color: Colors.white,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFD32F2F),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(8),
+                    bottomRight: Radius.circular(8),
+                  ),
+                ),
+                child: Text(
+                  'GAME KUIS KOSAKATA BIAK - $title',
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 1),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: currentView,
+              ),
+            ],
+          ),
+        ),
+      );
     }
 
     return Scaffold(
@@ -1151,7 +1795,7 @@ class _GamePageState extends State<GamePage> {
             child: ElevatedButton(
               onPressed: () {
                 _playSound('click.mp3');
-                _checkAnswer(opt);
+                Future.microtask(() => _checkAnswer(opt));
               },
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -1304,55 +1948,98 @@ class _FavoritesPageState extends State<FavoritesPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final Widget bodyContent = _isLoading
+        ? const Center(child: CircularProgressIndicator())
+        : _favorites.isEmpty
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(40.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.favorite_border, size: 80, color: Colors.grey.shade400),
+                      const SizedBox(height: 16),
+                      const Text('Belum ada kata favorit.', style: TextStyle(color: Colors.grey, fontSize: 16)),
+                      const SizedBox(height: 8),
+                      const Text('Tandai ikon hati pada kosakata untuk menyimpannya di sini.', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                    ],
+                  ),
+                ),
+              )
+            : ListView.separated(
+                shrinkWrap: kIsWeb,
+                physics: kIsWeb ? const NeverScrollableScrollPhysics() : null,
+                padding: const EdgeInsets.all(8),
+                itemCount: _favorites.length,
+                separatorBuilder: (context, index) => const Divider(),
+                itemBuilder: (context, index) {
+                  final word = _favorites[index];
+                  final isSpeaking = _speakingWordId == word.id;
+                  return ListTile(
+                    title: Text(word.entri.toUpperCase(), style: TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
+                    subtitle: Text(word.definisi.map((d) => _formatSentence(d.arti)).join('; ')),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: Icon(Icons.volume_up, color: isSpeaking ? Colors.blue : Colors.grey),
+                          onPressed: () => _speak(word),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.favorite, color: Colors.red),
+                          onPressed: () async {
+                            await widget.dbService.toggleFavorite(word);
+                            _loadFavorites();
+                          },
+                        ),
+                      ],
+                    ),
+                    onTap: () => _showDetailDialog(word),
+                  );
+                },
+              );
+
+    if (kIsWeb) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+        child: Card(
+          elevation: 3,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          color: Colors.white,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFD32F2F),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(8),
+                    bottomRight: Radius.circular(8),
+                  ),
+                ),
+                child: const Text(
+                  'KATA FAVORIT SAYA',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 1),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: bodyContent,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('KATA FAVORIT', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
         backgroundColor: theme.colorScheme.primary,
         centerTitle: true,
       ),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : _favorites.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.favorite_border, size: 80, color: Colors.grey.shade400),
-                      const SizedBox(height: 16),
-                      const Text('Belum ada kata favorit.', style: TextStyle(color: Colors.grey)),
-                    ],
-                  ),
-                )
-              : ListView.separated(
-                  padding: const EdgeInsets.all(8),
-                  itemCount: _favorites.length,
-                  separatorBuilder: (context, index) => const Divider(),
-                  itemBuilder: (context, index) {
-                    final word = _favorites[index];
-                    final isSpeaking = _speakingWordId == word.id;
-                    return ListTile(
-                      title: Text(word.entri.toUpperCase(), style: TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.primary)),
-                      subtitle: Text(word.definisi.map((d) => _formatSentence(d.arti)).join('; ')),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          IconButton(
-                            icon: Icon(Icons.volume_up, color: isSpeaking ? Colors.blue : Colors.grey),
-                            onPressed: () => _speak(word),
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.favorite, color: Colors.red),
-                            onPressed: () async {
-                              await widget.dbService.toggleFavorite(word);
-                              _loadFavorites();
-                            },
-                          ),
-                        ],
-                      ),
-                      onTap: () => _showDetailDialog(word),
-                    );
-                  },
-                ),
+      body: bodyContent,
     );
   }
 
@@ -1484,42 +2171,78 @@ class AboutPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final Widget infoContent = Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 120,
+            height: 120,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withAlpha(20),
+                  blurRadius: 10,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+            ),
+            child: ClipOval(
+              child: Image.asset('assets/launcher_icon.jpg', fit: BoxFit.cover),
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Text('WosByak v1.0.0', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+          const Padding(
+            padding: EdgeInsets.all(32.0),
+            child: Text('Kamus Bahasa Biak - Indonesia digital untuk pelestarian budaya Papua.', textAlign: TextAlign.center),
+          ),
+        ],
+      ),
+    );
+
+    if (kIsWeb) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+        child: Card(
+          elevation: 3,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          color: Colors.white,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFD32F2F),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(8),
+                    bottomRight: Radius.circular(8),
+                  ),
+                ),
+                child: const Text(
+                  'INFO APLIKASI & DOKUMENTASI',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 1),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(32.0),
+                child: infoContent,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('INFO APLIKASI', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
         backgroundColor: theme.colorScheme.primary,
         centerTitle: true,
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 120,
-              height: 120,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withAlpha(20),
-                    blurRadius: 10,
-                    offset: const Offset(0, 5),
-                  ),
-                ],
-              ),
-              child: ClipOval(
-                child: Image.asset('assets/launcher_icon.jpg', fit: BoxFit.cover),
-              ),
-            ),
-            const SizedBox(height: 16),
-            const Text('WosByak v1.0.0', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-            const Padding(
-              padding: EdgeInsets.all(32.0),
-              child: Text('Kamus Bahasa Biak - Indonesia digital untuk pelestarian budaya Papua.', textAlign: TextAlign.center),
-            ),
-          ],
-        ),
-      ),
+      body: infoContent,
     );
   }
 }
@@ -1553,74 +2276,112 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final Widget settingsContent = ListView(
+      shrinkWrap: kIsWeb,
+      physics: kIsWeb ? const NeverScrollableScrollPhysics() : null,
+      children: [
+        ListTile(
+          leading: const Icon(Icons.edit_note, color: Colors.green),
+          title: const Text('Kelola Daftar Kata'),
+          subtitle: const Text('Tambah, edit, atau hapus entri'),
+          onTap: () async {
+            await Navigator.push(context, MaterialPageRoute(builder: (_) => ManageEntriesPage(dbService: widget.dbService)));
+            _refresh();
+          },
+        ),
+        const Divider(),
+        ListTile(
+          leading: const Icon(Icons.storage),
+          title: const Text('Status Data'),
+          subtitle: Text('$_count kosakata terdaftar'),
+          trailing: IconButton(icon: const Icon(Icons.refresh), onPressed: _refresh),
+        ),
+        ListTile(
+          leading: const Icon(Icons.sync, color: Colors.blue),
+          title: const Text('Sinkronisasi Ulang'),
+          subtitle: const Text('Impor dari file data-kamus.json'),
+          onTap: () async {
+            final confirm = await showDialog<bool>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: const Text('Sinkronisasi Ulang?'),
+                content: const Text('Tindakan ini akan memuat ulang seluruh data dari file data-kamus.json ke database. Lanjutkan?'),
+                actions: [
+                  TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
+                  TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Ya, Sinkronkan')),
+                ],
+              ),
+            );
+
+            if (confirm == true) {
+              setState(() => _isSyncing = true);
+              final res = await widget.dbService.importFromJson();
+              _refresh();
+              setState(() => _isSyncing = false);
+              if (!mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res)));
+            }
+          },
+        ),
+        ListTile(
+          leading: const Icon(Icons.save_as, color: Colors.purple),
+          title: const Text('Update JSON Proyek (Dev Only)'),
+          onTap: () async {
+            final res = await widget.dbService.syncToProjectSource();
+            if (!mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res)));
+          },
+        ),
+        ListTile(
+          leading: const Icon(Icons.code, color: Colors.orange),
+          title: const Text('Ekspor ke JSON'),
+          onTap: () => widget.dbService.exportData('json'),
+        ),
+        if (_isSyncing) const LinearProgressIndicator(),
+      ],
+    );
+
+    if (kIsWeb) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+        child: Card(
+          elevation: 3,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          color: Colors.white,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFD32F2F),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(8),
+                    bottomRight: Radius.circular(8),
+                  ),
+                ),
+                child: const Text(
+                  'PENGATURAN APLIKASI',
+                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 1),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: settingsContent,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('PENGATURAN', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
         backgroundColor: theme.colorScheme.primary,
         centerTitle: true,
       ),
-      body: ListView(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.edit_note, color: Colors.green),
-            title: const Text('Kelola Daftar Kata'),
-            subtitle: const Text('Tambah, edit, atau hapus entri'),
-            onTap: () async {
-              await Navigator.push(context, MaterialPageRoute(builder: (_) => ManageEntriesPage(dbService: widget.dbService)));
-              _refresh();
-            },
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.storage),
-            title: const Text('Status Data'),
-            subtitle: Text('$_count kosakata terdaftar'),
-            trailing: IconButton(icon: const Icon(Icons.refresh), onPressed: _refresh),
-          ),
-          ListTile(
-            leading: const Icon(Icons.sync, color: Colors.blue),
-            title: const Text('Sinkronisasi Ulang'),
-            subtitle: const Text('Impor dari file data-kamus.json'),
-            onTap: () async {
-              final confirm = await showDialog<bool>(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: const Text('Sinkronisasi Ulang?'),
-                  content: const Text('Tindakan ini akan memuat ulang seluruh data dari file data-kamus.json ke database. Lanjutkan?'),
-                  actions: [
-                    TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
-                    TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Ya, Sinkronkan')),
-                  ],
-                ),
-              );
-
-              if (confirm == true) {
-                setState(() => _isSyncing = true);
-                final res = await widget.dbService.importFromJson();
-                _refresh();
-                setState(() => _isSyncing = false);
-                if (!mounted) return;
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res)));
-              }
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.save_as, color: Colors.purple),
-            title: const Text('Update JSON Proyek (Dev Only)'),
-            onTap: () async {
-              final res = await widget.dbService.syncToProjectSource();
-              if (!mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res)));
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.code, color: Colors.orange),
-            title: const Text('Ekspor ke JSON'),
-            onTap: () => widget.dbService.exportData('json'),
-          ),
-          if (_isSyncing) const LinearProgressIndicator(),
-        ],
-      ),
+      body: settingsContent,
     );
   }
 }
