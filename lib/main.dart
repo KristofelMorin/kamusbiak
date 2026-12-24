@@ -1569,7 +1569,7 @@ class _GamePageState extends State<GamePage> {
     _timer?.cancel();
     _millisecondsRemaining = 15000;
     _secondsRemaining = 15;
-    _safeSetState(() {});
+    if (mounted) setState(() {});
     
     _timer = Timer.periodic(const Duration(milliseconds: 100), (timer) {
       if (!mounted) {
@@ -1580,20 +1580,24 @@ class _GamePageState extends State<GamePage> {
         _millisecondsRemaining -= 100;
         final newSec = (_millisecondsRemaining / 1000).ceil();
         
-        _safeSetState(() {
-          _secondsRemaining = newSec;
-        });
+        if (mounted) {
+          setState(() {
+            _secondsRemaining = newSec;
+          });
+        }
 
         if (newSec == 5 && _millisecondsRemaining % 1000 == 0 && !kIsWeb) {
           _playSound('tick.mp3', loop: true);
         }
       } else {
         timer.cancel();
-        _safeSetState(() {
-          _secondsRemaining = 0;
-          _millisecondsRemaining = 0;
-        });
-        Future.microtask(() => _checkAnswer(""));
+        if (mounted) {
+          setState(() {
+            _secondsRemaining = 0;
+            _millisecondsRemaining = 0;
+          });
+        }
+        _checkAnswer(""); // Waktu habis
       }
     });
   }
@@ -1613,7 +1617,7 @@ class _GamePageState extends State<GamePage> {
   void _startNewGame() {
     _setupAndPlayBGM();
     _generateSessionQuestions();
-    _safeSetState(() {
+    setState(() {
       _currentQuestionIndex = 0;
       _score = 0;
       _isGameOver = false;
@@ -1673,7 +1677,7 @@ class _GamePageState extends State<GamePage> {
     });
 
     if (mounted) {
-      _safeSetState(() {
+      setState(() {
         if (_currentQuestionIndex < _allEntries.length - 1) {
           _currentQuestionIndex++;
           _generateOptions();
@@ -1864,7 +1868,7 @@ class _GamePageState extends State<GamePage> {
             child: ElevatedButton(
               onPressed: () {
                 _playSound('click.mp3');
-                Future.microtask(() => _checkAnswer(opt));
+                _checkAnswer(opt);
               },
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -1884,57 +1888,72 @@ class _GamePageState extends State<GamePage> {
     return Stack(
       alignment: Alignment.topCenter,
       children: [
-        LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              padding: const EdgeInsets.all(24.0),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(isSuccess ? Icons.emoji_events : Icons.menu_book_rounded, size: 120, color: isSuccess ? Colors.amber : Colors.blueGrey),
-                    const SizedBox(height: 24),
-                    Text(isSuccess ? 'Kerja Bagus, Tingkatkan!' : 'Belajar Lagi Yaa!', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold), textAlign: TextAlign.center),
-                    const SizedBox(height: 8),
-                    Text('Skor Kamu: $_score / ${_allEntries.length}', style: const TextStyle(fontSize: 18)),
-                    const SizedBox(height: 32),
-                    OutlinedButton.icon(
-                      onPressed: () => setState(() => _showAnswerKey = !_showAnswerKey),
-                      icon: Icon(_showAnswerKey ? Icons.expand_less : Icons.visibility),
-                      label: Text(_showAnswerKey ? 'Tutup Kunci Jawaban' : 'Lihat Kunci Jawaban'),
-                    ),
-                    if (_showAnswerKey) ...[
-                      const SizedBox(height: 16),
-                      ..._gameResults.map((res) => Card(
-                        color: res['status'] == 'Benar' ? Colors.green.shade50 : Colors.red.shade50,
-                        child: ListTile(
-                          title: Text('${res['kata']} = ${res['jawabanBenar']}', style: const TextStyle(fontWeight: FontWeight.bold)),
-                          subtitle: Text('Jawabanmu: ${res['jawabanUser']}'),
-                          trailing: Icon(res['status'] == 'Benar' ? Icons.check_circle : Icons.cancel, color: res['status'] == 'Benar' ? Colors.green : Colors.red),
-                        ),
-                      )),
-                    ],
-                    const SizedBox(height: 32),
-                    Center(
-                      child: ElevatedButton.icon(
-                        onPressed: _startNewGame, 
-                        icon: const Icon(Icons.play_arrow, size: 35), 
-                        label: const Text('Main Lagi', style: TextStyle(fontSize: 18)),
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-                          backgroundColor: theme.colorScheme.primary,
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 100), // Memberi ruang ekstra agar tidak tertutup navigasi
-                  ],
+        Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Icon(isSuccess ? Icons.emoji_events : Icons.menu_book_rounded, size: 100, color: isSuccess ? Colors.amber : Colors.blueGrey),
+              const SizedBox(height: 20),
+              Text(
+                isSuccess ? 'Kerja Bagus, Tingkatkan!' : 'Belajar Lagi Yaa!',
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                decoration: BoxDecoration(
+                  color: isSuccess ? Colors.green.shade50 : Colors.orange.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: isSuccess ? Colors.green.shade300 : Colors.orange.shade300),
+                ),
+                child: Text(
+                  'Skor Kamu: $_score / ${_allEntries.length}',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: isSuccess ? Colors.green.shade800 : Colors.orange.shade900,
+                  ),
                 ),
               ),
-            );
-          }
+              const SizedBox(height: 24),
+              OutlinedButton.icon(
+                onPressed: () => setState(() => _showAnswerKey = !_showAnswerKey),
+                icon: Icon(_showAnswerKey ? Icons.expand_less : Icons.visibility),
+                label: Text(_showAnswerKey ? 'Tutup Kunci Jawaban' : 'Lihat Kunci Jawaban'),
+              ),
+              if (_showAnswerKey) ...[
+                const SizedBox(height: 16),
+                ..._gameResults.map((res) => Card(
+                  color: res['status'] == 'Benar' ? Colors.green.shade50 : Colors.red.shade50,
+                  child: ListTile(
+                    title: Text('${res['kata']} = ${res['jawabanBenar']}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                    subtitle: Text('Jawabanmu: ${res['jawabanUser']}'),
+                    trailing: Icon(
+                      res['status'] == 'Benar' ? Icons.check_circle : Icons.cancel,
+                      color: res['status'] == 'Benar' ? Colors.green : Colors.red,
+                    ),
+                  ),
+                )),
+              ],
+              const SizedBox(height: 28),
+              Center(
+                child: ElevatedButton.icon(
+                  onPressed: _startNewGame, 
+                  icon: const Icon(Icons.play_arrow, size: 30), 
+                  label: const Text('Main Lagi', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
+                    backgroundColor: theme.colorScheme.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
         ConfettiWidget(
           confettiController: _confettiController,
