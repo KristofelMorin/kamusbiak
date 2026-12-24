@@ -709,33 +709,31 @@ class _MainScaffoldState extends State<MainScaffold> {
                 Expanded(
                   child: Container(
                     color: const Color(0xFFF4F5F7),
-                    child: SingleChildScrollView(
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 950),
-                          child: IndexedStack(
-                            index: _selectedIndex,
-                            children: [
-                              _selectedIndex == 0 
-                                  ? GamePage(
-                                      key: ValueKey('game_$_gameSessionId'), 
-                                      dbService: widget.dbService,
-                                      onStatusChanged: (inProgress) {
-                                        setState(() => _isGameInProgress = inProgress);
-                                      },
-                                    )
-                                  : const SizedBox.shrink(),
-                              FavoritesPage(key: UniqueKey(), dbService: widget.dbService),
-                              SearchPage(
-                                key: _searchPageKey,
-                                dbService: widget.dbService,
-                                focusNode: _searchFocusNode,
-                                onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
-                              ),
-                              SettingsPage(dbService: widget.dbService),
-                              const AboutPage(),
-                            ],
-                          ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 950),
+                        child: IndexedStack(
+                          index: _selectedIndex,
+                          children: [
+                            _selectedIndex == 0 
+                                ? GamePage(
+                                    key: ValueKey('game_$_gameSessionId'), 
+                                    dbService: widget.dbService,
+                                    onStatusChanged: (inProgress) {
+                                      setState(() => _isGameInProgress = inProgress);
+                                    },
+                                  )
+                                : const SizedBox.shrink(),
+                            FavoritesPage(key: UniqueKey(), dbService: widget.dbService),
+                            SearchPage(
+                              key: _searchPageKey,
+                              dbService: widget.dbService,
+                              focusNode: _searchFocusNode,
+                              onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
+                            ),
+                            SettingsPage(dbService: widget.dbService),
+                            const AboutPage(),
+                          ],
                         ),
                       ),
                     ),
@@ -928,7 +926,7 @@ class _SearchPageState extends State<SearchPage> {
   Future<void> _speak(WordEntry word) async {
     setState(() => _speakingWordId = word.id);
     await _flutterTts.setLanguage("id-ID");
-    await _flutterTts.setSpeechRate(kIsWeb ? 0.35 : 0.45);
+    await _flutterTts.setSpeechRate(0.5); // Kecepatan ucapan normal & natural
     await _flutterTts.setPitch(1.0);
     // Konversi ke lowercase agar TTS tidak mengeja per huruf (initialism)
     await _flutterTts.speak(word.entri.toLowerCase());
@@ -1109,15 +1107,20 @@ class _SearchPageState extends State<SearchPage> {
     final theme = Theme.of(context);
 
     if (kIsWeb) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
-        child: Card(
-          elevation: 3,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          color: Colors.white,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+      final isMobileScreen = MediaQuery.of(context).size.width < 600;
+      return SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: isMobileScreen ? 4.0 : 16.0,
+            vertical: isMobileScreen ? 8.0 : 20.0,
+          ),
+          child: Card(
+            elevation: 3,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            color: Colors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
               // Top Accent Ribbon Badge Tag (Bab.la style)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -1251,8 +1254,9 @@ class _SearchPageState extends State<SearchPage> {
             ],
           ),
         ),
-      );
-    }
+      ),
+    );
+  }
 
     return Scaffold(
       appBar: AppBar(
@@ -1784,8 +1788,12 @@ class _GamePageState extends State<GamePage> {
     }
 
     if (kIsWeb) {
+      final isMobileScreen = MediaQuery.of(context).size.width < 600;
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+        padding: EdgeInsets.symmetric(
+          horizontal: isMobileScreen ? 4.0 : 16.0,
+          vertical: isMobileScreen ? 8.0 : 20.0,
+        ),
         child: Card(
           elevation: 3,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -1807,9 +1815,11 @@ class _GamePageState extends State<GamePage> {
                   style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 1),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: currentView,
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsets.all(isMobileScreen ? 10.0 : 16.0),
+                  child: currentView,
+                ),
               ),
             ],
           ),
@@ -1957,38 +1967,40 @@ class _GamePageState extends State<GamePage> {
 
     return Column(
       children: [
-        // 1. Sticky Timer Header (Tetap terlihat di bagian atas saat layar digulir)
+        // 1. Sticky Timer Header (Tetap terlihat di bagian atas saat layar digulir di Safari/iPhone 8)
         timerBar,
-        const SizedBox(height: 16),
-        // 2. Pertanyaan & Pilihan Jawaban
-        SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 12),
-              const Text('Apa arti dari kata:', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: Colors.black54)),
-              const SizedBox(height: 6),
-              Text(
-                currentWord.entri.toUpperCase(),
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: theme.colorScheme.primary),
-              ),
-              const SizedBox(height: 24),
-              ..._options.map((opt) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: ElevatedButton(
-                  onPressed: () {
-                    _playSound('click.mp3');
-                    _checkAnswer(opt);
-                  },
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  ),
-                  child: Text(opt, style: const TextStyle(fontSize: 16), textAlign: TextAlign.center),
+        const SizedBox(height: 12),
+        // 2. Pertanyaan & Pilihan Jawaban yang Dapat Digulir
+        Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 12),
+                const Text('Apa arti dari kata:', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: Colors.black54)),
+                const SizedBox(height: 6),
+                Text(
+                  currentWord.entri.toUpperCase(),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: theme.colorScheme.primary),
                 ),
-              )),
-            ],
+                const SizedBox(height: 20),
+                ..._options.map((opt) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: ElevatedButton(
+                    onPressed: () {
+                      _playSound('click.mp3');
+                      _checkAnswer(opt);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                    child: Text(opt, style: const TextStyle(fontSize: 16), textAlign: TextAlign.center),
+                  ),
+                )),
+              ],
+            ),
           ),
         ),
       ],
@@ -2122,7 +2134,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
   Future<void> _speak(WordEntry word) async {
     setState(() => _speakingWordId = word.id);
     await _flutterTts.setLanguage("id-ID");
-    await _flutterTts.setSpeechRate(kIsWeb ? 0.35 : 0.45);
+    await _flutterTts.setSpeechRate(0.5);
     await _flutterTts.setPitch(1.0);
     // Konversi ke lowercase agar TTS tidak mengeja per huruf (initialism)
     await _flutterTts.speak(word.entri.toLowerCase());
