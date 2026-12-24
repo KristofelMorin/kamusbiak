@@ -1898,8 +1898,8 @@ class _GamePageState extends State<GamePage> {
     final currentWord = _allEntries[_currentQuestionIndex];
     final progressFraction = (_millisecondsRemaining / 15000.0).clamp(0.0, 1.0);
 
-    final Widget timerBar = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+    final Widget stickyGameHeader = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10),
@@ -1956,10 +1956,31 @@ class _GamePageState extends State<GamePage> {
             borderRadius: BorderRadius.circular(10),
             child: LinearProgressIndicator(
               value: progressFraction,
-              minHeight: 10,
+              minHeight: 8,
               backgroundColor: Colors.grey.shade200,
               valueColor: AlwaysStoppedAnimation<Color>(_secondsRemaining > 5 ? Colors.green : Colors.red),
             ),
+          ),
+          const SizedBox(height: 10),
+          const Divider(height: 1),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text('Apa arti kata: ', style: TextStyle(fontSize: 13, color: Colors.black54)),
+              Flexible(
+                child: Text(
+                  currentWord.entri.toUpperCase(),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: theme.colorScheme.primary,
+                    letterSpacing: 1,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -1967,24 +1988,16 @@ class _GamePageState extends State<GamePage> {
 
     return Column(
       children: [
-        // 1. Sticky Timer Header (Tetap terlihat di bagian atas saat layar digulir di Safari/iPhone 8)
-        timerBar,
+        // 1. Sticky Header Bar (Timer + Kata Kosakata - Tetap terlihat di bagian atas saat digulir)
+        stickyGameHeader,
         const SizedBox(height: 12),
-        // 2. Pertanyaan & Pilihan Jawaban yang Dapat Digulir
+        // 2. Area Pilihan Jawaban yang Dapat Digulir
         Expanded(
           child: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 12),
-                const Text('Apa arti dari kata:', textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: Colors.black54)),
-                const SizedBox(height: 6),
-                Text(
-                  currentWord.entri.toUpperCase(),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: theme.colorScheme.primary),
-                ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 8),
                 ..._options.map((opt) => Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: ElevatedButton(
@@ -1993,7 +2006,7 @@ class _GamePageState extends State<GamePage> {
                       _checkAnswer(opt);
                     },
                     style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                     child: Text(opt, style: const TextStyle(fontSize: 16), textAlign: TextAlign.center),
@@ -2012,7 +2025,8 @@ class _GamePageState extends State<GamePage> {
     return Stack(
       alignment: Alignment.topCenter,
       children: [
-        Padding(
+        SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(24.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -2076,6 +2090,7 @@ class _GamePageState extends State<GamePage> {
                   ),
                 ),
               ),
+              const SizedBox(height: 40),
             ],
           ),
         ),
