@@ -1143,61 +1143,107 @@ class _SearchPageState extends State<SearchPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Dialect Section Heading
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Ragam Dialek Bahasa Biak',
-                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
-                        ),
-                        if (_selectedDialect != 'Semua')
-                          TextButton.icon(
-                            onPressed: () {
-                              setState(() => _selectedDialect = 'Semua');
-                              _onSearchChanged(_searchController.text);
-                            },
-                            icon: const Icon(Icons.filter_alt_off, size: 16),
-                            label: const Text('Reset Dialek', style: TextStyle(fontSize: 12)),
+                    if (_searchController.text.isNotEmpty) ...[
+                      // HASIL PENCARIAN DI ATAS SAAT USER MENGISI KOLOM PENCARIAN
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Hasil Pencarian untuk "${_searchController.text}"',
+                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.black87),
                           ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
+                          Text(
+                            '${_searchResults.length} Kata ditemukan',
+                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFFD32F2F)),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      if (_isLoading)
+                        const Center(child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator()))
+                      else if (_searchResults.isEmpty)
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(32),
+                          decoration: BoxDecoration(
+                            color: Colors.grey.shade50,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: Colors.grey.shade200),
+                          ),
+                          child: const Column(
+                            children: [
+                              Icon(Icons.search_off, size: 48, color: Colors.grey),
+                              SizedBox(height: 12),
+                              Text('Kosakata tidak ditemukan', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black54)),
+                              Text('Coba kata kunci lain atau pilih Dialek "Semua".', style: TextStyle(fontSize: 12, color: Colors.grey)),
+                            ],
+                          ),
+                        )
+                      else
+                        _buildSearchResultsList(),
 
-                    // 2-Column Bab.la Style Dialect Grid
-                    _buildBablaDialectGrid(),
+                      const SizedBox(height: 24),
+                      const Divider(),
+                      const SizedBox(height: 16),
 
-                    const SizedBox(height: 20),
-                    const Divider(),
-                    const SizedBox(height: 12),
+                      // RAGAM DIALEK DI BAGIAN BAWAH SAAT PENCARIAN AKTIF
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            'Filter Ragam Dialek Bahasa Biak',
+                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
+                          ),
+                          if (_selectedDialect != 'Semua')
+                            TextButton.icon(
+                              onPressed: () {
+                                setState(() => _selectedDialect = 'Semua');
+                                _onSearchChanged(_searchController.text);
+                              },
+                              icon: const Icon(Icons.filter_alt_off, size: 16),
+                              label: const Text('Reset Dialek', style: TextStyle(fontSize: 12)),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      _buildBablaDialectGrid(),
+                    ] else ...[
+                      // RAGAM DIALEK DI ATAS SAAT KOLOM PENCARIAN KOSONG
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            'Ragam Dialek Bahasa Biak',
+                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
+                          ),
+                          if (_selectedDialect != 'Semua')
+                            TextButton.icon(
+                              onPressed: () {
+                                setState(() => _selectedDialect = 'Semua');
+                                _onSearchChanged(_searchController.text);
+                              },
+                              icon: const Icon(Icons.filter_alt_off, size: 16),
+                              label: const Text('Reset Dialek', style: TextStyle(fontSize: 12)),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      _buildBablaDialectGrid(),
 
-                    // Results Header
-                    Text(
-                      _searchController.text.isEmpty
-                          ? 'Kosakata (Dialek: $_selectedDialect)'
-                          : 'Hasil Pencarian (${_searchResults.length} Kata ditemukan)',
-                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
-                    ),
-                    const SizedBox(height: 12),
+                      const SizedBox(height: 20),
+                      const Divider(),
+                      const SizedBox(height: 12),
 
-                    // Word Results View
-                    if (_isLoading)
-                      const Center(child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator()))
-                    else if (_searchController.text.isNotEmpty && _searchResults.isEmpty)
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(32),
-                        child: const Column(
-                          children: [
-                            Icon(Icons.search_off, size: 48, color: Colors.grey),
-                            SizedBox(height: 12),
-                            Text('Kosakata tidak ditemukan', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.black54)),
-                            Text('Coba kata kunci lain atau pilih Dialek "Semua".', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                          ],
-                        ),
-                      )
-                    else
-                      _buildSearchResultsList(),
+                      Text(
+                        'Kosakata (Dialek: $_selectedDialect)',
+                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87),
+                      ),
+                      const SizedBox(height: 12),
+                      if (_isLoading)
+                        const Center(child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator()))
+                      else
+                        _buildSearchResultsList(),
+                    ],
                   ],
                 ),
               ),
