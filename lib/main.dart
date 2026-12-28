@@ -695,6 +695,132 @@ class _MainScaffoldState extends State<MainScaffold> {
     );
   }
 
+  Widget _buildWebFooter() {
+    final isMobile = MediaQuery.of(context).size.width < 700;
+
+    return Container(
+      width: double.infinity,
+      color: const Color(0xFF1E272C),
+      padding: EdgeInsets.symmetric(horizontal: isMobile ? 16 : 32, vertical: 32),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1100),
+          child: Column(
+            children: [
+              isMobile
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildFooterBrand(),
+                        const SizedBox(height: 24),
+                        const Divider(color: Colors.white24),
+                        const SizedBox(height: 16),
+                        _buildFooterContactInfo(),
+                      ],
+                    )
+                  : Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(flex: 3, child: _buildFooterBrand()),
+                        const SizedBox(width: 40),
+                        Expanded(flex: 2, child: _buildFooterContactInfo()),
+                      ],
+                    ),
+              const SizedBox(height: 24),
+              const Divider(color: Colors.white24),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Flexible(
+                    child: Text(
+                      'Copyright © 2026 Kristofel Morin. Hak Cipta Dilindungi Undang-Undang.',
+                      style: TextStyle(color: Colors.white54, fontSize: 12),
+                    ),
+                  ),
+                  InkWell(
+                    onTap: () => _onItemTapped(2),
+                    child: const Text(
+                      'WosByak Web',
+                      style: TextStyle(color: Color(0xFFFFC107), fontSize: 12, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFooterBrand() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Container(
+              width: 32,
+              height: 32,
+              decoration: const BoxDecoration(shape: BoxShape.circle),
+              child: ClipOval(child: Image.asset('assets/launcher_icon.jpg', fit: BoxFit.cover)),
+            ),
+            const SizedBox(width: 10),
+            const Text(
+              'WosByak Digital',
+              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18, letterSpacing: 1),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          'Kamus Bahasa Biak - Indonesia digital interaktif untuk melestarikan bahasa dan budaya lokal masyarakat Biak Numfor, Papua.',
+          style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFooterContactInfo() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'INFORMASI KONTAK & PENGEMBANG',
+          style: TextStyle(color: Color(0xFFFFC107), fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 1),
+        ),
+        const SizedBox(height: 12),
+        const Row(
+          children: [
+            Icon(Icons.person, color: Colors.white70, size: 16),
+            SizedBox(width: 8),
+            Text('Kristofel Morin (Pengembang)', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w500)),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Row(
+          children: [
+            Icon(Icons.email, color: Colors.white70, size: 16),
+            SizedBox(width: 8),
+            SelectableText(
+              'kristofelmorin22@gmail.com',
+              style: TextStyle(color: Colors.white70, fontSize: 12),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        const Row(
+          children: [
+            Icon(Icons.location_on, color: Colors.white70, size: 16),
+            SizedBox(width: 8),
+            Text('Biak, Papua, Indonesia', style: TextStyle(color: Colors.white70, fontSize: 12)),
+          ],
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     Widget content = Scaffold(
@@ -709,32 +835,39 @@ class _MainScaffoldState extends State<MainScaffold> {
                 Expanded(
                   child: Container(
                     color: const Color(0xFFF4F5F7),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 950),
-                        child: IndexedStack(
-                          index: _selectedIndex,
-                          children: [
-                            _selectedIndex == 0 
-                                ? GamePage(
-                                    key: ValueKey('game_$_gameSessionId'), 
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 950),
+                              child: IndexedStack(
+                                index: _selectedIndex,
+                                children: [
+                                  _selectedIndex == 0 
+                                      ? GamePage(
+                                          key: ValueKey('game_$_gameSessionId'), 
+                                          dbService: widget.dbService,
+                                          onStatusChanged: (inProgress) {
+                                            setState(() => _isGameInProgress = inProgress);
+                                          },
+                                        )
+                                      : const SizedBox.shrink(),
+                                  FavoritesPage(key: UniqueKey(), dbService: widget.dbService),
+                                  SearchPage(
+                                    key: _searchPageKey,
                                     dbService: widget.dbService,
-                                    onStatusChanged: (inProgress) {
-                                      setState(() => _isGameInProgress = inProgress);
-                                    },
-                                  )
-                                : const SizedBox.shrink(),
-                            FavoritesPage(key: UniqueKey(), dbService: widget.dbService),
-                            SearchPage(
-                              key: _searchPageKey,
-                              dbService: widget.dbService,
-                              focusNode: _searchFocusNode,
-                              onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
+                                    focusNode: _searchFocusNode,
+                                    onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
+                                  ),
+                                  SettingsPage(dbService: widget.dbService),
+                                  const AboutPage(),
+                                ],
+                              ),
                             ),
-                            SettingsPage(dbService: widget.dbService),
-                            const AboutPage(),
-                          ],
-                        ),
+                          ),
+                          _buildWebFooter(),
+                        ],
                       ),
                     ),
                   ),
