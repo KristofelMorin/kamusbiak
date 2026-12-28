@@ -452,7 +452,7 @@ class _MainScaffoldState extends State<MainScaffold> {
           const Divider(),
           ListTile(
             leading: Icon(Icons.settings, color: _selectedIndex == 3 ? theme.colorScheme.primary : Colors.grey.shade700),
-            title: Text('Atur (Pengaturan)', style: TextStyle(fontWeight: _selectedIndex == 3 ? FontWeight.bold : FontWeight.normal)),
+            title: Text('Pengaturan', style: TextStyle(fontWeight: _selectedIndex == 3 ? FontWeight.bold : FontWeight.normal)),
             selected: _selectedIndex == 3,
             onTap: () {
               Navigator.pop(context);
