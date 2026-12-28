@@ -87675,7 +87675,7 @@ k=i.d
 l=A.iV(h,o,new A.ap7(i),k===1,h,l,h)
 p=k===3
 o=A.dD(B.Hy,p?g:B.bD,h,h)
-k=A.bs("Atur (Pengaturan)",h,h,h,A.dI(h,h,h,h,h,h,h,h,h,h,h,h,h,h,p?B.K:B.o,h,h,!0,h,h,h,h,h,h,h,h),h,h)
+k=A.bs("Pengaturan",h,h,h,A.dI(h,h,h,h,h,h,h,h,h,h,h,h,h,h,p?B.K:B.o,h,h,!0,h,h,h,h,h,h,h,h),h,h)
 j=i.d
 k=A.iV(h,o,new A.ap8(i),j===3,h,k,h)
 p=j===4
@@ -87710,7 +87710,7 @@ s=A.bB(k,l,t.w).w.a.a<600
 k=m.d
 r=k===0?"Game Kuis":"Pencarian Kosakata"
 if(k===1)r="Favorit Saya"
-if(k===3)r="Pengaturan (Atur)"
+if(k===3)r="Pengaturan"
 if(k===4)r="Info Aplikasi"
 k=s?12:24
 q=t.p
