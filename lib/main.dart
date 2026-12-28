@@ -648,7 +648,7 @@ class _MainScaffoldState extends State<MainScaffold> {
     String currentPath = 'Pencarian Kosakata';
     if (_selectedIndex == 0) currentPath = 'Game Kuis';
     if (_selectedIndex == 1) currentPath = 'Favorit Saya';
-    if (_selectedIndex == 3) currentPath = 'Pengaturan (Atur)';
+    if (_selectedIndex == 3) currentPath = 'Pengaturan';
     if (_selectedIndex == 4) currentPath = 'Info Aplikasi';
 
     return Container(
