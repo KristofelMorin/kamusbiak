@@ -2504,70 +2504,170 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final Widget settingsContent = ListView(
-      shrinkWrap: kIsWeb,
-      physics: kIsWeb ? const NeverScrollableScrollPhysics() : null,
-      children: [
-        ListTile(
-          leading: const Icon(Icons.edit_note, color: Colors.green),
-          title: const Text('Kelola Daftar Kata'),
-          subtitle: const Text('Tambah, edit, atau hapus entri'),
-          onTap: () async {
-            await Navigator.push(context, MaterialPageRoute(builder: (_) => ManageEntriesPage(dbService: widget.dbService)));
-            _refresh();
-          },
-        ),
-        const Divider(),
-        ListTile(
-          leading: const Icon(Icons.storage),
-          title: const Text('Status Data'),
-          subtitle: Text('$_count kosakata terdaftar'),
-          trailing: IconButton(icon: const Icon(Icons.refresh), onPressed: _refresh),
-        ),
-        ListTile(
-          leading: const Icon(Icons.sync, color: Colors.blue),
-          title: const Text('Sinkronisasi Ulang'),
-          subtitle: const Text('Impor dari file data-kamus.json'),
-          onTap: () async {
-            final confirm = await showDialog<bool>(
-              context: context,
-              builder: (context) => AlertDialog(
-                title: const Text('Sinkronisasi Ulang?'),
-                content: const Text('Tindakan ini akan memuat ulang seluruh data dari file data-kamus.json ke database. Lanjutkan?'),
-                actions: [
-                  TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
-                  TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Ya, Sinkronkan')),
-                ],
+    final Widget settingsContent = kIsWeb
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.storage, color: Colors.blue),
+                title: const Text('Status Database Kosakata'),
+                subtitle: Text('$_count kosakata Bahasa Biak terdaftar'),
+                trailing: IconButton(icon: const Icon(Icons.refresh), onPressed: _refresh),
               ),
-            );
+              const Divider(),
+              ListTile(
+                leading: const Icon(Icons.record_voice_over, color: Colors.teal),
+                title: const Text('Kecepatan Suara Pengucapan (TTS)'),
+                subtitle: const Text('Diatur ke Kecepatan Normal & Natural (0.5)'),
+                onTap: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('Pengaturan Suara'),
+                      content: const Text(
+                        'Kecepatan pengucapan suara kata pada versi Web diatur secara otomatis ke tempo normal & jernih (0.5) agar dapat didengar dengan jelas.',
+                      ),
+                      actions: [
+                        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Mengerti')),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              const Divider(),
+              ListTile(
+                leading: const Icon(Icons.help_outline, color: Colors.orange),
+                title: const Text('Panduan Penggunaan Web'),
+                subtitle: const Text('Petunjuk pencarian kata, filter dialek, dan kuis game'),
+                onTap: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Row(
+                        children: [
+                          Icon(Icons.menu_book, color: Color(0xFFD32F2F)),
+                          SizedBox(width: 8),
+                          Text('Panduan Kamus Web'),
+                        ],
+                      ),
+                      content: const SingleChildScrollView(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text('1. Pencarian Kata:', style: TextStyle(fontWeight: FontWeight.bold)),
+                            Text('Ketik kata kunci Biak atau Indonesia pada kolom pencarian di header atas.', style: TextStyle(fontSize: 13)),
+                            SizedBox(height: 8),
+                            Text('2. Filter Dialek:', style: TextStyle(fontWeight: FontWeight.bold)),
+                            Text('Pilih salah satu dari 9 ragam dialek Biak (Numfor, Manwor, Korido, dll) untuk menyaring kata.', style: TextStyle(fontSize: 13)),
+                            SizedBox(height: 8),
+                            Text('3. Suara Pengucapan:', style: TextStyle(fontWeight: FontWeight.bold)),
+                            Text('Ketuk ikon speaker pada kata untuk mendengarkan pengucapan suara.', style: TextStyle(fontSize: 13)),
+                            SizedBox(height: 8),
+                            Text('4. Game Kuis:', style: TextStyle(fontWeight: FontWeight.bold)),
+                            Text('Uji pemahaman kosakata Biak Anda melalui game kuis pilihan ganda.', style: TextStyle(fontSize: 13)),
+                          ],
+                        ),
+                      ),
+                      actions: [
+                        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Tutup')),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              const Divider(),
+              ListTile(
+                leading: const Icon(Icons.admin_panel_settings, color: Colors.red),
+                title: const Text('Portal Administrator'),
+                subtitle: const Text('Akses khusus pengelola data kosakata'),
+                onTap: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Row(
+                        children: [
+                          Icon(Icons.security, color: Color(0xFFD32F2F)),
+                          SizedBox(width: 8),
+                          Text('Portal Admin'),
+                        ],
+                      ),
+                      content: const Text(
+                        'Akses pengelolaan data (Tambah, Edit, Hapus, dan Push Cloud) dikelola terpusat melalui Aplikasi WosByak Admin Panel.',
+                      ),
+                      actions: [
+                        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Tutup')),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ],
+          )
+        : ListView(
+            shrinkWrap: kIsWeb,
+            physics: kIsWeb ? const NeverScrollableScrollPhysics() : null,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.edit_note, color: Colors.green),
+                title: const Text('Kelola Daftar Kata'),
+                subtitle: const Text('Tambah, edit, atau hapus entri'),
+                onTap: () async {
+                  await Navigator.push(context, MaterialPageRoute(builder: (_) => ManageEntriesPage(dbService: widget.dbService)));
+                  _refresh();
+                },
+              ),
+              const Divider(),
+              ListTile(
+                leading: const Icon(Icons.storage),
+                title: const Text('Status Data'),
+                subtitle: Text('$_count kosakata terdaftar'),
+                trailing: IconButton(icon: const Icon(Icons.refresh), onPressed: _refresh),
+              ),
+              ListTile(
+                leading: const Icon(Icons.sync, color: Colors.blue),
+                title: const Text('Sinkronisasi Ulang'),
+                subtitle: const Text('Impor dari file data-kamus.json'),
+                onTap: () async {
+                  final confirm = await showDialog<bool>(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('Sinkronisasi Ulang?'),
+                      content: const Text('Tindakan ini akan memuat ulang seluruh data dari file data-kamus.json ke database. Lanjutkan?'),
+                      actions: [
+                        TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Batal')),
+                        TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Ya, Sinkronkan')),
+                      ],
+                    ),
+                  );
 
-            if (confirm == true) {
-              setState(() => _isSyncing = true);
-              final res = await widget.dbService.importFromJson();
-              _refresh();
-              setState(() => _isSyncing = false);
-              if (!mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res)));
-            }
-          },
-        ),
-        ListTile(
-          leading: const Icon(Icons.save_as, color: Colors.purple),
-          title: const Text('Update JSON Proyek (Dev Only)'),
-          onTap: () async {
-            final res = await widget.dbService.syncToProjectSource();
-            if (!mounted) return;
-            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res)));
-          },
-        ),
-        ListTile(
-          leading: const Icon(Icons.code, color: Colors.orange),
-          title: const Text('Ekspor ke JSON'),
-          onTap: () => widget.dbService.exportData('json'),
-        ),
-        if (_isSyncing) const LinearProgressIndicator(),
-      ],
-    );
+                  if (confirm == true) {
+                    setState(() => _isSyncing = true);
+                    final res = await widget.dbService.importFromJson();
+                    _refresh();
+                    setState(() => _isSyncing = false);
+                    if (!mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res)));
+                  }
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.save_as, color: Colors.purple),
+                title: const Text('Update JSON Proyek (Dev Only)'),
+                onTap: () async {
+                  final res = await widget.dbService.syncToProjectSource();
+                  if (!mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res)));
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.code, color: Colors.orange),
+                title: const Text('Ekspor ke JSON'),
+                onTap: () => widget.dbService.exportData('json'),
+              ),
+              if (_isSyncing) const LinearProgressIndicator(),
+            ],
+          );
 
     if (kIsWeb) {
       return Padding(
